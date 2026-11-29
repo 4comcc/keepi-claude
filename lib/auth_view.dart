@@ -129,6 +129,12 @@ class _AuthViewState extends State<AuthView> {
                             color: amber,
                             fontSize: 14.5,
                             fontWeight: FontWeight.w700)),
+                    const SizedBox(height: 2),
+                    const Text('Save it. Keep it. Find it.',
+                        style: TextStyle(
+                            color: Colors.white70,
+                            fontSize: 12.5,
+                            fontStyle: FontStyle.italic)),
                   ],
                 ),
               ),

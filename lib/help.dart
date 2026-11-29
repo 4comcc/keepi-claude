@@ -263,6 +263,12 @@ class HelpPage extends StatelessWidget {
                         fontSize: 16,
                         fontWeight: FontWeight.w700,
                         color: Color(0xFFFFB703))),
+                const SizedBox(height: 2),
+                const Text('Save it. Keep it. Find it.',
+                    style: TextStyle(
+                        fontSize: 13,
+                        fontStyle: FontStyle.italic,
+                        color: Colors.white70)),
                 const SizedBox(height: 10),
                 Text(
                     ar
