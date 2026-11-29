@@ -1993,6 +1993,35 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
 
   bool _searching = false;
 
+  Widget _hBtn(String tip, IconData icon, VoidCallback onTap) {
+    return Padding(
+      padding: const EdgeInsetsDirectional.only(start: 6),
+      child: Tooltip(
+        message: tip,
+        child: InkResponse(
+          onTap: onTap,
+          radius: 22,
+          child: Container(
+            width: 36,
+            height: 36,
+            decoration: BoxDecoration(
+              color: Colors.white,
+              shape: BoxShape.circle,
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.12),
+                  blurRadius: 6,
+                  offset: const Offset(0, 2),
+                ),
+              ],
+            ),
+            child: Icon(icon, size: 20, color: Brand.tealDeep),
+          ),
+        ),
+      ),
+    );
+  }
+
   Widget _header() {
     final white = Colors.white;
     final titleRow = Row(
@@ -2008,13 +2037,32 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Keepi',
-                  style: TextStyle(
-                      color: white,
-                      fontSize: 21,
-                      letterSpacing: 0.3,
-                      fontWeight: FontWeight.bold,
-                      height: 1.05)),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.baseline,
+                textBaseline: TextBaseline.alphabetic,
+                children: [
+                  Text('Keepi',
+                      style: TextStyle(
+                          color: white,
+                          fontSize: 21,
+                          letterSpacing: 0.3,
+                          fontWeight: FontWeight.bold,
+                          height: 1.05)),
+                  const SizedBox(width: 8),
+                  Flexible(
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text('Save it. Keep it. Find it.',
+                          maxLines: 1,
+                          style: TextStyle(
+                              color: Brand.amber.withValues(alpha: 0.95),
+                              fontSize: 10.5,
+                              fontStyle: FontStyle.italic,
+                              fontWeight: FontWeight.w600)),
+                    ),
+                  ),
+                ],
+              ),
               Text(
                 _items.isEmpty
                     ? '${tr('احفظ أي شيء بسرعة')} · $kBuildLabel'
@@ -2027,26 +2075,14 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
             ],
           ),
         ),
-        IconButton(
-          tooltip: tr('بحث'),
-          color: white,
-          icon: Icon(_query.isEmpty
-              ? Icons.search_rounded
-              : Icons.manage_search_rounded),
-          onPressed: () => setState(() => _searching = true),
-        ),
-        IconButton(
-          tooltip: tr('لصق وحفظ'),
-          color: white,
-          icon: const Icon(Icons.content_paste_go_rounded),
-          onPressed: _pasteAndSave,
-        ),
-        IconButton(
-          tooltip: tr('الإعدادات'),
-          color: white,
-          icon: const Icon(Icons.settings_rounded),
-          onPressed: _settingsSheet,
-        ),
+        _hBtn(
+            tr('بحث'),
+            _query.isEmpty
+                ? Icons.search_rounded
+                : Icons.manage_search_rounded,
+            () => setState(() => _searching = true)),
+        _hBtn(tr('لصق وحفظ'), Icons.content_paste_go_rounded, _pasteAndSave),
+        _hBtn(tr('الإعدادات'), Icons.settings_rounded, _settingsSheet),
       ],
     );
 
