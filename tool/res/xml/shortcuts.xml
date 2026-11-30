@@ -7,8 +7,8 @@
         android:shortcutLongLabel="@string/keepi_shortcut_long">
         <intent
             android:action="android.intent.action.VIEW"
-            android:targetPackage="com.egyptweb.quick_keep"
-            android:targetClass="com.egyptweb.quick_keep.ClipboardSaveActivity" />
+            android:targetPackage="com.egyptweb.keepi"
+            android:targetClass="com.egyptweb.keepi.ClipboardSaveActivity" />
     </shortcut>
     <shortcut
         android:shortcutId="save_screenshot"
@@ -18,7 +18,7 @@
         android:shortcutLongLabel="@string/keepi_shot_long">
         <intent
             android:action="android.intent.action.VIEW"
-            android:targetPackage="com.egyptweb.quick_keep"
-            android:targetClass="com.egyptweb.quick_keep.ScreenshotSaveActivity" />
+            android:targetPackage="com.egyptweb.keepi"
+            android:targetClass="com.egyptweb.keepi.ScreenshotSaveActivity" />
     </shortcut>
 </shortcuts>

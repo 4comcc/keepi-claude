@@ -1,4 +1,4 @@
-package com.egyptweb.quick_keep
+package com.egyptweb.keepi
 
 import android.content.Intent
 import android.net.Uri

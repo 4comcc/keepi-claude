@@ -1,4 +1,4 @@
-package com.egyptweb.quick_keep
+package com.egyptweb.keepi
 
 import android.app.Activity
 import android.content.ClipboardManager

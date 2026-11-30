@@ -32,15 +32,18 @@ jobs:
 
       - name: Add native save-text activity
         run: |
-          d=android/app/src/main/kotlin/com/egyptweb/quick_keep
+          d=android/app/src/main/kotlin/com/egyptweb/keepi
           mkdir -p "$d"
+          rm -rf android/app/src/main/kotlin/com/egyptweb/quick_keep
           cp tool/*.kt "$d/"
           ls "$d"
           mkdir -p android/app/src/main/res
           cp -r tool/res/. android/app/src/main/res/
           ls -R android/app/src/main/res | grep -E "keepi|shortcuts"
 
-      - name: Fixed signing key
+      - name: Signing key and package id
+        env:
+          KEEPI_UPLOAD_PASS: ${{ secrets.KEEPI_UPLOAD_PASS }}
         run: python3 tool/patch_signing.py
 
       - name: Raise minSdk to 23 and compileSdk to 37
@@ -60,6 +63,8 @@ jobs:
         run: sed -i "s/const kBuildLabel = 'dev';/const kBuildLabel = 'v${{ github.run_number }}';/" lib/main.dart
 
       - name: Build APK variants (base, lite, full)
+        env:
+          KEEPI_UPLOAD_PASS: ${{ secrets.KEEPI_UPLOAD_PASS }}
         run: |
           NUM=${{ github.run_number }}
           mkdir -p out
@@ -80,6 +85,8 @@ jobs:
           done
 
       - name: Build AAB
+        env:
+          KEEPI_UPLOAD_PASS: ${{ secrets.KEEPI_UPLOAD_PASS }}
         run: flutter build appbundle --release --build-number=${{ github.run_number }} --build-name=1.0.${{ github.run_number }}
 
       - name: Show signing certificate
@@ -102,8 +109,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cp out/Keepi-full.apk Keepi.apk
+          cp build/app/outputs/bundle/release/app-release.aab Keepi.aab
           gh release delete latest --cleanup-tag -y || true
-          gh release create latest Keepi.apk out/Keepi-base.apk out/Keepi-lite.apk \
+          gh release create latest Keepi.apk Keepi.aab out/Keepi-base.apk out/Keepi-lite.apk \
             --title "Keepi v${{ github.run_number }}" \
             --notes "Build #${{ github.run_number }}" \
             --target ${{ github.sha }}
