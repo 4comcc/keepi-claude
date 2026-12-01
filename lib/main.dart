@@ -2766,17 +2766,17 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
       ),
       builder: (ctx) => SafeArea(
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(18, 0, 18, 22),
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Padding(
-                padding: const EdgeInsets.fromLTRB(4, 0, 4, 18),
+                padding: const EdgeInsets.fromLTRB(4, 0, 4, 8),
                 child: Row(children: [
                   Container(
-                    width: 6,
-                    height: 22,
+                    width: 5,
+                    height: 18,
                     decoration: BoxDecoration(
                       color: Brand.amber,
                       borderRadius: BorderRadius.circular(3),
@@ -2785,7 +2785,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                   const SizedBox(width: 10),
                   Text(tr('إضافة جديدة'),
                       style: TextStyle(
-                          fontSize: 19,
+                          fontSize: 16,
                           fontWeight: FontWeight.w800,
                           color: dark ? Colors.white : Brand.tealDeep)),
                 ]),
@@ -2820,12 +2820,12 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     final dark = _dark;
     final Widget circle = primary
         ? Container(
-            width: 68,
-            height: 68,
-            padding: const EdgeInsets.all(3),
+            width: 54,
+            height: 54,
+            padding: const EdgeInsets.all(2.5),
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              border: Border.all(color: Brand.amber, width: 2.2),
+              border: Border.all(color: Brand.amber, width: 1.8),
               boxShadow: [
                 BoxShadow(
                   color: Brand.tealDeep.withValues(alpha: 0.35),
@@ -2843,12 +2843,12 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                   colors: [Brand.tealLight, Brand.tealDeep],
                 ),
               ),
-              child: Icon(icon, color: Colors.white, size: 29),
+              child: Icon(icon, color: Colors.white, size: 22),
             ),
           )
         : Container(
-            width: 68,
-            height: 68,
+            width: 54,
+            height: 54,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               color: dark ? const Color(0xFF1E3A30) : Colors.white,
@@ -2864,7 +2864,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
               ],
             ),
             child: Icon(icon,
-                color: dark ? Brand.mint : Brand.tealDeep, size: 28),
+                color: dark ? Brand.mint : Brand.tealDeep, size: 22),
           );
     return Expanded(
       child: InkWell(
@@ -2874,15 +2874,15 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
           onTap();
         },
         child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 6),
+          padding: const EdgeInsets.symmetric(vertical: 4),
           child: Column(
             children: [
               circle,
-              const SizedBox(height: 9),
+              const SizedBox(height: 6),
               Text(label,
                   style: TextStyle(
                       fontWeight: primary ? FontWeight.w800 : FontWeight.w600,
-                      fontSize: 13.5,
+                      fontSize: 12.5,
                       color: dark ? Colors.white70 : Brand.tealDarkest)),
             ],
           ),
