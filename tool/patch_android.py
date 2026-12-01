@@ -3,32 +3,26 @@
 المتغير KEEPI_VARIANT:
   base  = المشاركة + قائمة التحديد فقط (مثل الإصدار 8 الذي ثبّت على الهاتف)
   lite  = base + اختصارات الأيقونة + حفظ الحافظة/لقطة الشاشة + الأذونات (بدون زر الإعدادات السريعة)
-  full  = lite + زر الإعدادات السريعة
+  full  = lite + زر الإعدادات السريعة + اقتراح لقطات الشاشة (إذن قراءة الصور)
+  store = نسخة Google Play: full بلا لقطات الشاشة وبلا أي إذن لقراءة الصور
 """
 import os, re, sys, pathlib
 
 VARIANT = os.environ.get("KEEPI_VARIANT", "full")
-assert VARIANT in ("base", "lite", "full"), VARIANT
-extras = VARIANT in ("lite", "full")
-tile = VARIANT == "full"
+assert VARIANT in ("base", "lite", "full", "store"), VARIANT
+extras = VARIANT in ("lite", "full", "store")
+tile = VARIANT in ("full", "store")
+shots = VARIANT in ("lite", "full")  # لقطات الشاشة تحتاج إذن قراءة الصور
 
 path = pathlib.Path("android/app/src/main/AndroidManifest.xml")
 s = path.read_text(encoding="utf-8")
 
-if "android.intent.action.SEND" in s:
+if "io.supabase.keepi" in s:
     print("already patched"); sys.exit(0)
 
+# MainActivity لا يستقبل المشاركة: هدف المشاركة الوحيد هو QuickShareAlias (يحفظ دون فتح التطبيق)،
+# فلا يظهر Keepi مرتين في قائمة المشاركة. ولا يعلن التطبيق نفسه فاتحاً لروابط http/https.
 filters = """
-            <intent-filter>
-                <action android:name="android.intent.action.SEND" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <data android:mimeType="text/plain" />
-            </intent-filter>
-            <intent-filter>
-                <action android:name="android.intent.action.SEND" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <data android:mimeType="image/*" />
-            </intent-filter>
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -49,17 +43,7 @@ if "<queries>" in s:
 else:
     s = s.replace("</manifest>", "    <queries>" + q + "\n    </queries>\n</manifest>")
 
-# يجعل التطبيق مرئياً لتطبيقات مثل Keep و Gmail (رؤية الحزم في أندرويد 11+)
-view_filter = """
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="https" />
-                <data android:scheme="http" />
-            </intent-filter>""" if extras else ""
-
-save_activity = f"""
+save_activity = """
         <activity
             android:name=".SaveTextActivity"
             android:exported="true"
@@ -72,7 +56,7 @@ save_activity = f"""
                 <action android:name="android.intent.action.PROCESS_TEXT" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <data android:mimeType="text/plain" />
-            </intent-filter>{view_filter}
+            </intent-filter>
         </activity>
         <activity-alias
             android:name=".QuickShareAlias"
@@ -92,7 +76,7 @@ save_activity = f"""
         </activity-alias>
 """
 
-clip_parts = """
+shot_activity = """
         <activity
             android:name=".ScreenshotSaveActivity"
             android:exported="true"
@@ -101,6 +85,9 @@ clip_parts = """
             android:theme="@android:style/Theme.Translucent.NoTitleBar"
             android:excludeFromRecents="true"
             android:taskAffinity="" />
+""" if shots else ""
+
+clip_parts = shot_activity + """
         <activity
             android:name=".ClipboardSaveActivity"
             android:exported="true"
@@ -138,7 +125,9 @@ tile_service = """
 s = s.replace("</application>", save_activity + clip_parts + bubble_service + tile_service + "    </application>", 1)
 
 if extras:
-    perms = """    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    perms = ""
+    if shots:
+        perms += """    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
 
 """
@@ -154,4 +143,12 @@ if "android.permission.INTERNET" not in s:
     s = s.replace("<application", '    <uses-permission android:name="android.permission.INTERNET" />\n\n    <application', 1)
 
 path.write_text(s, encoding="utf-8")
+
+# نسخة المتجر: لا اختصار للقطة الشاشة (نشاطها غير مُعلَن فيها)
+if not shots:
+    sc = pathlib.Path("android/app/src/main/res/xml/shortcuts.xml")
+    if sc.exists():
+        x = sc.read_text(encoding="utf-8")
+        x = re.sub(r'\s*<shortcut\b(?:(?!</shortcut>).)*?ScreenshotSaveActivity.*?</shortcut>', "", x, flags=re.S)
+        sc.write_text(x, encoding="utf-8")
 print("patched", VARIANT)
