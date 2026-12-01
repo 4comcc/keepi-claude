@@ -211,7 +211,6 @@ const _en = <String, String>{
   'حذف الحساب وبياناتي': 'Delete my account and data',
   'حذف الحساب؟': 'Delete account?',
   'سيُحذف حسابك وكل ما زامنته على خوادمنا نهائياً ولا يمكن التراجع. تبقى العناصر المحفوظة على هذا الهاتف.': 'Your account and everything you synced on our servers will be permanently deleted. This cannot be undone. Items saved on this phone stay.',
-  'حذف نهائي': 'Delete permanently',
   'تم حذف الحساب': 'Account deleted',
   'تعذّر حذف الحساب، حاول لاحقاً أو راسلنا': 'Could not delete the account. Try again later or contact us.',
   'الخصوصية': 'Privacy',
