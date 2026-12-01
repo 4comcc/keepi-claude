@@ -79,7 +79,7 @@ jobs:
           KEEPI_VARIANT=store python3 tool/patch_android.py
           python3 tool/check_manifest.py store android/app/src/main/AndroidManifest.xml
           flutter build apk --release --dart-define=KEEPI_STORE=true
-          M=$(find build -path '*merged_manifests*' -name AndroidManifest.xml | head -1)
+          M=$(find build/app -path '*/merged_manifests/*' -name AndroidManifest.xml | head -1)
           echo "merged manifest: $M"
           test -n "$M"
           python3 tool/check_manifest.py store "$M"
