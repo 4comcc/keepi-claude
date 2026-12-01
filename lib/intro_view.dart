@@ -1,3 +1,4 @@
+import 'build_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'l10n.dart';
@@ -176,6 +177,7 @@ class _IntroViewState extends State<IntroView> {
           row(Icons.touch_app_rounded, ar ? 'ضغطة: تحفظ ما نسخته' : 'Tap: saves what you copied'),
           row(Icons.open_in_new_rounded, ar ? 'ضغطة مطوّلة: تفتح Keepi' : 'Long press: opens Keepi'),
           row(Icons.open_with_rounded, ar ? 'اسحبها حيث تريد' : 'Drag it anywhere'),
+          if (!kStore)
           row(Icons.screenshot_rounded, ar ? 'تلوّن عند لقطة الشاشة لتحفظها' : 'Lights up after a screenshot to save it'),
         ]),
       ),

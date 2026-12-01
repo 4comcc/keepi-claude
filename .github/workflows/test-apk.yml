@@ -40,9 +40,11 @@ jobs:
           mkdir -p android/app/src/main/res
           cp -r tool/res/. android/app/src/main/res/
 
-      - name: Signing key and package id
-        env:
-          KEEPI_UPLOAD_PASS: ${{ secrets.KEEPI_UPLOAD_PASS }}
+      - name: Signing key (ephemeral, test only) and package id
+        run: |
+          echo "KEEPI_UPLOAD_PASS=$(openssl rand -hex 16)" >> "$GITHUB_ENV"
+          echo "KEEPI_EPHEMERAL=1" >> "$GITHUB_ENV"
+      - name: Patch signing
         run: python3 tool/patch_signing.py
 
       - name: Raise minSdk to 23 and compileSdk to 37
@@ -63,8 +65,6 @@ jobs:
         run: sed -i "s/const kBuildLabel = 'dev';/const kBuildLabel = 'test-${{ github.run_number }}';/" lib/main.dart
 
       - name: Build full APK
-        env:
-          KEEPI_UPLOAD_PASS: ${{ secrets.KEEPI_UPLOAD_PASS }}
         run: |
           KEEPI_VARIANT=full python3 tool/patch_android.py
           flutter build apk --release --build-number=${{ github.run_number }} --build-name=1.0.${{ github.run_number }}

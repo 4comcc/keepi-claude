@@ -24,6 +24,15 @@ jobs:
           channel: stable
           cache: true
 
+      - name: Require the private upload key secret
+        env:
+          KEEPI_UPLOAD_PASS: ${{ secrets.KEEPI_UPLOAD_PASS }}
+        run: |
+          if [ -z "$KEEPI_UPLOAD_PASS" ]; then
+            echo "::error::Secret KEEPI_UPLOAD_PASS is not set. Builds are not signed with any public key."
+            exit 1
+          fi
+
       - name: Generate platform folders
         run: flutter create --org com.egyptweb --project-name quick_keep --platforms=android,ios .
 
@@ -71,6 +80,7 @@ jobs:
           for v in base lite full; do
             cp /tmp/AndroidManifest.orig.xml android/app/src/main/AndroidManifest.xml
             KEEPI_VARIANT=$v python3 tool/patch_android.py
+            python3 tool/check_manifest.py $v android/app/src/main/AndroidManifest.xml
             flutter build apk --release --build-number=$NUM --build-name=1.0.$NUM
             cp build/app/outputs/flutter-apk/app-release.apk out/Keepi-$v.apk
           done
@@ -84,10 +94,18 @@ jobs:
             $AAPT2 dump xmltree --file AndroidManifest.xml out/Keepi-$v.apk | grep -cE "E: (activity|service|activity-alias|uses-permission)" || true
           done
 
-      - name: Build AAB
+      - name: Build AAB (Play store variant, no media permissions)
         env:
           KEEPI_UPLOAD_PASS: ${{ secrets.KEEPI_UPLOAD_PASS }}
-        run: flutter build appbundle --release --build-number=${{ github.run_number }} --build-name=1.0.${{ github.run_number }}
+        run: |
+          cp /tmp/AndroidManifest.orig.xml android/app/src/main/AndroidManifest.xml
+          cp tool/res/xml/shortcuts.xml android/app/src/main/res/xml/shortcuts.xml
+          KEEPI_VARIANT=store python3 tool/patch_android.py
+          python3 tool/check_manifest.py store android/app/src/main/AndroidManifest.xml
+          flutter build appbundle --release --dart-define=KEEPI_STORE=true --build-number=${{ github.run_number }} --build-name=1.0.${{ github.run_number }}
+          M=$(find build -path '*merged_manifests*' -name AndroidManifest.xml | head -1)
+          echo "merged manifest: $M"
+          test -n "$M" && python3 tool/check_manifest.py store "$M"
 
       - name: Show signing certificate
         run: |

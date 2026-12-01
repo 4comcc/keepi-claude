@@ -16,6 +16,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'auth_view.dart';
+import 'build_flags.dart';
 import 'edit_page.dart';
 import 'help.dart';
 import 'intro_view.dart';
@@ -138,7 +139,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   int? _shotId;
 
   Future<void> _checkShot() async {
-    if (!_shotOn || !_ready || !mounted) return;
+    if (kStore || !_shotOn || !_ready || !mounted) return;
     try {
       final id = await _bubbleCh.invokeMethod<int>('latestShot');
       if (id != null && mounted) setState(() => _shotId = id);
@@ -193,7 +194,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     try {
       final prefs = await SharedPreferences.getInstance();
       _bubbleOn = prefs.getBool(_bubbleKey) ?? false;
-      _shotOn = prefs.getBool('shot_on') ?? false;
+      _shotOn = !kStore && (prefs.getBool('shot_on') ?? false);
       if (!_bubbleOn) return;
       if (await _bubbleCh.invokeMethod<bool>('canDraw') == true) {
         await _bubbleCh.invokeMethod('start');
@@ -860,7 +861,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                             tr('ضغطة: حفظ الحافظة · مطوّلة: فتح Keepi'),
                             _bubbleOn,
                             _toggleBubble),
-                        if (!kIsWeb)
+                        if (!kIsWeb && !kStore)
                         toggle(
                             Icons.screenshot_rounded,
                             tr('لقطات الشاشة'),
