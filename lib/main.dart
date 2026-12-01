@@ -951,7 +951,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   }
 
   Future<void> _webSearch(Item it) async {
-    var q = it.content.replaceAll(Item._urlRe, ' ').replaceAll(RegExp(r'\s+'), ' ').trim();
+    var q = it.content.replaceAll(Item.urlRe, ' ').replaceAll(RegExp(r'\s+'), ' ').trim();
     if (q.isEmpty) q = it.content.trim();
     if (q.length > 150) q = q.substring(0, 150);
     try {

@@ -42,7 +42,7 @@ class Item {
   })  : tags = tags ?? [],
         updatedAt = updatedAt ?? createdAt;
 
-  static final _urlRe = RegExp(r'https?://[^\s]+');
+  static final urlRe = RegExp(r'https?://[^\s]+');
   static final _videoRes = <RegExp>[
     RegExp(r'https?://(?:[\w-]+\.)*(?:youtube\.com|youtu\.be|tiktok\.com|vimeo\.com|dailymotion\.com|twitch\.tv|fb\.watch)(?:[/?#]\S*)?', caseSensitive: false),
     RegExp(r'https?://(?:[\w-]+\.)*instagram\.com/(?:reels?|tv|p)/\S*', caseSensitive: false),
@@ -52,7 +52,7 @@ class Item {
   /// رابط الفيديو إن كان المحتوى يتضمن رابط منصة فيديو (يُشتق ولا يُخزَّن).
   String? get videoUrl {
     if (type == ItemType.image) return null;
-    for (final m in _urlRe.allMatches(content)) {
+    for (final m in urlRe.allMatches(content)) {
       final u = m.group(0)!;
       if (_videoRes.any((r) => r.hasMatch(u))) return u;
     }
