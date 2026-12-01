@@ -29,7 +29,7 @@ jobs:
           cache: true
 
       - name: Generate platform folders
-        run: flutter create --org com.egyptweb --project-name quick_keep --platforms=android .
+        run: flutter create --org com.egyptweb --project-name quick_keep --platforms=android,ios .
 
       - name: Add native code
         run: |
