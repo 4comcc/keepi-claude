@@ -70,6 +70,20 @@ jobs:
           flutter build apk --release --build-number=${{ github.run_number }} --build-name=1.0.${{ github.run_number }}
           cp build/app/outputs/flutter-apk/app-release.apk Keepi-test.apk
 
+      - name: Verify the Play (store) variant, merged manifest after plugins
+        run: |
+          # القيم الأصلية للمانيفست مأخوذة من مجلد flutter create الأصلي عبر git stash غير متاح؛ نُعيد توليده
+          flutter create --org com.egyptweb --project-name quick_keep --platforms=android /tmp/pristine >/dev/null
+          cp /tmp/pristine/android/app/src/main/AndroidManifest.xml android/app/src/main/AndroidManifest.xml
+          cp tool/res/xml/shortcuts.xml android/app/src/main/res/xml/shortcuts.xml
+          KEEPI_VARIANT=store python3 tool/patch_android.py
+          python3 tool/check_manifest.py store android/app/src/main/AndroidManifest.xml
+          flutter build apk --release --dart-define=KEEPI_STORE=true
+          M=$(find build -path '*merged_manifests*' -name AndroidManifest.xml | head -1)
+          echo "merged manifest: $M"
+          test -n "$M"
+          python3 tool/check_manifest.py store "$M"
+
       - uses: actions/upload-artifact@v4
         with:
           name: Keepi-test-apk
