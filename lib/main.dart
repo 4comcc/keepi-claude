@@ -23,6 +23,7 @@ import 'intro_view.dart';
 import 'l10n.dart';
 import 'models.dart';
 import 'sync.dart';
+import 'stats.dart';
 import 'sync_logic.dart';
 
 /// يُستبدل أثناء البناء برقم البناء، لتتأكد أي نسخة مثبتة عندك.
@@ -267,6 +268,11 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
 
   late final AdoptGate _gate = AdoptGate(_adoptOwner);
 
+  // قياس مجهول (بلا هوية): انظر lib/stats.dart
+  late final Stats _stats =
+      Stats(send: (n) => SyncService.insertEvent(n, kBuildLabel));
+  bool _statsOn = true;
+
   void _onLang() {
     if (mounted) setState(() {});
   }
@@ -293,6 +299,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     if (state == AppLifecycleState.resumed && _ready) {
       // قد تضيف عناصر خارج التطبيق (قائمة تحديد النص)، فنعيد التحميل أولاً.
       _bubbleSync();
+      if (!kIsWeb) _stats.onOpen();
       _loadItems().then((_) {
         _checkClipboard();
         _checkShot();
@@ -320,6 +327,10 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     _trashPurge();
     _bubbleSync();
     setState(() => _ready = true);
+    if (!kIsWeb) {
+      _statsOn = await _stats.isOn();
+      _stats.onOpen();
+    }
     _sync();
     _fillCaptions();
     _checkClipboard();
@@ -357,6 +368,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     _items
       ..clear()
       ..addAll(loaded);
+    if (!kIsWeb) _stats.onItems(_items.length);
     if (mounted) setState(() {});
   }
 
@@ -374,6 +386,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(
         _prefsKey, jsonEncode(_items.map((e) => e.toJson()).toList()));
+    if (!kIsWeb) _stats.onItems(_items.length);
     _scheduleSync();
   }
 
@@ -875,6 +888,18 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                             tr('اقتراح حفظ ما نسخته عند فتح التطبيق'),
                             _suggest,
                             (_) => _toggleSuggest()),
+                      ]),
+                      if (!kIsWeb)
+                      section(tr('الخصوصية'), [
+                        toggle(
+                            Icons.insights_rounded,
+                            tr('إحصاءات مجهولة'),
+                            tr('عدّادات بلا هوية (أول تشغيل، أول حفظ، العودة). لا نصوص ولا روابط ولا بريد.'),
+                            _statsOn,
+                            (v) async {
+                              await _stats.setOn(v);
+                              if (mounted) setState(() => _statsOn = v);
+                            }),
                       ]),
                       section(tr('المظهر واللغة'), [
                         Padding(
@@ -1474,6 +1499,40 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     );
   }
 
+  Future<void> _deleteAccount() async {
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(tr('حذف الحساب؟')),
+        content: Text(tr(
+            'سيُحذف حسابك وكل ما زامنته على خوادمنا نهائياً ولا يمكن التراجع. تبقى العناصر المحفوظة على هذا الهاتف.')),
+        actions: [
+          TextButton(
+              onPressed: () => Navigator.pop(ctx, false),
+              child: Text(tr('إلغاء'))),
+          FilledButton(
+            style: FilledButton.styleFrom(
+                backgroundColor: const Color(0xFFD64545)),
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text(tr('حذف نهائي')),
+          ),
+        ],
+      ),
+    );
+    if (ok != true) return;
+    final err = await SyncService.deleteAccount();
+    if (err != null) {
+      _toast(err);
+      return;
+    }
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.remove('owner_uid');
+    await prefs.remove('tomb_v1');
+    _gate.reset();
+    if (mounted) setState(() => _syncState = '');
+    _toast(tr('تم حذف الحساب'));
+  }
+
   void _accountSheet() {
     if (!SyncService.signedIn) {
       _openAuth();
@@ -1563,6 +1622,15 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                         if (mounted) setState(() => _syncState = '');
                       },
                       child: Text(tr('تسجيل الخروج')),
+                    ),
+                    TextButton(
+                      onPressed: () {
+                        Navigator.pop(ctx);
+                        _deleteAccount();
+                      },
+                      style: TextButton.styleFrom(
+                          foregroundColor: const Color(0xFFD64545)),
+                      child: Text(tr('حذف الحساب وبياناتي')),
                     ),
                   ]
                 : [

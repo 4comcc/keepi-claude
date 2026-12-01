@@ -31,6 +31,7 @@ Map<String, dynamic> remote(String id,
 
 void main() {
   colorTests();
+  quickSaveContract();
   group('applyRemoteItem (الخادم أحدث)', () {
     test('ينسخ content و type وليس الوسوم فقط', () {
       final it = mk('1', content: 'old', type: ItemType.text);
@@ -300,6 +301,42 @@ void colorTests() {
       expect(back.note, 'ملاحظة');
       final rem = itemFromRemote({...remote('c3'), 'tags': it.tags});
       expect(rem.colorIdx, 5);
+    });
+  });
+}
+
+void quickSaveContract() {
+  // عقد بين QuickSave.kt (Kotlin) و Item.fromJson: يكتب Kotlin عنصراً بلا updatedAt
+  // ولا ws ولا tags، ويجب أن يقرأه Dart ويدمجه دون أن يفقد شيئاً.
+  group('عقد QuickSave.kt مع Dart', () {
+    final kotlinWritten = <String, dynamic>{
+      'id': '1764600000000000',
+      'type': 'link',
+      'content': 'https://example.com/a',
+      'createdAt': '2026-12-01T10:00:00.000Z',
+      'pinned': false,
+    };
+
+    test('يُقرأ العنصر الذي يكتبه Kotlin', () {
+      final it = Item.fromJson(kotlinWritten);
+      expect(it.type, ItemType.link);
+      expect(it.content, 'https://example.com/a');
+      expect(it.updatedAt, it.createdAt);
+      expect(it.tags, isEmpty);
+    });
+
+    test('عنصر Kotlin أثناء مزامنة لا يضيع (externalAdds)', () {
+      final disk = parseItemsJson([kotlinWritten, mk('old').toJson()]);
+      final extra = externalAdds(
+          before: {'old'}, inMemory: ['old'], disk: disk);
+      expect(extra.single.id, '1764600000000000');
+    });
+
+    test('صورة Kotlin (type=image) لا تُرفع للخادم', () {
+      final img = Item.fromJson({...kotlinWritten, 'type': 'image', 'content': 'a.png'});
+      final m = mergeItems(
+          local: [img], remote: {}, tomb: {}, now: DateTime.utc(2026, 12, 1));
+      expect(m.up, isEmpty);
     });
   });
 }
