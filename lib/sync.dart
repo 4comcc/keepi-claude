@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'l10n.dart';
+import 'sync_logic.dart';
 
 /// مفتاح publishable عام وآمن للنشر؛ الحماية الفعلية عبر سياسات RLS.
 const kSupaUrl = 'https://ktvuggfqjwpcenjnqhlh.supabase.co';
@@ -77,9 +78,12 @@ class SyncService {
 
   static Future<void> signOut() => _c.auth.signOut();
 
-  static Future<List<Map<String, dynamic>>> fetch(String table) async {
-    final r = await _c.from(table).select().range(0, 4999);
-    return List<Map<String, dynamic>>.from(r as List);
+  /// يجلب كل الصفوف على صفحات (سقف الخادم الافتراضي 1000 صف للطلب الواحد).
+  static Future<List<Map<String, dynamic>>> fetch(String table) {
+    return fetchAllPages((from, to) async {
+      final r = await _c.from(table).select().order('id').range(from, to);
+      return List<Map<String, dynamic>>.from(r as List);
+    });
   }
 
   static Future<void> upsert(String table, List<Map<String, dynamic>> rows) async {

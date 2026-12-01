@@ -20,7 +20,9 @@ import 'edit_page.dart';
 import 'help.dart';
 import 'intro_view.dart';
 import 'l10n.dart';
+import 'models.dart';
 import 'sync.dart';
+import 'sync_logic.dart';
 
 /// يُستبدل أثناء البناء برقم البناء، لتتأكد أي نسخة مثبتة عندك.
 const kBuildLabel = 'dev';
@@ -106,135 +108,6 @@ class QuickKeepApp extends StatelessWidget {
       home: const HomePage(),
     )));
   }
-}
-
-enum ItemType { text, link, image, video }
-
-class Item {
-  final String id;
-  ItemType type;
-  String content; // نص، رابط، أو اسم ملف الصورة
-  final DateTime createdAt;
-  DateTime updatedAt;
-  bool pinned;
-  bool fav;
-  String? ws;
-  List<String> tags;
-
-  static const _np = '\u200bnote:';
-  String get note {
-    for (final t in tags) {
-      if (t.startsWith(_np)) return t.substring(_np.length);
-    }
-    return '';
-  }
-
-  set note(String v) {
-    tags.removeWhere((t) => t.startsWith(_np));
-    if (v.trim().isNotEmpty) tags.add('$_np${v.trim()}');
-  }
-
-  List<String> get shownTags =>
-      tags.where((t) => !t.startsWith(_np)).toList();
-
-  Item({
-    required this.id,
-    required this.type,
-    required this.content,
-    required this.createdAt,
-    DateTime? updatedAt,
-    this.pinned = false,
-    this.fav = false,
-    this.ws,
-    List<String>? tags,
-  })  : tags = tags ?? [],
-        updatedAt = updatedAt ?? createdAt;
-
-  static final _urlRe = RegExp(r'https?://[^\s]+');
-  static final _videoRes = <RegExp>[
-    RegExp(r'https?://(?:[\w-]+\.)*(?:youtube\.com|youtu\.be|tiktok\.com|vimeo\.com|dailymotion\.com|twitch\.tv|fb\.watch)(?:[/?#]\S*)?', caseSensitive: false),
-    RegExp(r'https?://(?:[\w-]+\.)*instagram\.com/(?:reels?|tv|p)/\S*', caseSensitive: false),
-    RegExp(r'https?://(?:[\w-]+\.)*facebook\.com/(?:watch|reel|share/[vr]|[^\s/]+/videos)\S*', caseSensitive: false),
-  ];
-
-  /// رابط الفيديو إن كان المحتوى يتضمن رابط منصة فيديو (يُشتق ولا يُخزَّن).
-  String? get videoUrl {
-    if (type == ItemType.image) return null;
-    for (final m in _urlRe.allMatches(content)) {
-      final u = m.group(0)!;
-      if (_videoRes.any((r) => r.hasMatch(u))) return u;
-    }
-    return null;
-  }
-
-  /// الكابشن = النص المصاحب للرابط.
-  String get caption {
-    final u = videoUrl;
-    return u == null ? '' : content.replaceFirst(u, '').trim();
-  }
-
-  ItemType get kind => videoUrl != null ? ItemType.video : type;
-
-  Map<String, dynamic> toJson() => {
-        'id': id,
-        'type': type.name,
-        'content': content,
-        'createdAt': createdAt.toIso8601String(),
-        'pinned': pinned,
-        'fav': fav,
-        'ws': ws,
-        'tags': tags,
-        'updatedAt': updatedAt.toIso8601String(),
-      };
-
-  Map<String, dynamic> toRemote({bool deleted = false}) => {
-        'id': id,
-        'type': type.name,
-        'content': content,
-        'created_at': createdAt.toUtc().toIso8601String(),
-        'updated_at': (deleted ? DateTime.now() : updatedAt).toUtc().toIso8601String(),
-        'pinned': pinned,
-        'fav': fav,
-        'ws': ws,
-        'tags': tags,
-        'deleted': deleted,
-      };
-
-  factory Item.fromJson(Map<String, dynamic> j) => Item(
-        id: j['id'],
-        type: ItemType.values.byName(j['type']),
-        content: j['content'],
-        createdAt: DateTime.parse(j['createdAt']),
-        pinned: j['pinned'] ?? false,
-        fav: j['fav'] ?? false,
-        ws: j['ws'] as String?,
-        tags: ((j['tags'] as List?) ?? []).map((e) => e.toString()).toList(),
-        updatedAt: j['updatedAt'] == null ? null : DateTime.tryParse(j['updatedAt']),
-      );
-}
-
-class Workspace {
-  final String id;
-  String name;
-  DateTime updatedAt;
-  Workspace(this.id, this.name, [DateTime? u])
-      : updatedAt = u ?? DateTime.fromMillisecondsSinceEpoch(0);
-  Map<String, dynamic> toJson() =>
-      {'id': id, 'name': name, 'updatedAt': updatedAt.toIso8601String()};
-  Map<String, dynamic> toRemote({bool deleted = false}) => {
-        'id': id,
-        'name': name,
-        'updated_at': (deleted || updatedAt.millisecondsSinceEpoch == 0
-                ? DateTime.now()
-                : updatedAt)
-            .toUtc()
-            .toIso8601String(),
-        'deleted': deleted,
-      };
-  factory Workspace.fromJson(Map<String, dynamic> j) => Workspace(
-      j['id'],
-      j['name'],
-      j['updatedAt'] == null ? null : DateTime.tryParse(j['updatedAt']));
 }
 
 class HomePage extends StatefulWidget {
@@ -481,6 +354,32 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     await prefs.setString(
         _prefsKey, jsonEncode(_items.map((e) => e.toJson()).toList()));
     _scheduleSync();
+  }
+
+  /// حفظ آمن بعد عملية طويلة (مزامنة/جلب عناوين): نعيد قراءة التخزين أولاً
+  /// ونضمّ ما أضافه الكود الأصلي (QuickSave) أثناءها بدل أن نمسحه.
+  Future<void> _saveKeepingExternal(Set<String> before,
+      {Set<String> exclude = const {}, bool schedule = true}) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.reload();
+    final raw = prefs.getString(_prefsKey);
+    if (raw != null) {
+      try {
+        final extra = externalAdds(
+          before: before,
+          inMemory: _items.map((e) => e.id),
+          disk: parseItemsJson(jsonDecode(raw) as List),
+          exclude: exclude,
+        );
+        if (extra.isNotEmpty) {
+          _items.addAll(extra);
+          if (mounted) setState(() {});
+        }
+      } catch (_) {}
+    }
+    await prefs.setString(
+        _prefsKey, jsonEncode(_items.map((e) => e.toJson()).toList()));
+    if (schedule) _scheduleSync();
   }
 
   String _newId() => DateTime.now().microsecondsSinceEpoch.toString();
@@ -1127,6 +1026,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   Future<void> _fillCaptions() async {
     if (_filling) return;
     _filling = true;
+    final before = _items.map((e) => e.id).toSet();
     try {
       var changed = false;
       for (final it in List.of(_items).take(40)) {
@@ -1139,7 +1039,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
         changed = true;
       }
       if (changed) {
-        await _save();
+        await _saveKeepingExternal(before);
         if (mounted) setState(() {});
       }
     } finally {
@@ -1272,16 +1172,23 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     await _loadItems();
   }
 
-  bool get _locked => SyncService.available && !SyncService.signedIn;
-
-  Widget _lockScreen() {
-    return AuthView(
-      onLang: _langDialog,
-      onDone: () {
-        if (mounted) setState(() {});
-        _sync(manual: true);
-      },
-    );
+  /// تسجيل الدخول اختياري: التطبيق يعمل كاملاً بلا حساب، وهذه الشاشة للمزامنة فقط.
+  void _openAuth() {
+    if (!SyncService.available) {
+      _toast(tr('تعذّر الاتصال، تحقق من الإنترنت'));
+      return;
+    }
+    Navigator.of(context).push(MaterialPageRoute(
+      builder: (ctx) => AuthView(
+        onLang: _langDialog,
+        onSkip: () => Navigator.of(ctx).pop(),
+        onDone: () {
+          if (ctx.mounted) Navigator.of(ctx).pop();
+          if (mounted) setState(() {});
+          _sync(manual: true);
+        },
+      ),
+    ));
   }
 
   void _scheduleSync() {
@@ -1306,6 +1213,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     if (!SyncService.signedIn || _syncing) return;
     _syncing = true;
     if (mounted) setState(() => _syncState = 'جارٍ المزامنة…');
+    final before = _items.map((e) => e.id).toSet();
     try {
       final prefs = await SharedPreferences.getInstance();
       final tomb = (prefs.getStringList('tomb_v1') ?? []).toSet();
@@ -1359,12 +1267,13 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
         for (final m in await SyncService.fetch('items')) m['id'] as String: m
       };
       final up = <Map<String, dynamic>>[];
+      final upDel = <Map<String, dynamic>>[];
       for (final id in tomb.where((e) => !e.startsWith('w:'))) {
         final r = ri[id];
         if (r != null && r['deleted'] != true) {
           // نفس مفاتيح toRemote تماماً: اختلاف المفاتيح داخل الدفعة يجعل
           // الأعمدة الناقصة NULL (فيفشل user_id الافتراضي في سياسة RLS).
-          up.add({
+          upDel.add({
             'id': r['id'],
             'type': r['type'],
             'content': r['content'],
@@ -1392,11 +1301,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
           if (lu.isAfter(ru.add(const Duration(seconds: 1)))) {
             up.add(it.toRemote());
           } else if (ru.isAfter(lu)) {
-            it.pinned = r['pinned'] ?? false;
-            it.fav = r['fav'] ?? false;
-            it.ws = r['ws'] as String?;
-            it.tags = ((r['tags'] as List?) ?? []).map((e) => e.toString()).toList();
-            it.updatedAt = ru;
+            applyRemoteItem(it, r, ru);
           }
         }
       }
@@ -1408,20 +1313,23 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
         if (r['deleted'] != true &&
             !localI.contains(r['id']) &&
             !tomb.contains(r['id'])) {
-          _items.add(Item(
-            id: r['id'],
-            type: ItemType.values.byName(r['type']),
-            content: r['content'],
-            createdAt: DateTime.parse(r['created_at']),
-            updatedAt: DateTime.parse(r['updated_at']).toUtc(),
-            pinned: r['pinned'] ?? false,
-            fav: r['fav'] ?? false,
-            ws: r['ws'] as String?,
-            tags: ((r['tags'] as List?) ?? []).map((e) => e.toString()).toList(),
-          ));
+          _items.add(itemFromRemote(r));
         }
       }
       var limit = false;
+      var tombsSent = true;
+      // المحذوفات أولاً وبدفعة مستقلة: فشل رفع العناصر الجديدة (الحد المجاني)
+      // لا يجوز أن يُضيّع قائمة الحذف.
+      try {
+        if (upDel.isNotEmpty) await SyncService.upsert('items', upDel);
+      } catch (e) {
+        if (e.toString().contains('FREE_LIMIT_REACHED')) {
+          limit = true;
+          tombsSent = false;
+        } else {
+          rethrow;
+        }
+      }
       try {
         if (up.isNotEmpty) await SyncService.upsert('items', up);
       } catch (e) {
@@ -1431,9 +1339,19 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
           rethrow;
         }
       }
-      await prefs.setStringList('tomb_v1', []);
-      await prefs.setString(
-          _prefsKey, jsonEncode(_items.map((e) => e.toJson()).toList()));
+      // نزيل ما أُرسل فعلاً فقط، ونُبقي ما أُضيف إلى القائمة أثناء المزامنة.
+      await prefs.reload();
+      await prefs.setStringList(
+          'tomb_v1',
+          remainingTombs(
+            storedNow: prefs.getStringList('tomb_v1') ?? const [],
+            sent: tomb,
+            sentOk: tombsSent,
+          ).toList());
+      await _saveKeepingExternal(before, schedule: false, exclude: {
+        ...tomb,
+        ...gone.map((e) => e.id),
+      });
       await prefs.setString(
           _wsKey, jsonEncode(_workspaces.map((e) => e.toJson()).toList()));
       _syncErr = '';
@@ -1469,6 +1387,10 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   }
 
   void _accountSheet() {
+    if (!SyncService.signedIn) {
+      _openAuth();
+      return;
+    }
     final email = TextEditingController();
     final pw = TextEditingController();
     var busy = false;
@@ -1898,7 +1820,6 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
         },
       );
     }
-    if (_locked) return _lockScreen();
     final items = _visible;
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.light.copyWith(

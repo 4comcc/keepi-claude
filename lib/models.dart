@@ -1,0 +1,130 @@
+// نماذج البيانات (بلا اعتماد على واجهة Flutter ليسهل اختبارها).
+
+enum ItemType { text, link, image, video }
+
+class Item {
+  final String id;
+  ItemType type;
+  String content; // نص، رابط، أو اسم ملف الصورة
+  final DateTime createdAt;
+  DateTime updatedAt;
+  bool pinned;
+  bool fav;
+  String? ws;
+  List<String> tags;
+
+  static const _np = '\u200bnote:';
+  String get note {
+    for (final t in tags) {
+      if (t.startsWith(_np)) return t.substring(_np.length);
+    }
+    return '';
+  }
+
+  set note(String v) {
+    tags.removeWhere((t) => t.startsWith(_np));
+    if (v.trim().isNotEmpty) tags.add('$_np${v.trim()}');
+  }
+
+  List<String> get shownTags =>
+      tags.where((t) => !t.startsWith(_np)).toList();
+
+  Item({
+    required this.id,
+    required this.type,
+    required this.content,
+    required this.createdAt,
+    DateTime? updatedAt,
+    this.pinned = false,
+    this.fav = false,
+    this.ws,
+    List<String>? tags,
+  })  : tags = tags ?? [],
+        updatedAt = updatedAt ?? createdAt;
+
+  static final _urlRe = RegExp(r'https?://[^\s]+');
+  static final _videoRes = <RegExp>[
+    RegExp(r'https?://(?:[\w-]+\.)*(?:youtube\.com|youtu\.be|tiktok\.com|vimeo\.com|dailymotion\.com|twitch\.tv|fb\.watch)(?:[/?#]\S*)?', caseSensitive: false),
+    RegExp(r'https?://(?:[\w-]+\.)*instagram\.com/(?:reels?|tv|p)/\S*', caseSensitive: false),
+    RegExp(r'https?://(?:[\w-]+\.)*facebook\.com/(?:watch|reel|share/[vr]|[^\s/]+/videos)\S*', caseSensitive: false),
+  ];
+
+  /// رابط الفيديو إن كان المحتوى يتضمن رابط منصة فيديو (يُشتق ولا يُخزَّن).
+  String? get videoUrl {
+    if (type == ItemType.image) return null;
+    for (final m in _urlRe.allMatches(content)) {
+      final u = m.group(0)!;
+      if (_videoRes.any((r) => r.hasMatch(u))) return u;
+    }
+    return null;
+  }
+
+  /// الكابشن = النص المصاحب للرابط.
+  String get caption {
+    final u = videoUrl;
+    return u == null ? '' : content.replaceFirst(u, '').trim();
+  }
+
+  ItemType get kind => videoUrl != null ? ItemType.video : type;
+
+  Map<String, dynamic> toJson() => {
+        'id': id,
+        'type': type.name,
+        'content': content,
+        'createdAt': createdAt.toIso8601String(),
+        'pinned': pinned,
+        'fav': fav,
+        'ws': ws,
+        'tags': tags,
+        'updatedAt': updatedAt.toIso8601String(),
+      };
+
+  Map<String, dynamic> toRemote({bool deleted = false}) => {
+        'id': id,
+        'type': type.name,
+        'content': content,
+        'created_at': createdAt.toUtc().toIso8601String(),
+        'updated_at': (deleted ? DateTime.now() : updatedAt).toUtc().toIso8601String(),
+        'pinned': pinned,
+        'fav': fav,
+        'ws': ws,
+        'tags': tags,
+        'deleted': deleted,
+      };
+
+  factory Item.fromJson(Map<String, dynamic> j) => Item(
+        id: j['id'],
+        type: ItemType.values.byName(j['type']),
+        content: j['content'],
+        createdAt: DateTime.parse(j['createdAt']),
+        pinned: j['pinned'] ?? false,
+        fav: j['fav'] ?? false,
+        ws: j['ws'] as String?,
+        tags: ((j['tags'] as List?) ?? []).map((e) => e.toString()).toList(),
+        updatedAt: j['updatedAt'] == null ? null : DateTime.tryParse(j['updatedAt']),
+      );
+}
+
+class Workspace {
+  final String id;
+  String name;
+  DateTime updatedAt;
+  Workspace(this.id, this.name, [DateTime? u])
+      : updatedAt = u ?? DateTime.fromMillisecondsSinceEpoch(0);
+  Map<String, dynamic> toJson() =>
+      {'id': id, 'name': name, 'updatedAt': updatedAt.toIso8601String()};
+  Map<String, dynamic> toRemote({bool deleted = false}) => {
+        'id': id,
+        'name': name,
+        'updated_at': (deleted || updatedAt.millisecondsSinceEpoch == 0
+                ? DateTime.now()
+                : updatedAt)
+            .toUtc()
+            .toIso8601String(),
+        'deleted': deleted,
+      };
+  factory Workspace.fromJson(Map<String, dynamic> j) => Workspace(
+      j['id'],
+      j['name'],
+      j['updatedAt'] == null ? null : DateTime.tryParse(j['updatedAt']));
+}

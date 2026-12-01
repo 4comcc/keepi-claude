@@ -1,0 +1,146 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:quick_keep/models.dart';
+import 'package:quick_keep/sync_logic.dart';
+
+Item mk(String id, {String content = 'x', ItemType type = ItemType.text, DateTime? u}) =>
+    Item(
+      id: id,
+      type: type,
+      content: content,
+      createdAt: DateTime.utc(2026, 1, 1),
+      updatedAt: u ?? DateTime.utc(2026, 1, 1),
+    );
+
+Map<String, dynamic> remote(String id,
+        {String content = 'server', String type = 'text', List tags = const []}) =>
+    {
+      'id': id,
+      'type': type,
+      'content': content,
+      'created_at': '2026-01-01T00:00:00Z',
+      'updated_at': '2026-02-01T00:00:00Z',
+      'pinned': true,
+      'fav': false,
+      'ws': null,
+      'tags': tags,
+      'deleted': false,
+    };
+
+void main() {
+  group('applyRemoteItem (الخادم أحدث)', () {
+    test('ينسخ content و type وليس الوسوم فقط', () {
+      final it = mk('1', content: 'old', type: ItemType.text);
+      applyRemoteItem(it, remote('1', content: 'https://a.com', type: 'link'),
+          DateTime.utc(2026, 2, 1));
+      expect(it.content, 'https://a.com');
+      expect(it.type, ItemType.link);
+      expect(it.pinned, true);
+      expect(it.updatedAt, DateTime.utc(2026, 2, 1));
+    });
+
+    test('لا يستبدل اسم ملف الصورة المحلية', () {
+      final it = mk('2', content: 'img_1.jpg', type: ItemType.image);
+      applyRemoteItem(it, remote('2', content: 'other'), DateTime.utc(2026, 2, 1));
+      expect(it.content, 'img_1.jpg');
+      expect(it.type, ItemType.image);
+    });
+
+    test('نوع مجهول من الخادم لا يُسقط المزامنة', () {
+      final it = mk('3');
+      applyRemoteItem(it, remote('3', type: 'future_type'), DateTime.utc(2026, 2, 1));
+      expect(it.type, ItemType.text);
+      expect(itemFromRemote(remote('4', type: 'weird')).type, ItemType.text);
+    });
+  });
+
+  group('externalAdds (عنصر QuickSave أثناء المزامنة)', () {
+    test('يُضمّ العنصر الجديد من التخزين', () {
+      final extra = externalAdds(
+        before: {'a'},
+        inMemory: ['a'],
+        disk: [mk('a'), mk('native')],
+      );
+      expect(extra.map((e) => e.id), ['native']);
+    });
+
+    test('عنصر حُذف من الذاكرة أثناء العملية لا يعود', () {
+      final extra = externalAdds(
+        before: {'a', 'b'},
+        inMemory: ['a'], // b حُذف أثناء المزامنة
+        disk: [mk('a'), mk('b')],
+      );
+      expect(extra, isEmpty);
+    });
+
+    test('المحذوف من الخادم أو في قائمة الحذف لا يعود', () {
+      final extra = externalAdds(
+        before: {'a'},
+        inMemory: ['a'],
+        disk: [mk('a'), mk('gone'), mk('tomb'), mk('native')],
+        exclude: {'gone', 'tomb'},
+      );
+      expect(extra.map((e) => e.id), ['native']);
+    });
+
+    test('ما أُضيف إلى الذاكرة أثناء العملية لا يُكرَّر', () {
+      final extra = externalAdds(
+        before: {'a'},
+        inMemory: ['a', 'new'],
+        disk: [mk('a'), mk('new')],
+      );
+      expect(extra, isEmpty);
+    });
+  });
+
+  test('parseItemsJson يتجاوز العنصر التالف ويحتفظ بالبقية', () {
+    final out = parseItemsJson([
+      mk('ok').toJson(),
+      {'id': 'bad'},
+      mk('ok2').toJson(),
+    ]);
+    expect(out.map((e) => e.id), ['ok', 'ok2']);
+  });
+
+  group('remainingTombs (FREE_LIMIT_REACHED)', () {
+    test('عند الحد: لا تُمسح قائمة الحذف', () {
+      final r = remainingTombs(storedNow: ['x', 'y'], sent: {'x', 'y'}, sentOk: false);
+      expect(r, {'x', 'y'});
+    });
+
+    test('عند النجاح: تُزال المُرسَلة وتبقى المضافة أثناء المزامنة', () {
+      final r = remainingTombs(
+          storedNow: ['x', 'y', 'late'], sent: {'x', 'y'}, sentOk: true);
+      expect(r, {'late'});
+    });
+  });
+
+  group('fetchAllPages (حد الصفوف)', () {
+    List<Map<String, dynamic>> rows(int n) =>
+        [for (var i = 0; i < n; i++) {'id': 'r$i'}];
+
+    Future<List<Map<String, dynamic>>> Function(int, int) server(int total, int cap) =>
+        (from, to) async {
+          final all = rows(total);
+          if (from >= total) return [];
+          final end = (to + 1 < total ? to + 1 : total);
+          final slice = all.sublist(from, end);
+          return slice.length > cap ? slice.sublist(0, cap) : slice;
+        };
+
+    test('2500 صف بسقف 1000', () async {
+      final r = await fetchAllPages(server(2500, 1000));
+      expect(r.length, 2500);
+      expect(r.map((e) => e['id']).toSet().length, 2500);
+    });
+
+    test('سقف خادم 500 أقل من حجم الصفحة لا يقطع الجلب', () async {
+      final r = await fetchAllPages(server(1700, 500));
+      expect(r.length, 1700);
+    });
+
+    test('جدول فارغ وحدّ مضبوط', () async {
+      expect(await fetchAllPages(server(0, 1000)), isEmpty);
+      expect((await fetchAllPages(server(1000, 1000))).length, 1000);
+    });
+  });
+}
