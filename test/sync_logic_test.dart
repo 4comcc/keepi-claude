@@ -1,3 +1,6 @@
+import 'dart:async';
+
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quick_keep/models.dart';
 import 'package:quick_keep/sync_logic.dart';
@@ -142,5 +145,128 @@ void main() {
       expect(await fetchAllPages(server(0, 1000)), isEmpty);
       expect((await fetchAllPages(server(1000, 1000))).length, 1000);
     });
+  });
+
+  group('mergeItems (النقطة 4: حذف أثناء الجلب)', () {
+    final now = DateTime.utc(2026, 3, 1);
+
+    test('عنصر حُذف أثناء الجلب (في tomb، والخادم ما زال يحمله) لا يعود', () {
+      final local = <Item>[mk('keep')];
+      final remoteRows = {'del': remote('del'), 'keep': remote('keep')};
+      final m = mergeItems(
+          local: local, remote: remoteRows, tomb: {'del'}, now: now);
+      expect(local.map((e) => e.id), ['keep']);
+      // ويُرسَل له صف حذف بنفس مفاتيح toRemote
+      expect(m.upDel.single['id'], 'del');
+      expect(m.upDel.single['deleted'], true);
+    });
+
+    test('قراءة tomb القديمة (قبل الحذف) كانت ستُعيده: يثبت سبب القراءة بعد الجلب', () {
+      final local = <Item>[];
+      mergeItems(local: local, remote: {'del': remote('del')}, tomb: {}, now: now);
+      expect(local.map((e) => e.id), ['del']);
+    });
+
+    test('عنصر جديد من الخادم يُضاف، وما حُذف في الخادم يُزال محلياً', () {
+      final local = <Item>[mk('a'), mk('b')];
+      final rem = {
+        'a': {...remote('a'), 'deleted': true},
+        'c': remote('c', content: 'new'),
+      };
+      final m = mergeItems(local: local, remote: rem, tomb: {}, now: now);
+      expect(local.map((e) => e.id).toSet(), {'b', 'c'});
+      expect(m.goneIds, {'a'});
+      expect(m.up.map((e) => e['id']), ['b']); // b غير موجود في الخادم فيُرفع
+    });
+
+    test('الأحدث محلياً يُرفع، والأحدث في الخادم يُطبَّق كاملاً', () {
+      final newerLocal = mk('l', content: 'mine', u: DateTime.utc(2026, 5, 1));
+      final newerRemote = mk('r', content: 'old', u: DateTime.utc(2026, 1, 1));
+      final m = mergeItems(
+        local: [newerLocal, newerRemote],
+        remote: {'l': remote('l'), 'r': remote('r', content: 'fresh')},
+        tomb: {},
+        now: now,
+      );
+      expect(m.up.map((e) => e['id']), ['l']);
+      expect(newerRemote.content, 'fresh');
+    });
+
+    test('الصور لا تُرفع', () {
+      final img = mk('i', type: ItemType.image, content: 'a.jpg');
+      final m = mergeItems(local: [img], remote: {}, tomb: {}, now: now);
+      expect(m.up, isEmpty);
+    });
+  });
+
+  group('AdoptGate (النقطة 2: لا مزامنة قبل اختيار المستخدم)', () {
+    test('الاستدعاءات المتزامنة تشترك في عملية واحدة (نافذة واحدة)', () async {
+      var calls = 0;
+      final c = Completer<bool>();
+      final g = AdoptGate((uid) {
+        calls++;
+        return c.future;
+      });
+      final f1 = g.ensure('u1'); // مستمع الجلسة
+      final f2 = g.ensure('u1'); // onDone
+      final f3 = g.ensure('u1'); // _sync
+      var syncStarted = false;
+      f3.then((_) => syncStarted = true);
+      await Future<void>.delayed(Duration.zero);
+      expect(calls, 1);
+      expect(syncStarted, false, reason: 'المزامنة تنتظر قرار المستخدم');
+      expect(g.isAdopted('u1'), false);
+      c.complete(true);
+      expect(await Future.wait([f1, f2, f3]), [true, true, true]);
+      expect(g.isAdopted('u1'), true);
+    });
+
+    test('إلغاء المستخدم: لا يُعدّ الحساب متبنّىً فتتوقف المزامنة', () async {
+      final g = AdoptGate((uid) async => false);
+      expect(await g.ensure('u1'), false);
+      expect(g.isAdopted('u1'), false);
+      expect(await g.ensure('u1'), false); // يُسأل من جديد عند المحاولة التالية
+    });
+
+    test('بعد النجاح لا يُسأل ثانية، وبعد الخروج يُعاد التقييم', () async {
+      var calls = 0;
+      final g = AdoptGate((uid) async {
+        calls++;
+        return true;
+      });
+      await g.ensure('u1');
+      await g.ensure('u1');
+      expect(calls, 1);
+      g.reset();
+      await g.ensure('u1');
+      expect(calls, 2);
+    });
+
+    test('بلا مستخدم: false', () async {
+      final g = AdoptGate((uid) async => true);
+      expect(await g.ensure(null), false);
+    });
+  });
+
+  testWidgets('النقطة 3: removeRoute يغلق شاشة الدخول فقط ولو فوقها نافذة حوار',
+      (tester) async {
+    final key = GlobalKey<NavigatorState>();
+    await tester.pumpWidget(MaterialApp(
+      navigatorKey: key,
+      home: const Text('home'),
+    ));
+    final authRoute = MaterialPageRoute<void>(builder: (_) => const Text('auth'));
+    key.currentState!.push(authRoute);
+    await tester.pumpAndSettle();
+    showDialog<void>(
+        context: key.currentContext!, builder: (_) => const Text('different-account'));
+    await tester.pumpAndSettle();
+    expect(find.text('different-account'), findsOneWidget);
+
+    key.currentState!.removeRoute(authRoute); // ما يفعله _closeAuthRoute
+    await tester.pumpAndSettle();
+    expect(find.text('different-account'), findsOneWidget,
+        reason: 'النافذة تبقى مفتوحة');
+    expect(find.text('auth'), findsNothing);
   });
 }

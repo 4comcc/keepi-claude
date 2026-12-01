@@ -239,12 +239,20 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     WidgetsBinding.instance.addObserver(this);
     L.locale.addListener(_onLang);
     _authSub = SyncService.authChanges.listen((_) async {
-      if (SyncService.signedIn) await _adoptOwner();
+      if (!SyncService.signedIn) {
+        _gate.reset();
+        if (mounted) setState(() {});
+        return;
+      }
+      final ok = await _gate.ensure(SyncService.uid);
+      if (ok && SyncService.signedIn) _closeAuthRoute();
       if (mounted) setState(() {});
-      if (SyncService.signedIn) _sync();
+      _sync();
     });
     _init();
   }
+
+  late final AdoptGate _gate = AdoptGate(_adoptOwner);
 
   void _onLang() {
     if (mounted) setState(() {});
@@ -1115,9 +1123,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   String _syncErr = '';
 
   /// المحفوظات مرتبطة بحساب واحد على الجهاز: عند دخول حساب مختلف نمسح النسخة المحلية.
-  Future<void> _adoptOwner() async {
-    final uid = SyncService.uid;
-    if (uid == null) return;
+  Future<bool> _adoptOwner(String uid) async {
     final prefs = await SharedPreferences.getInstance();
     final owner = prefs.getString('owner_uid');
     final hasLocal = _items.isNotEmpty || _workspaces.isNotEmpty;
@@ -1149,14 +1155,14 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
       );
       if (c == 'cancel' || c == null) {
         await SyncService.signOut();
-        return;
+        return false;
       }
       if (c == 'merge') {
         // نحتفظ بالعناصر ونسجّلها لهذا الحساب؛ نمسح فقط قائمة الحذف القديمة.
         await prefs.remove('tomb_v1');
         await prefs.setString('owner_uid', uid);
         await _loadItems();
-        return;
+        return true;
       }
     }
     if (owner != null && owner != uid) {
@@ -1170,25 +1176,45 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     }
     await prefs.setString('owner_uid', uid);
     await _loadItems();
+    return true;
   }
 
   /// تسجيل الدخول اختياري: التطبيق يعمل كاملاً بلا حساب، وهذه الشاشة للمزامنة فقط.
+  Route<void>? _authRoute;
+
+  /// يغلق شاشة الدخول المفتوحة من _openAuth فقط (لا أي مسار آخر فوقها،
+  /// مثل نافذة «حساب مختلف»).
+  void _closeAuthRoute() {
+    final r = _authRoute;
+    _authRoute = null;
+    if (r != null && r.isActive && mounted) {
+      Navigator.of(context).removeRoute(r);
+    }
+  }
+
   void _openAuth() {
     if (!SyncService.available) {
       _toast(tr('تعذّر الاتصال، تحقق من الإنترنت'));
       return;
     }
-    Navigator.of(context).push(MaterialPageRoute(
+    if (_authRoute?.isActive == true) return;
+    final route = MaterialPageRoute<void>(
       builder: (ctx) => AuthView(
         onLang: _langDialog,
-        onSkip: () => Navigator.of(ctx).pop(),
-        onDone: () {
-          if (ctx.mounted) Navigator.of(ctx).pop();
+        onSkip: _closeAuthRoute,
+        onDone: () async {
+          // لا إغلاق قبل أن ينتهي اختيار المستخدم في «حساب مختلف».
+          final ok = await _gate.ensure(SyncService.uid);
+          if (ok && SyncService.signedIn) _closeAuthRoute();
           if (mounted) setState(() {});
           _sync(manual: true);
         },
       ),
-    ));
+    );
+    _authRoute = route;
+    Navigator.of(context).push(route).whenComplete(() {
+      if (identical(_authRoute, route)) _authRoute = null;
+    });
   }
 
   void _scheduleSync() {
@@ -1212,17 +1238,27 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   Future<void> _sync({bool manual = false}) async {
     if (!SyncService.signedIn || _syncing) return;
     _syncing = true;
-    if (mounted) setState(() => _syncState = 'جارٍ المزامنة…');
-    final before = _items.map((e) => e.id).toSet();
     try {
+      // لا مزامنة قبل أن ينتهي اختيار المستخدم (دمج/مسح/إلغاء) لهذا الحساب.
+      final adopted = await _gate.ensure(SyncService.uid);
+      if (!adopted || !SyncService.signedIn) return;
+      if (mounted) setState(() => _syncState = 'جارٍ المزامنة…');
+      final before = _items.map((e) => e.id).toSet();
       final prefs = await SharedPreferences.getInstance();
-      final tomb = (prefs.getStringList('tomb_v1') ?? []).toSet();
       final now = DateTime.now().toUtc();
 
-      // ── مساحات العمل
+      // الجلب أولاً ثم قراءة قائمة الحذف مجدداً: أي حذف أثناء الجلب يجب ألا يعود.
       final rw = {
         for (final m in await SyncService.fetch('workspaces')) m['id'] as String: m
       };
+      final ri = {
+        for (final m in await SyncService.fetch('items')) m['id'] as String: m
+      };
+      await prefs.reload();
+      final tomb = (prefs.getStringList('tomb_v1') ?? []).toSet();
+      // من هنا حتى انتهاء الدمج لا يوجد await.
+
+      // ── مساحات العمل
       final upW = <Map<String, dynamic>>[];
       for (final id in tomb.where((e) => e.startsWith('w:'))) {
         final r = rw[id.substring(2)];
@@ -1260,62 +1296,15 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
           _workspaces.add(Workspace(r['id'], r['name'], DateTime.parse(r['updated_at']).toUtc()));
         }
       }
-      if (upW.isNotEmpty) await SyncService.upsert('workspaces', upW);
 
       // ── العناصر
-      final ri = {
-        for (final m in await SyncService.fetch('items')) m['id'] as String: m
-      };
-      final up = <Map<String, dynamic>>[];
-      final upDel = <Map<String, dynamic>>[];
-      for (final id in tomb.where((e) => !e.startsWith('w:'))) {
-        final r = ri[id];
-        if (r != null && r['deleted'] != true) {
-          // نفس مفاتيح toRemote تماماً: اختلاف المفاتيح داخل الدفعة يجعل
-          // الأعمدة الناقصة NULL (فيفشل user_id الافتراضي في سياسة RLS).
-          upDel.add({
-            'id': r['id'],
-            'type': r['type'],
-            'content': r['content'],
-            'created_at': r['created_at'],
-            'updated_at': now.toIso8601String(),
-            'pinned': r['pinned'] ?? false,
-            'fav': r['fav'] ?? false,
-            'ws': r['ws'],
-            'tags': r['tags'] ?? [],
-            'deleted': true,
-          });
-        }
-      }
-      final gone = <Item>[];
-      for (final it in _items) {
-        if (tomb.contains(it.id)) continue;
-        final r = ri[it.id];
-        if (r == null) {
-          if (it.type != ItemType.image) up.add(it.toRemote());
-        } else if (r['deleted'] == true) {
-          gone.add(it);
-        } else {
-          final ru = DateTime.parse(r['updated_at']).toUtc();
-          final lu = it.updatedAt.toUtc();
-          if (lu.isAfter(ru.add(const Duration(seconds: 1)))) {
-            up.add(it.toRemote());
-          } else if (ru.isAfter(lu)) {
-            applyRemoteItem(it, r, ru);
-          }
-        }
-      }
-      for (final g in gone) {
-        _items.remove(g);
-      }
-      final localI = _items.map((e) => e.id).toSet();
-      for (final r in ri.values) {
-        if (r['deleted'] != true &&
-            !localI.contains(r['id']) &&
-            !tomb.contains(r['id'])) {
-          _items.add(itemFromRemote(r));
-        }
-      }
+      final merged =
+          mergeItems(local: _items, remote: ri, tomb: tomb, now: now);
+      final up = merged.up;
+      final upDel = merged.upDel;
+      final goneIds = merged.goneIds;
+      if (mounted) setState(() {});
+      if (upW.isNotEmpty) await SyncService.upsert('workspaces', upW);
       var limit = false;
       var tombsSent = true;
       // المحذوفات أولاً وبدفعة مستقلة: فشل رفع العناصر الجديدة (الحد المجاني)
@@ -1350,7 +1339,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
           ).toList());
       await _saveKeepingExternal(before, schedule: false, exclude: {
         ...tomb,
-        ...gone.map((e) => e.id),
+        ...goneIds,
       });
       await prefs.setString(
           _wsKey, jsonEncode(_workspaces.map((e) => e.toJson()).toList()));

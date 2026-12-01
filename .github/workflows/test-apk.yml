@@ -1,0 +1,74 @@
+name: Test APK (branch, no release)
+
+# يبني APK تجريبياً واحداً من أي فرع ويرفعه كـ artifact فقط:
+# لا release ولا نشر للويب.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  apk:
+    if: github.ref != 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Generate platform folders
+        run: flutter create --org com.egyptweb --project-name quick_keep --platforms=android .
+
+      - name: Add native code
+        run: |
+          d=android/app/src/main/kotlin/com/egyptweb/keepi
+          mkdir -p "$d"
+          rm -rf android/app/src/main/kotlin/com/egyptweb/quick_keep
+          cp tool/*.kt "$d/"
+          mkdir -p android/app/src/main/res
+          cp -r tool/res/. android/app/src/main/res/
+
+      - name: Signing key and package id
+        env:
+          KEEPI_UPLOAD_PASS: ${{ secrets.KEEPI_UPLOAD_PASS }}
+        run: python3 tool/patch_signing.py
+
+      - name: Raise minSdk to 23 and compileSdk to 37
+        run: |
+          f=$(ls android/app/build.gradle* | head -1)
+          sed -i 's/minSdk = flutter.minSdkVersion/minSdk = 23/; s/minSdkVersion flutter.minSdkVersion/minSdkVersion 23/' "$f"
+          sed -i 's/compileSdk = flutter.compileSdkVersion/compileSdk = 37/; s/compileSdkVersion flutter.compileSdkVersion/compileSdkVersion 37/' "$f"
+
+      - run: flutter pub get
+      - run: dart run flutter_launcher_icons
+
+      - name: Run tests first
+        run: |
+          rm -f test/widget_test.dart
+          flutter test
+
+      - name: Stamp build label
+        run: sed -i "s/const kBuildLabel = 'dev';/const kBuildLabel = 'test-${{ github.run_number }}';/" lib/main.dart
+
+      - name: Build full APK
+        env:
+          KEEPI_UPLOAD_PASS: ${{ secrets.KEEPI_UPLOAD_PASS }}
+        run: |
+          KEEPI_VARIANT=full python3 tool/patch_android.py
+          flutter build apk --release --build-number=${{ github.run_number }} --build-name=1.0.${{ github.run_number }}
+          cp build/app/outputs/flutter-apk/app-release.apk Keepi-test.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Keepi-test-apk
+          path: Keepi-test.apk
+          retention-days: 14

@@ -94,3 +94,108 @@ Set<String> remainingTombs({
   required bool sentOk,
 }) =>
     sentOk ? storedNow.toSet().difference(sent) : storedNow.toSet();
+
+/// نتيجة دمج العناصر: صفوف تُرفع، وصفوف حذف (tombstones)، ومعرّفات حُذفت من الخادم.
+class ItemMerge {
+  final List<Map<String, dynamic>> up;
+  final List<Map<String, dynamic>> upDel;
+  final Set<String> goneIds;
+  ItemMerge(this.up, this.upDel, this.goneIds);
+}
+
+/// يدمج عناصر الخادم [remote] مع [local] (يعدّل القائمة في مكانها).
+/// [tomb] يجب أن تُقرأ **بعد** الجلب مباشرة، وإلا عاد عنصر حُذف أثناءه.
+/// الدالة متزامنة بلا await كي لا يتخلّلها تعديل من واجهة المستخدم.
+ItemMerge mergeItems({
+  required List<Item> local,
+  required Map<String, Map<String, dynamic>> remote,
+  required Set<String> tomb,
+  required DateTime now,
+}) {
+  final up = <Map<String, dynamic>>[];
+  final upDel = <Map<String, dynamic>>[];
+  for (final id in tomb.where((e) => !e.startsWith('w:'))) {
+    final r = remote[id];
+    if (r != null && r['deleted'] != true) {
+      // نفس مفاتيح toRemote تماماً: اختلاف المفاتيح داخل الدفعة يجعل
+      // الأعمدة الناقصة NULL (فيفشل user_id الافتراضي في سياسة RLS).
+      upDel.add({
+        'id': r['id'],
+        'type': r['type'],
+        'content': r['content'],
+        'created_at': r['created_at'],
+        'updated_at': now.toIso8601String(),
+        'pinned': r['pinned'] ?? false,
+        'fav': r['fav'] ?? false,
+        'ws': r['ws'],
+        'tags': r['tags'] ?? [],
+        'deleted': true,
+      });
+    }
+  }
+  final gone = <Item>[];
+  for (final it in local) {
+    if (tomb.contains(it.id)) continue;
+    final r = remote[it.id];
+    if (r == null) {
+      if (it.type != ItemType.image) up.add(it.toRemote());
+    } else if (r['deleted'] == true) {
+      gone.add(it);
+    } else {
+      final ru = DateTime.parse(r['updated_at']).toUtc();
+      final lu = it.updatedAt.toUtc();
+      if (lu.isAfter(ru.add(const Duration(seconds: 1)))) {
+        up.add(it.toRemote());
+      } else if (ru.isAfter(lu)) {
+        applyRemoteItem(it, r, ru);
+      }
+    }
+  }
+  for (final g in gone) {
+    local.remove(g);
+  }
+  final localIds = local.map((e) => e.id).toSet();
+  for (final r in remote.values) {
+    if (r['deleted'] != true &&
+        !localIds.contains(r['id']) &&
+        !tomb.contains(r['id'])) {
+      local.add(itemFromRemote(r));
+    }
+  }
+  return ItemMerge(up, upDel, gone.map((e) => e.id).toSet());
+}
+
+/// يضمن أن اختيار «حساب مختلف» (دمج/مسح/إلغاء) ينتهي قبل أي مزامنة،
+/// ومن كل المسارات (مستمع الجلسة، onDone، المزامنة الدورية، بدء التطبيق).
+class AdoptGate {
+  final Future<bool> Function(String uid) _adopt;
+  AdoptGate(this._adopt);
+
+  String? _doneUid;
+  String? _pendingUid;
+  Future<bool>? _pending;
+
+  /// المعرّف الذي اكتمل تبنّيه.
+  String? get adoptedUid => _doneUid;
+
+  bool isAdopted(String? uid) => uid != null && uid == _doneUid;
+
+  /// يعيد true إن صار [uid] مُتبنّىً. الاستدعاءات المتزامنة تشترك في نفس العملية.
+  Future<bool> ensure(String? uid) {
+    if (uid == null) return Future.value(false);
+    if (uid == _doneUid) return Future.value(true);
+    if (_pending != null && _pendingUid == uid) return _pending!;
+    _pendingUid = uid;
+    final f = _adopt(uid).then((ok) {
+      if (ok) _doneUid = uid;
+      return ok;
+    }).whenComplete(() {
+      _pending = null;
+      _pendingUid = null;
+    });
+    return _pending = f;
+  }
+
+  /// عند تسجيل الخروج يُعاد التقييم في الدخول التالي.
+  void reset() => _doneUid = null;
+}
