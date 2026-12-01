@@ -1,5 +1,8 @@
 // نماذج البيانات (بلا اعتماد على واجهة Flutter ليسهل اختبارها).
 
+/// عدد ألوان البطاقات الجاهزة (الألوان نفسها في الواجهة).
+const kCardColorCount = 8;
+
 enum ItemType { text, link, image, video }
 
 class Item {
@@ -26,8 +29,30 @@ class Item {
     if (v.trim().isNotEmpty) tags.add('$_np${v.trim()}');
   }
 
+  /// لون البطاقة يُحفظ كوسم خفي (مثل الملاحظة) فيُزامَن دون تغيير قاعدة البيانات.
+  static const _cp = '\u200bcolor:';
+
+  /// فهرس اللون في [kCardColors] أو null (اللون الافتراضي حسب النوع).
+  int? get colorIdx {
+    for (final t in tags) {
+      if (t.startsWith(_cp)) {
+        final i = int.tryParse(t.substring(_cp.length));
+        if (i != null && i >= 0 && i < kCardColorCount) return i;
+      }
+    }
+    return null;
+  }
+
+  set colorIdx(int? v) {
+    tags.removeWhere((t) => t.startsWith(_cp));
+    if (v != null && v >= 0 && v < kCardColorCount) tags.add('$_cp$v');
+  }
+
+  /// وسم لا يظهر ولا يدخل في البحث (اللون). الملاحظة تدخل في البحث.
+  static bool isColorTag(String t) => t.startsWith(_cp);
+
   List<String> get shownTags =>
-      tags.where((t) => !t.startsWith(_np)).toList();
+      tags.where((t) => !t.startsWith(_np) && !t.startsWith(_cp)).toList();
 
   Item({
     required this.id,

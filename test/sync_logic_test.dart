@@ -30,6 +30,7 @@ Map<String, dynamic> remote(String id,
     };
 
 void main() {
+  colorTests();
   group('applyRemoteItem (الخادم أحدث)', () {
     test('ينسخ content و type وليس الوسوم فقط', () {
       final it = mk('1', content: 'old', type: ItemType.text);
@@ -268,5 +269,37 @@ void main() {
     expect(find.text('different-account'), findsOneWidget,
         reason: 'النافذة تبقى مفتوحة');
     expect(find.text('auth'), findsNothing);
+  });
+}
+
+void colorTests() {
+  group('لون البطاقة (وسم خفي)', () {
+    test('يُحفظ ويُقرأ ولا يظهر بين الوسوم', () {
+      final it = mk('c');
+      it.tags = ['عمل'];
+      it.colorIdx = 3;
+      expect(it.colorIdx, 3);
+      expect(it.shownTags, ['عمل']);
+      it.colorIdx = null;
+      expect(it.colorIdx, isNull);
+      expect(it.tags, ['عمل']);
+    });
+
+    test('قيمة خارج النطاق أو تالفة تُهمل', () {
+      final it = mk('c2');
+      it.tags = ['​color:99', '​color:x'];
+      expect(it.colorIdx, isNull);
+    });
+
+    test('يتعايش مع الملاحظة ويمرّ عبر JSON والمزامنة', () {
+      final it = mk('c3');
+      it.note = 'ملاحظة';
+      it.colorIdx = 5;
+      final back = Item.fromJson(it.toJson());
+      expect(back.colorIdx, 5);
+      expect(back.note, 'ملاحظة');
+      final rem = itemFromRemote({...remote('c3'), 'tags': it.tags});
+      expect(rem.colorIdx, 5);
+    });
   });
 }

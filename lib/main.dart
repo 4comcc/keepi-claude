@@ -52,6 +52,18 @@ class Brand {
   static const surfaceDark = Color(0xFF15281F);
 }
 
+/// ألوان البطاقات الجاهزة (متناغمة مع هوية Keepi)، والترتيب ثابت لأنه يُحفظ كفهرس.
+const kCardColors = <Color>[
+  Color(0xFF2BA58A), // أخضر
+  Color(0xFFFFB703), // كهرماني
+  Color(0xFFE5484D), // أحمر
+  Color(0xFFF28C38), // برتقالي
+  Color(0xFF3C8DAD), // أزرق
+  Color(0xFF8B6BD1), // بنفسجي
+  Color(0xFFD6579C), // وردي
+  Color(0xFF7A8B86), // رمادي
+];
+
 class QuickKeepApp extends StatelessWidget {
   const QuickKeepApp({super.key});
 
@@ -1055,10 +1067,95 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     }
   }
 
+  Future<void> _pickColor(Item it) async {
+    final dark = _dark;
+    final res = await showModalBottomSheet<int>(
+      context: context,
+      showDragHandle: true,
+      backgroundColor: dark ? Brand.surfaceDark : Brand.bgLight,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+      ),
+      builder: (ctx) {
+        Widget dot(int? idx) {
+          final sel = it.colorIdx == idx;
+          final c = idx == null ? null : kCardColors[idx];
+          return Semantics(
+            label: idx == null ? tr('بدون لون') : '${tr('لون')} ${idx + 1}',
+            button: true,
+            child: InkResponse(
+              onTap: () => Navigator.pop(ctx, idx ?? -1),
+              radius: 28,
+              child: Container(
+                width: 44,
+                height: 44,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: c ?? (dark ? const Color(0xFF1E3A30) : Colors.white),
+                  border: Border.all(
+                    color: sel
+                        ? (dark ? Colors.white : Brand.tealDeep)
+                        : Colors.black.withValues(alpha: 0.12),
+                    width: sel ? 2.6 : 1,
+                  ),
+                ),
+                child: sel
+                    ? Icon(Icons.check_rounded,
+                        size: 22,
+                        color: c == null
+                            ? (dark ? Colors.white : Brand.tealDeep)
+                            : Colors.white)
+                    : (idx == null
+                        ? Icon(Icons.format_color_reset_rounded,
+                            size: 20,
+                            color: dark ? Brand.mint : Brand.tealDeep)
+                        : null),
+              ),
+            ),
+          );
+        }
+
+        return SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(20, 0, 20, 18),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(2, 0, 2, 14),
+                  child: Text(tr('لون البطاقة'),
+                      style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w800,
+                          color: dark ? Colors.white : Brand.tealDeep)),
+                ),
+                Wrap(
+                  spacing: 12,
+                  runSpacing: 12,
+                  children: [
+                    dot(null),
+                    for (var i = 0; i < kCardColors.length; i++) dot(i),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+    if (res == null) return;
+    it.colorIdx = res < 0 ? null : res;
+    it.updatedAt = DateTime.now().toUtc();
+    await _save();
+    if (mounted) setState(() {});
+  }
+
   Future<void> _editTags(Item it) async {
     final n = await _askName(tr('الوسوم (افصل بينها بفاصلة)'), it.shownTags.join('، '));
     if (n == null) return;
     final keepNote = it.note;
+    final keepColor = it.colorIdx;
     it.tags = n
         .split(RegExp(r'[,،\n]'))
         .map((e) => e.trim().replaceFirst('#', ''))
@@ -1067,6 +1164,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
         .take(8)
         .toList();
     it.note = keepNote;
+    it.colorIdx = keepColor;
     it.updatedAt = DateTime.now().toUtc();
     await _save();
     setState(() {});
@@ -1747,7 +1845,9 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
       if (_wsFilter != null && e.ws != _wsFilter) return false;
       if (_query.isNotEmpty) {
         final q = _query.toLowerCase().replaceFirst('#', '');
-        if (e.tags.any((t) => t.toLowerCase().contains(q))) return true;
+        if (e.tags.any((t) => !Item.isColorTag(t) && t.toLowerCase().contains(q))) {
+          return true;
+        }
         if (e.type == ItemType.image) return false;
         return e.content.toLowerCase().contains(q);
       }
@@ -2349,7 +2449,13 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   Widget _card(Item it) {
     final cs = Theme.of(context).colorScheme;
     final kind = it.kind;
-    final accent = _accent(kind);
+    final custom = it.colorIdx;
+    final accent = custom != null ? kCardColors[custom] : _accent(kind);
+    // خلفية خفيفة جداً بلون البطاقة المختار (لا شيء للون الافتراضي).
+    final cardBg = custom == null
+        ? cs.surface
+        : Color.alphaBlend(
+            accent.withValues(alpha: _dark ? 0.16 : 0.10), cs.surface);
 
     final Widget body;
     switch (kind) {
@@ -2467,7 +2573,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
       child: Container(
         margin: const EdgeInsets.only(bottom: 10),
         decoration: BoxDecoration(
-          color: cs.surface,
+          color: cardBg,
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
             color: it.pinned
@@ -2694,7 +2800,9 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                                     ? _editTags(it)
                                     : v == 'share'
                                         ? _shareItem(it)
-                                        : _moveItem(it),
+                                        : v == 'color'
+                                            ? _pickColor(it)
+                                            : _moveItem(it),
                                 itemBuilder: (_) => [
                                   PopupMenuItem(
                                     value: 'share',
@@ -2710,6 +2818,15 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                                       const Icon(Icons.sell_outlined, size: 20),
                                       const SizedBox(width: 10),
                                       Text(tr('وسوم')),
+                                    ]),
+                                  ),
+                                  PopupMenuItem(
+                                    value: 'color',
+                                    child: Row(children: [
+                                      const Icon(Icons.palette_outlined,
+                                          size: 20),
+                                      const SizedBox(width: 10),
+                                      Text(tr('لون')),
                                     ]),
                                   ),
                                   PopupMenuItem(
