@@ -2756,34 +2756,51 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   // ─────────────────────── قوائم الإضافة ───────────────────────
 
   void _showAddMenu() {
+    final dark = _dark;
     showModalBottomSheet(
       context: context,
       showDragHandle: true,
+      backgroundColor: dark ? Brand.surfaceDark : Brand.bgLight,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+      ),
       builder: (ctx) => SafeArea(
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 0, 16, 18),
+          padding: const EdgeInsets.fromLTRB(18, 0, 18, 22),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Padding(
-                padding: EdgeInsets.fromLTRB(4, 0, 4, 16),
-                child: Text(tr('إضافة جديدة'),
-                    style:
-                        TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                padding: const EdgeInsets.fromLTRB(4, 0, 4, 18),
+                child: Row(children: [
+                  Container(
+                    width: 6,
+                    height: 22,
+                    decoration: BoxDecoration(
+                      color: Brand.amber,
+                      borderRadius: BorderRadius.circular(3),
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Text(tr('إضافة جديدة'),
+                      style: TextStyle(
+                          fontSize: 19,
+                          fontWeight: FontWeight.w800,
+                          color: dark ? Colors.white : Brand.tealDeep)),
+                ]),
               ),
               Row(
                 children: [
                   _addTile(ctx, Icons.content_paste_rounded, tr('لصق'),
-                      Brand.tealLight, _pasteAndSave),
+                      _pasteAndSave,
+                      primary: true),
                   _addTile(ctx, Icons.edit_note_rounded, tr('كتابة'),
-                      Brand.tealMid, _showAddText),
+                      _showAddText),
                   if (!kIsWeb) ...[
-                    _addTile(ctx, Icons.photo_library_outlined, tr('معرض'),
-                        const Color(0xFFE09A00),
+                    _addTile(ctx, Icons.photo_library_rounded, tr('معرض'),
                         () => _pickImage(ImageSource.gallery)),
-                    _addTile(ctx, Icons.photo_camera_outlined, tr('كاميرا'),
-                        const Color(0xFF3C8DAD),
+                    _addTile(ctx, Icons.photo_camera_rounded, tr('كاميرا'),
                         () => _pickImage(ImageSource.camera)),
                   ],
                 ],
@@ -2795,11 +2812,63 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     );
   }
 
-  Widget _addTile(BuildContext ctx, IconData icon, String label, Color color,
-      VoidCallback onTap) {
+  /// دوائر بنفس لغة أزرار الرأس: بيضاء بظل خفيف وأيقونة تيل داكن،
+  /// والإجراء الرئيسي (اللصق) أخضر متدرّج بحلقة كهرمانية مثل أيقونة التطبيق.
+  Widget _addTile(BuildContext ctx, IconData icon, String label,
+      VoidCallback onTap,
+      {bool primary = false}) {
+    final dark = _dark;
+    final Widget circle = primary
+        ? Container(
+            width: 68,
+            height: 68,
+            padding: const EdgeInsets.all(3),
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              border: Border.all(color: Brand.amber, width: 2.2),
+              boxShadow: [
+                BoxShadow(
+                  color: Brand.tealDeep.withValues(alpha: 0.35),
+                  blurRadius: 10,
+                  offset: const Offset(0, 4),
+                ),
+              ],
+            ),
+            child: Container(
+              decoration: const BoxDecoration(
+                shape: BoxShape.circle,
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [Brand.tealLight, Brand.tealDeep],
+                ),
+              ),
+              child: Icon(icon, color: Colors.white, size: 29),
+            ),
+          )
+        : Container(
+            width: 68,
+            height: 68,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: dark ? const Color(0xFF1E3A30) : Colors.white,
+              border: Border.all(
+                  color: Brand.tealLight.withValues(alpha: dark ? 0.35 : 0.28),
+                  width: 1.4),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: dark ? 0.3 : 0.10),
+                  blurRadius: 8,
+                  offset: const Offset(0, 3),
+                ),
+              ],
+            ),
+            child: Icon(icon,
+                color: dark ? Brand.mint : Brand.tealDeep, size: 28),
+          );
     return Expanded(
       child: InkWell(
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(22),
         onTap: () {
           Navigator.pop(ctx);
           onTap();
@@ -2808,19 +2877,13 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
           padding: const EdgeInsets.symmetric(vertical: 6),
           child: Column(
             children: [
-              Container(
-                width: 58,
-                height: 58,
-                decoration: BoxDecoration(
-                  color: color.withValues(alpha: 0.16),
-                  borderRadius: BorderRadius.circular(20),
-                ),
-                child: Icon(icon, color: color, size: 28),
-              ),
-              const SizedBox(height: 8),
+              circle,
+              const SizedBox(height: 9),
               Text(label,
-                  style: const TextStyle(
-                      fontWeight: FontWeight.w500, fontSize: 13.5)),
+                  style: TextStyle(
+                      fontWeight: primary ? FontWeight.w800 : FontWeight.w600,
+                      fontSize: 13.5,
+                      color: dark ? Colors.white70 : Brand.tealDarkest)),
             ],
           ),
         ),
