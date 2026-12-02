@@ -19,6 +19,7 @@ dependencies:
   url_launcher: ^6.3.0
   supabase_flutter: ^2.8.0
   share_plus: ^10.1.4
+  crypto: ^3.0.3
 
 dev_dependencies:
   flutter_test:

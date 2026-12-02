@@ -17,6 +17,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import 'auth_view.dart';
 import 'build_flags.dart';
+import 'clip_hash.dart';
 import 'edit_page.dart';
 import 'help.dart';
 import 'intro_view.dart';
@@ -228,7 +229,8 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
       _toast(tr('تعذّر تشغيل النقطة العائمة'));
     }
   }
-  static const _lastClipKey = 'last_clip';
+  static const _lastClipKey = 'last_clip_h'; // بصمة فقط، لا النص
+  static const _legacyClipKey = 'last_clip'; // كان يخزّن النص الخام
 
   final List<Item> _items = [];
   final _search = TextEditingController();
@@ -242,7 +244,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   StreamSubscription? _shareSub;
   bool _ready = false;
   bool _suggest = true;
-  String? _lastClip;
+  String? _lastClipHash;
   String? _suggestion; // نص مقترح للحفظ من الحافظة
 
   bool get _dark => Theme.of(context).brightness == Brightness.dark;
@@ -322,7 +324,13 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     }
     final prefs = await SharedPreferences.getInstance();
     _suggest = prefs.getBool(_suggestKey) ?? true;
-    _lastClip = prefs.getString(_lastClipKey);
+    _lastClipHash = prefs.getString(_lastClipKey);
+    final legacy = prefs.getString(_legacyClipKey);
+    if (legacy != null) {
+      _lastClipHash ??= clipHash(legacy);
+      await prefs.setString(_lastClipKey, _lastClipHash!);
+      await prefs.remove(_legacyClipKey);
+    }
     await _loadItems();
     _trashPurge();
     _bubbleSync();
@@ -431,10 +439,12 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     if (kIsWeb || !_suggest || !_ready || !mounted) return;
     final data = await Clipboard.getData(Clipboard.kTextPlain);
     final text = data?.text?.trim() ?? '';
-    if (text.isEmpty || text == _lastClip) return;
-    _lastClip = text;
+    if (text.isEmpty) return;
+    final h = clipHash(text);
+    if (h == _lastClipHash) return;
+    _lastClipHash = h;
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setString(_lastClipKey, text);
+    await prefs.setString(_lastClipKey, h);
     if (_items.any((e) => e.content == text)) return;
     if (mounted) setState(() => _suggestion = text);
   }

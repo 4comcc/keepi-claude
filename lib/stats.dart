@@ -58,8 +58,18 @@ class Stats {
     await _once('first_save');
   }
 
+  /// قفل: عمليات _once تُنفَّذ واحدة تلو الأخرى، فلا يُرسَل الحدث مرتين
+  /// (مثل onOpen عند البدء والعودة معاً) ولا تضيع كتابة قائمة المُرسَل.
+  Future<void> _lock = Future.value();
+
   /// يرسل الحدث مرة واحدة فقط؛ إن فشل الإرسال (بلا إنترنت) يُعاد لاحقاً.
-  Future<void> _once(String name) async {
+  Future<void> _once(String name) {
+    final run = _lock.then((_) => _onceUnlocked(name));
+    _lock = run.catchError((_) {});
+    return run;
+  }
+
+  Future<void> _onceUnlocked(String name) async {
     final prefs = await SharedPreferences.getInstance();
     final sent = prefs.getStringList(sentKey) ?? <String>[];
     if (sent.contains(name)) return;
