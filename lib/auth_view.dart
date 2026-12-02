@@ -7,7 +7,11 @@ import 'sync.dart';
 class AuthView extends StatefulWidget {
   final VoidCallback onLang;
   final VoidCallback onDone;
-  const AuthView({super.key, required this.onLang, required this.onDone});
+
+  /// عند تمريرها يظهر خيار «المتابعة بدون حساب» (تسجيل الدخول اختياري).
+  final VoidCallback? onSkip;
+  const AuthView(
+      {super.key, required this.onLang, required this.onDone, this.onSkip});
 
   @override
   State<AuthView> createState() => _AuthViewState();
@@ -271,6 +275,14 @@ class _AuthViewState extends State<AuthView> {
                         style: const TextStyle(
                             fontSize: 15, fontWeight: FontWeight.w700)),
                   ),
+                  if (widget.onSkip != null)
+                    TextButton(
+                      onPressed: _busy ? null : widget.onSkip,
+                      child: Text(tr('المتابعة بدون حساب'),
+                          style: TextStyle(
+                              fontSize: 14.5,
+                              color: cs.onSurface.withValues(alpha: 0.7))),
+                    ),
                   const SizedBox(height: 6),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
@@ -281,7 +293,7 @@ class _AuthViewState extends State<AuthView> {
                       const SizedBox(width: 6),
                       Flexible(
                         child: Text(
-                          tr('محفوظاتك خاصة بك وتظهر بعد تسجيل الدخول'),
+                          tr('الحساب اختياري، ويفيد في مزامنة محفوظاتك بين أجهزتك'),
                           textAlign: TextAlign.center,
                           style: TextStyle(
                               fontSize: 12.5,

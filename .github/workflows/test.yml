@@ -1,0 +1,24 @@
+name: Test
+
+on:
+  push:
+    branches: ['**']
+    paths: ['lib/**', 'test/**', 'pubspec.yaml', '.github/workflows/test.yml']
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Prepare (generated project files are not committed)
+        run: |
+          flutter create --org com.egyptweb --project-name quick_keep --platforms=android .
+          rm -f test/widget_test.dart
+      - run: flutter pub get
+      - run: flutter analyze --no-fatal-infos --no-fatal-warnings lib test
+      - run: flutter test
