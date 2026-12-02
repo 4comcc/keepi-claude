@@ -1282,7 +1282,8 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   // ───────────── الحساب والمزامنة ─────────────
   Timer? _syncTimer;
   StreamSubscription? _authSub;
-  bool _syncing = false;
+  /// مزامنة واحدة في كل مرة؛ ما يُطلب أثناءها يُعاد تشغيله بعدها مرة واحدة.
+  late final SyncRunner _syncRunner = SyncRunner((m) => _syncOnce(manual: m));
   String _syncState = '';
   String _syncErr = '';
 
@@ -1400,8 +1401,12 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   }
 
   Future<void> _sync({bool manual = false}) async {
-    if (!SyncService.signedIn || _syncing) return;
-    _syncing = true;
+    if (!SyncService.signedIn) return;
+    await _syncRunner.run(manual: manual);
+  }
+
+  Future<void> _syncOnce({bool manual = false}) async {
+    if (!SyncService.signedIn) return;
     try {
       // لا مزامنة قبل أن ينتهي اختيار المستخدم (دمج/مسح/إلغاء) لهذا الحساب.
       final adopted = await _gate.ensure(SyncService.uid);
@@ -1505,6 +1510,10 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
         ...tomb,
         ...goneIds,
       });
+      // صورة حُذفت من الخادم: نحذف ملفها المحلي أيضاً كي لا يبقى يتيماً.
+      for (final f in merged.goneImageFiles) {
+        await _trashFile({'type': 'image', 'content': f});
+      }
       await prefs.setString(
           _wsKey, jsonEncode(_workspaces.map((e) => e.toJson()).toList()));
       _syncErr = '';
@@ -1518,8 +1527,6 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
       if (_syncErr.length > 260) _syncErr = _syncErr.substring(0, 260);
       if (mounted) setState(() => _syncState = 'تعذّرت المزامنة');
       if (manual) _toast(tr('تعذّرت المزامنة، تحقق من الإنترنت'));
-    } finally {
-      _syncing = false;
     }
   }
 
@@ -1971,11 +1978,15 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
 
   Future<void> _open(Item it) async {
     final v = it.videoUrl;
-    if (v != null) {
-      await launchUrl(Uri.parse(v), mode: LaunchMode.externalApplication);
-    } else if (it.type == ItemType.link) {
-      await launchUrl(Uri.parse(it.content),
-          mode: LaunchMode.externalApplication);
+    if (v != null || it.type == ItemType.link) {
+      // رابط تالف أو لا تطبيق يفتحه: رسالة بدل استثناء غير معالج.
+      try {
+        final ok = await launchUrl(Uri.parse(v ?? it.content.trim()),
+            mode: LaunchMode.externalApplication);
+        if (!ok) _toast(tr('تعذّر فتح الرابط'));
+      } catch (_) {
+        _toast(tr('تعذّر فتح الرابط'));
+      }
     } else if (it.type == ItemType.image) {
       if (!mounted) return;
       Navigator.push(
@@ -1993,7 +2004,18 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                 child: kIsWeb
                     ? const Icon(Icons.image_not_supported_outlined,
                         color: Colors.white54, size: 64)
-                    : Image.file(File(p.join(_imgDir.path, it.content))),
+                    : Image.file(
+                        File(p.join(_imgDir.path, it.content)),
+                        // بدقة الشاشة ×2 للتكبير، بدل فك الصورة بحجمها الأصلي
+                        cacheWidth: (MediaQuery.sizeOf(context).width *
+                                MediaQuery.devicePixelRatioOf(context) *
+                                2)
+                            .round(),
+                        errorBuilder: (_, __, ___) => const Icon(
+                            Icons.broken_image_outlined,
+                            color: Colors.white54,
+                            size: 64),
+                      ),
               ),
             ),
           ),
@@ -2591,6 +2613,17 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                   height: 180,
                   width: double.infinity,
                   fit: BoxFit.cover,
+                  // بعرض البطاقة على الشاشة فقط: صور الكاميرا الكبيرة كانت
+                  // تُفك بحجمها الكامل في الذاكرة لكل بطاقة.
+                  cacheWidth: (MediaQuery.sizeOf(context).width *
+                          MediaQuery.devicePixelRatioOf(context))
+                      .round(),
+                  errorBuilder: (_, __, ___) => Container(
+                    height: 120,
+                    color: cs.onSurface.withValues(alpha: 0.06),
+                    child: Icon(Icons.broken_image_outlined,
+                        size: 40, color: cs.onSurface.withValues(alpha: 0.4)),
+                  ),
                 ),
         );
       case ItemType.video:
