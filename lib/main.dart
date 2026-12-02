@@ -378,6 +378,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     L.locale.removeListener(_onLang);
     WidgetsBinding.instance.removeObserver(this);
     _shareSub?.cancel();
+    _undoTimer?.cancel();
     _search.dispose();
     super.dispose();
   }
@@ -520,14 +521,20 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     setState(() {}); // متزامن: مطلوب من Dismissible
     _addTomb(it.id).then((_) => _save());
     await _trashAdd(it);
+    if (!mounted) return;
     final messenger = ScaffoldMessenger.of(context);
     messenger.hideCurrentSnackBar();
     final ctrl = messenger.showSnackBar(
       SnackBar(
         content: Text(tr('تم الحذف')),
+        duration: _undoDuration,
+        // في Flutter الحديث يبقى شريط فيه زر حتى يُغلق يدوياً؛ نلغي ذلك.
+        persist: false,
         action: SnackBarAction(
           label: tr('تراجع'),
           onPressed: () async {
+            // وقت جديد كي يغلب حذفاً سبق أن وصل إلى الخادم.
+            it.updatedAt = DateTime.now().toUtc();
             _items.insert(math.min(idx, _items.length), it);
             await _removeTomb(it.id);
             await _trashRemove(it.id);
@@ -537,7 +544,30 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
         ),
       ),
     );
-    await ctrl.closed;
+    // لا نعتمد على ctrl.closed وحده: مؤقّت احتياطي يغلقه بعد المدة.
+    _undoBar = ctrl;
+    _undoTimer?.cancel();
+    _undoTimer = Timer(_undoDuration + const Duration(milliseconds: 500), () {
+      if (identical(_undoBar, ctrl)) _hideUndo();
+    });
+    ctrl.closed.then((_) {
+      if (identical(_undoBar, ctrl)) _undoBar = null;
+    });
+  }
+
+  static const _undoDuration = Duration(seconds: 4);
+  ScaffoldFeatureController<SnackBar, SnackBarClosedReason>? _undoBar;
+  Timer? _undoTimer;
+
+  /// يخفي شريط «تم الحذف / تراجع» عند أي إجراء آخر.
+  void _hideUndo() {
+    final c = _undoBar;
+    if (c == null) return;
+    _undoBar = null;
+    _undoTimer?.cancel();
+    try {
+      c.close();
+    } catch (_) {}
   }
 
   static const _trashKey = 'trash_v1';
@@ -1985,7 +2015,10 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
         systemNavigationBarColor: Colors.transparent,
       ),
       child: Scaffold(
-        body: Column(
+        body: Listener(
+          // أي لمسة في الشاشة (غير الشريط نفسه) تخفي شريط التراجع.
+          onPointerDown: (_) => _hideUndo(),
+          child: Column(
           children: [
             _header(),
             _wsBar(),
@@ -2035,12 +2068,13 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                   : items.isEmpty
                       ? _empty()
                       : ListView.builder(
-                          padding: const EdgeInsets.fromLTRB(14, 8, 14, 110),
+                          padding: const EdgeInsets.fromLTRB(14, 8, 14, 170),
                           itemCount: items.length,
                           itemBuilder: (_, i) => _card(items[i]),
                         ),
             ),
           ],
+          ),
         ),
         floatingActionButton: Material(
           color: Brand.amber,
@@ -2048,7 +2082,10 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
           borderRadius: BorderRadius.circular(22),
           child: InkWell(
             borderRadius: BorderRadius.circular(22),
-            onTap: _showAddMenu,
+            onTap: () {
+              _hideUndo();
+              _showAddMenu();
+            },
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
               child: Row(

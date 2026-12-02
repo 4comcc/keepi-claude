@@ -140,7 +140,15 @@ ItemMerge mergeItems({
     if (r == null) {
       if (it.type != ItemType.image) up.add(it.toRemote());
     } else if (r['deleted'] == true) {
-      gone.add(it);
+      // حذف على الخادم، لكن النسخة المحلية أحدث (تراجع أو استعادة من السلة
+      // بعد مزامنة الحذف): نعيد رفعها بـ deleted=false بدل حذفها محلياً.
+      final ru = DateTime.parse(r['updated_at']).toUtc();
+      if (it.type != ItemType.image &&
+          it.updatedAt.toUtc().isAfter(ru.add(const Duration(seconds: 1)))) {
+        up.add(it.toRemote());
+      } else {
+        gone.add(it);
+      }
     } else {
       final ru = DateTime.parse(r['updated_at']).toUtc();
       final lu = it.updatedAt.toUtc();
