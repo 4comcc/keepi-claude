@@ -142,6 +142,13 @@ if extras:
 if "android.permission.INTERNET" not in s:
     s = s.replace("<application", '    <uses-permission android:name="android.permission.INTERNET" />\n\n    <application', 1)
 
+# لا نسخ احتياطي تلقائي ولا نقل بين الأجهزة: المحفوظات (ونص الحافظة سابقاً)
+# لا تغادر الهاتف إلا بالمزامنة التي يختارها المستخدم.
+s = re.sub(r'\s+android:(allowBackup|fullBackupContent|dataExtractionRules)="[^"]*"', "", s)
+s = re.sub(r"<application\b",
+           '<application\n        android:allowBackup="false"\n        android:fullBackupContent="false"\n'
+           '        android:dataExtractionRules="@xml/data_extraction_rules"', s, count=1)
+
 path.write_text(s, encoding="utf-8")
 
 # نسخة المتجر: لا اختصار للقطة الشاشة (نشاطها غير مُعلَن فيها)
