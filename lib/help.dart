@@ -1,3 +1,4 @@
+import 'build_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'l10n.dart';
@@ -35,6 +36,7 @@ const _secs = <_Sec>[
         'Inside Keepi itself, a tap takes you back to your previous app.',
         Icons.undo_rounded),
   ]),
+  if (!kStore)
   _Sec(Icons.screenshot_rounded, 'لقطات الشاشة', 'Screenshots', [
     _Line('فعّل «اقتراح حفظ لقطة الشاشة» من الإعدادات.',
         'Turn on “Suggest saving screenshots” in Settings.',

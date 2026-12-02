@@ -51,7 +51,9 @@ jobs:
         run: flutter build web --release --base-href /keepi-claude/
 
       - name: Add privacy policy page
-        run: cp tool/privacy.html build/web/privacy.html
+        run: |
+          cp tool/privacy.html build/web/privacy.html
+          cp tool/delete-account.html build/web/delete-account.html
 
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -78,6 +78,26 @@ class SyncService {
 
   static Future<void> signOut() => _c.auth.signOut();
 
+  /// يحذف الحساب وبياناته على الخادم (دالة delete_my_account في Supabase) ثم يخرج محلياً.
+  /// يعيد null عند النجاح أو رسالة خطأ.
+  static Future<String?> deleteAccount() async {
+    try {
+      await _c.rpc('delete_my_account');
+    } catch (_) {
+      return tr('تعذّر حذف الحساب، حاول لاحقاً أو راسلنا');
+    }
+    try {
+      await _c.auth.signOut(scope: SignOutScope.local);
+    } catch (_) {}
+    return null;
+  }
+
+  /// حدث قياس مجهول (اسم فقط، بلا هوية). يرمي عند الفشل ليُعاد لاحقاً.
+  static Future<void> insertEvent(String name, String build) async {
+    if (!_ok) throw StateError('offline');
+    await _c.from('app_events').insert({'name': name, 'build': build});
+  }
+
   /// يجلب كل الصفوف على صفحات (سقف الخادم الافتراضي 1000 صف للطلب الواحد).
   static Future<List<Map<String, dynamic>>> fetch(String table) {
     return fetchAllPages((from, to) async {

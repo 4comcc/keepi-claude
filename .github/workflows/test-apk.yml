@@ -4,7 +4,7 @@ name: Test APK (branch, no release)
 # لا release ولا نشر للويب.
 on:
   push:
-    branches: ['fix/**']
+    branches: ['fix/**', 'feat/**']
     paths: ['lib/**', 'tool/**', 'pubspec.yaml', '.github/workflows/test-apk.yml']
   workflow_dispatch:
 
@@ -40,9 +40,11 @@ jobs:
           mkdir -p android/app/src/main/res
           cp -r tool/res/. android/app/src/main/res/
 
-      - name: Signing key and package id
-        env:
-          KEEPI_UPLOAD_PASS: ${{ secrets.KEEPI_UPLOAD_PASS }}
+      - name: Signing key (ephemeral, test only) and package id
+        run: |
+          echo "KEEPI_UPLOAD_PASS=$(openssl rand -hex 16)" >> "$GITHUB_ENV"
+          echo "KEEPI_EPHEMERAL=1" >> "$GITHUB_ENV"
+      - name: Patch signing
         run: python3 tool/patch_signing.py
 
       - name: Raise minSdk to 23 and compileSdk to 37
@@ -63,12 +65,24 @@ jobs:
         run: sed -i "s/const kBuildLabel = 'dev';/const kBuildLabel = 'test-${{ github.run_number }}';/" lib/main.dart
 
       - name: Build full APK
-        env:
-          KEEPI_UPLOAD_PASS: ${{ secrets.KEEPI_UPLOAD_PASS }}
         run: |
           KEEPI_VARIANT=full python3 tool/patch_android.py
           flutter build apk --release --build-number=${{ github.run_number }} --build-name=1.0.${{ github.run_number }}
           cp build/app/outputs/flutter-apk/app-release.apk Keepi-test.apk
+
+      - name: Verify the Play (store) variant, merged manifest after plugins
+        run: |
+          # القيم الأصلية للمانيفست مأخوذة من مجلد flutter create الأصلي عبر git stash غير متاح؛ نُعيد توليده
+          flutter create --org com.egyptweb --project-name quick_keep --platforms=android /tmp/pristine >/dev/null
+          cp /tmp/pristine/android/app/src/main/AndroidManifest.xml android/app/src/main/AndroidManifest.xml
+          cp tool/res/xml/shortcuts.xml android/app/src/main/res/xml/shortcuts.xml
+          KEEPI_VARIANT=store python3 tool/patch_android.py
+          python3 tool/check_manifest.py store android/app/src/main/AndroidManifest.xml
+          flutter build apk --release --dart-define=KEEPI_STORE=true
+          M=$(find build/app -path '*/merged_manifests/*' -name AndroidManifest.xml | head -1)
+          echo "merged manifest: $M"
+          test -n "$M"
+          python3 tool/check_manifest.py store "$M"
 
       - uses: actions/upload-artifact@v4
         with:

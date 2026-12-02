@@ -3,7 +3,7 @@ name: Test
 on:
   push:
     branches: ['**']
-    paths: ['lib/**', 'test/**', 'pubspec.yaml', '.github/workflows/test.yml']
+    paths: ['lib/**', 'test/**', 'tool/**', 'pubspec.yaml', '.github/workflows/test.yml']
   workflow_dispatch:
 
 jobs:
@@ -19,6 +19,21 @@ jobs:
         run: |
           flutter create --org com.egyptweb --project-name quick_keep --platforms=android .
           rm -f test/widget_test.dart
+      - name: Manifest rules for every variant
+        run: |
+          cp android/app/src/main/AndroidManifest.xml /tmp/orig.xml
+          mkdir -p android/app/src/main/res/xml
+          for v in base lite full store; do
+            cp /tmp/orig.xml android/app/src/main/AndroidManifest.xml
+            cp tool/res/xml/shortcuts.xml android/app/src/main/res/xml/shortcuts.xml
+            KEEPI_VARIANT=$v python3 tool/patch_android.py
+            python3 tool/check_manifest.py $v android/app/src/main/AndroidManifest.xml
+          done
+          # الفحص نفسه يجب أن يفشل على مخالفة (حتى لا يصير اختباراً شكلياً)
+          cp /tmp/orig.xml android/app/src/main/AndroidManifest.xml
+          KEEPI_VARIANT=store python3 tool/patch_android.py
+          sed -i 's#</application>#<activity android:name=".X" android:exported="true"><intent-filter><action android:name="android.intent.action.VIEW"/><data android:scheme="https"/></intent-filter></activity></application>#' android/app/src/main/AndroidManifest.xml
+          if python3 tool/check_manifest.py store android/app/src/main/AndroidManifest.xml; then echo "checker did not catch a violation"; exit 1; fi
       - run: flutter pub get
       - run: flutter analyze --no-fatal-infos --no-fatal-warnings lib test
       - run: flutter test

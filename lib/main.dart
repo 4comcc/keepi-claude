@@ -16,12 +16,14 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'auth_view.dart';
+import 'build_flags.dart';
 import 'edit_page.dart';
 import 'help.dart';
 import 'intro_view.dart';
 import 'l10n.dart';
 import 'models.dart';
 import 'sync.dart';
+import 'stats.dart';
 import 'sync_logic.dart';
 
 /// يُستبدل أثناء البناء برقم البناء، لتتأكد أي نسخة مثبتة عندك.
@@ -51,6 +53,18 @@ class Brand {
   static const bgDark = Color(0xFF0C1A16);
   static const surfaceDark = Color(0xFF15281F);
 }
+
+/// ألوان البطاقات الجاهزة (متناغمة مع هوية Keepi)، والترتيب ثابت لأنه يُحفظ كفهرس.
+const kCardColors = <Color>[
+  Color(0xFF2BA58A), // أخضر
+  Color(0xFFFFB703), // كهرماني
+  Color(0xFFE5484D), // أحمر
+  Color(0xFFF28C38), // برتقالي
+  Color(0xFF3C8DAD), // أزرق
+  Color(0xFF8B6BD1), // بنفسجي
+  Color(0xFFD6579C), // وردي
+  Color(0xFF7A8B86), // رمادي
+];
 
 class QuickKeepApp extends StatelessWidget {
   const QuickKeepApp({super.key});
@@ -126,7 +140,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   int? _shotId;
 
   Future<void> _checkShot() async {
-    if (!_shotOn || !_ready || !mounted) return;
+    if (kStore || !_shotOn || !_ready || !mounted) return;
     try {
       final id = await _bubbleCh.invokeMethod<int>('latestShot');
       if (id != null && mounted) setState(() => _shotId = id);
@@ -181,7 +195,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     try {
       final prefs = await SharedPreferences.getInstance();
       _bubbleOn = prefs.getBool(_bubbleKey) ?? false;
-      _shotOn = prefs.getBool('shot_on') ?? false;
+      _shotOn = !kStore && (prefs.getBool('shot_on') ?? false);
       if (!_bubbleOn) return;
       if (await _bubbleCh.invokeMethod<bool>('canDraw') == true) {
         await _bubbleCh.invokeMethod('start');
@@ -254,6 +268,11 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
 
   late final AdoptGate _gate = AdoptGate(_adoptOwner);
 
+  // قياس مجهول (بلا هوية): انظر lib/stats.dart
+  late final Stats _stats =
+      Stats(send: (n) => SyncService.insertEvent(n, kBuildLabel));
+  bool _statsOn = true;
+
   void _onLang() {
     if (mounted) setState(() {});
   }
@@ -280,6 +299,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     if (state == AppLifecycleState.resumed && _ready) {
       // قد تضيف عناصر خارج التطبيق (قائمة تحديد النص)، فنعيد التحميل أولاً.
       _bubbleSync();
+      if (!kIsWeb) _stats.onOpen();
       _loadItems().then((_) {
         _checkClipboard();
         _checkShot();
@@ -307,6 +327,10 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     _trashPurge();
     _bubbleSync();
     setState(() => _ready = true);
+    if (!kIsWeb) {
+      _statsOn = await _stats.isOn();
+      _stats.onOpen();
+    }
     _sync();
     _fillCaptions();
     _checkClipboard();
@@ -344,6 +368,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     _items
       ..clear()
       ..addAll(loaded);
+    if (!kIsWeb) _stats.onItems(_items.length);
     if (mounted) setState(() {});
   }
 
@@ -361,6 +386,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(
         _prefsKey, jsonEncode(_items.map((e) => e.toJson()).toList()));
+    if (!kIsWeb) _stats.onItems(_items.length);
     _scheduleSync();
   }
 
@@ -848,7 +874,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                             tr('ضغطة: حفظ الحافظة · مطوّلة: فتح Keepi'),
                             _bubbleOn,
                             _toggleBubble),
-                        if (!kIsWeb)
+                        if (!kIsWeb && !kStore)
                         toggle(
                             Icons.screenshot_rounded,
                             tr('لقطات الشاشة'),
@@ -862,6 +888,18 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                             tr('اقتراح حفظ ما نسخته عند فتح التطبيق'),
                             _suggest,
                             (_) => _toggleSuggest()),
+                      ]),
+                      if (!kIsWeb)
+                      section(tr('الخصوصية'), [
+                        toggle(
+                            Icons.insights_rounded,
+                            tr('إحصاءات مجهولة'),
+                            tr('عدّادات بلا هوية (أول تشغيل، أول حفظ، العودة). لا نصوص ولا روابط ولا بريد.'),
+                            _statsOn,
+                            (v) async {
+                              await _stats.setOn(v);
+                              if (mounted) setState(() => _statsOn = v);
+                            }),
                       ]),
                       section(tr('المظهر واللغة'), [
                         Padding(
@@ -1055,10 +1093,95 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     }
   }
 
+  Future<void> _pickColor(Item it) async {
+    final dark = _dark;
+    final res = await showModalBottomSheet<int>(
+      context: context,
+      showDragHandle: true,
+      backgroundColor: dark ? Brand.surfaceDark : Brand.bgLight,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+      ),
+      builder: (ctx) {
+        Widget dot(int? idx) {
+          final sel = it.colorIdx == idx;
+          final c = idx == null ? null : kCardColors[idx];
+          return Semantics(
+            label: idx == null ? tr('بدون لون') : '${tr('لون')} ${idx + 1}',
+            button: true,
+            child: InkResponse(
+              onTap: () => Navigator.pop(ctx, idx ?? -1),
+              radius: 28,
+              child: Container(
+                width: 44,
+                height: 44,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: c ?? (dark ? const Color(0xFF1E3A30) : Colors.white),
+                  border: Border.all(
+                    color: sel
+                        ? (dark ? Colors.white : Brand.tealDeep)
+                        : Colors.black.withValues(alpha: 0.12),
+                    width: sel ? 2.6 : 1,
+                  ),
+                ),
+                child: sel
+                    ? Icon(Icons.check_rounded,
+                        size: 22,
+                        color: c == null
+                            ? (dark ? Colors.white : Brand.tealDeep)
+                            : Colors.white)
+                    : (idx == null
+                        ? Icon(Icons.format_color_reset_rounded,
+                            size: 20,
+                            color: dark ? Brand.mint : Brand.tealDeep)
+                        : null),
+              ),
+            ),
+          );
+        }
+
+        return SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(20, 0, 20, 18),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(2, 0, 2, 14),
+                  child: Text(tr('لون البطاقة'),
+                      style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w800,
+                          color: dark ? Colors.white : Brand.tealDeep)),
+                ),
+                Wrap(
+                  spacing: 12,
+                  runSpacing: 12,
+                  children: [
+                    dot(null),
+                    for (var i = 0; i < kCardColors.length; i++) dot(i),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+    if (res == null) return;
+    it.colorIdx = res < 0 ? null : res;
+    it.updatedAt = DateTime.now().toUtc();
+    await _save();
+    if (mounted) setState(() {});
+  }
+
   Future<void> _editTags(Item it) async {
     final n = await _askName(tr('الوسوم (افصل بينها بفاصلة)'), it.shownTags.join('، '));
     if (n == null) return;
     final keepNote = it.note;
+    final keepColor = it.colorIdx;
     it.tags = n
         .split(RegExp(r'[,،\n]'))
         .map((e) => e.trim().replaceFirst('#', ''))
@@ -1067,6 +1190,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
         .take(8)
         .toList();
     it.note = keepNote;
+    it.colorIdx = keepColor;
     it.updatedAt = DateTime.now().toUtc();
     await _save();
     setState(() {});
@@ -1375,6 +1499,40 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     );
   }
 
+  Future<void> _deleteAccount() async {
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(tr('حذف الحساب؟')),
+        content: Text(tr(
+            'سيُحذف حسابك وكل ما زامنته على خوادمنا نهائياً ولا يمكن التراجع. تبقى العناصر المحفوظة على هذا الهاتف.')),
+        actions: [
+          TextButton(
+              onPressed: () => Navigator.pop(ctx, false),
+              child: Text(tr('إلغاء'))),
+          FilledButton(
+            style: FilledButton.styleFrom(
+                backgroundColor: const Color(0xFFD64545)),
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text(tr('حذف نهائي')),
+          ),
+        ],
+      ),
+    );
+    if (ok != true) return;
+    final err = await SyncService.deleteAccount();
+    if (err != null) {
+      _toast(err);
+      return;
+    }
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.remove('owner_uid');
+    await prefs.remove('tomb_v1');
+    _gate.reset();
+    if (mounted) setState(() => _syncState = '');
+    _toast(tr('تم حذف الحساب'));
+  }
+
   void _accountSheet() {
     if (!SyncService.signedIn) {
       _openAuth();
@@ -1464,6 +1622,15 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                         if (mounted) setState(() => _syncState = '');
                       },
                       child: Text(tr('تسجيل الخروج')),
+                    ),
+                    TextButton(
+                      onPressed: () {
+                        Navigator.pop(ctx);
+                        _deleteAccount();
+                      },
+                      style: TextButton.styleFrom(
+                          foregroundColor: const Color(0xFFD64545)),
+                      child: Text(tr('حذف الحساب وبياناتي')),
                     ),
                   ]
                 : [
@@ -1747,7 +1914,9 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
       if (_wsFilter != null && e.ws != _wsFilter) return false;
       if (_query.isNotEmpty) {
         final q = _query.toLowerCase().replaceFirst('#', '');
-        if (e.tags.any((t) => t.toLowerCase().contains(q))) return true;
+        if (e.tags.any((t) => !Item.isColorTag(t) && t.toLowerCase().contains(q))) {
+          return true;
+        }
         if (e.type == ItemType.image) return false;
         return e.content.toLowerCase().contains(q);
       }
@@ -2349,7 +2518,13 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   Widget _card(Item it) {
     final cs = Theme.of(context).colorScheme;
     final kind = it.kind;
-    final accent = _accent(kind);
+    final custom = it.colorIdx;
+    final accent = custom != null ? kCardColors[custom] : _accent(kind);
+    // خلفية خفيفة جداً بلون البطاقة المختار (لا شيء للون الافتراضي).
+    final cardBg = custom == null
+        ? cs.surface
+        : Color.alphaBlend(
+            accent.withValues(alpha: _dark ? 0.16 : 0.10), cs.surface);
 
     final Widget body;
     switch (kind) {
@@ -2467,7 +2642,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
       child: Container(
         margin: const EdgeInsets.only(bottom: 10),
         decoration: BoxDecoration(
-          color: cs.surface,
+          color: cardBg,
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
             color: it.pinned
@@ -2694,7 +2869,9 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                                     ? _editTags(it)
                                     : v == 'share'
                                         ? _shareItem(it)
-                                        : _moveItem(it),
+                                        : v == 'color'
+                                            ? _pickColor(it)
+                                            : _moveItem(it),
                                 itemBuilder: (_) => [
                                   PopupMenuItem(
                                     value: 'share',
@@ -2710,6 +2887,15 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                                       const Icon(Icons.sell_outlined, size: 20),
                                       const SizedBox(width: 10),
                                       Text(tr('وسوم')),
+                                    ]),
+                                  ),
+                                  PopupMenuItem(
+                                    value: 'color',
+                                    child: Row(children: [
+                                      const Icon(Icons.palette_outlined,
+                                          size: 20),
+                                      const SizedBox(width: 10),
+                                      Text(tr('لون')),
                                     ]),
                                   ),
                                   PopupMenuItem(
@@ -2756,34 +2942,51 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   // ─────────────────────── قوائم الإضافة ───────────────────────
 
   void _showAddMenu() {
+    final dark = _dark;
     showModalBottomSheet(
       context: context,
       showDragHandle: true,
+      backgroundColor: dark ? Brand.surfaceDark : Brand.bgLight,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+      ),
       builder: (ctx) => SafeArea(
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 0, 16, 18),
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Padding(
-                padding: EdgeInsets.fromLTRB(4, 0, 4, 16),
-                child: Text(tr('إضافة جديدة'),
-                    style:
-                        TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                padding: const EdgeInsets.fromLTRB(4, 0, 4, 8),
+                child: Row(children: [
+                  Container(
+                    width: 5,
+                    height: 18,
+                    decoration: BoxDecoration(
+                      color: Brand.amber,
+                      borderRadius: BorderRadius.circular(3),
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Text(tr('إضافة جديدة'),
+                      style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w800,
+                          color: dark ? Colors.white : Brand.tealDeep)),
+                ]),
               ),
               Row(
                 children: [
                   _addTile(ctx, Icons.content_paste_rounded, tr('لصق'),
-                      Brand.tealLight, _pasteAndSave),
+                      _pasteAndSave,
+                      primary: true),
                   _addTile(ctx, Icons.edit_note_rounded, tr('كتابة'),
-                      Brand.tealMid, _showAddText),
+                      _showAddText),
                   if (!kIsWeb) ...[
-                    _addTile(ctx, Icons.photo_library_outlined, tr('معرض'),
-                        const Color(0xFFE09A00),
+                    _addTile(ctx, Icons.photo_library_rounded, tr('معرض'),
                         () => _pickImage(ImageSource.gallery)),
-                    _addTile(ctx, Icons.photo_camera_outlined, tr('كاميرا'),
-                        const Color(0xFF3C8DAD),
+                    _addTile(ctx, Icons.photo_camera_rounded, tr('كاميرا'),
                         () => _pickImage(ImageSource.camera)),
                   ],
                 ],
@@ -2795,32 +2998,78 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     );
   }
 
-  Widget _addTile(BuildContext ctx, IconData icon, String label, Color color,
-      VoidCallback onTap) {
+  /// دوائر بنفس لغة أزرار الرأس: بيضاء بظل خفيف وأيقونة تيل داكن،
+  /// والإجراء الرئيسي (اللصق) أخضر متدرّج بحلقة كهرمانية مثل أيقونة التطبيق.
+  Widget _addTile(BuildContext ctx, IconData icon, String label,
+      VoidCallback onTap,
+      {bool primary = false}) {
+    final dark = _dark;
+    final Widget circle = primary
+        ? Container(
+            width: 54,
+            height: 54,
+            padding: const EdgeInsets.all(2.5),
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              border: Border.all(color: Brand.amber, width: 1.8),
+              boxShadow: [
+                BoxShadow(
+                  color: Brand.tealDeep.withValues(alpha: 0.35),
+                  blurRadius: 10,
+                  offset: const Offset(0, 4),
+                ),
+              ],
+            ),
+            child: Container(
+              decoration: const BoxDecoration(
+                shape: BoxShape.circle,
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [Brand.tealLight, Brand.tealDeep],
+                ),
+              ),
+              child: Icon(icon, color: Colors.white, size: 22),
+            ),
+          )
+        : Container(
+            width: 54,
+            height: 54,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: dark ? const Color(0xFF1E3A30) : Colors.white,
+              border: Border.all(
+                  color: Brand.tealLight.withValues(alpha: dark ? 0.35 : 0.28),
+                  width: 1.4),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: dark ? 0.3 : 0.10),
+                  blurRadius: 8,
+                  offset: const Offset(0, 3),
+                ),
+              ],
+            ),
+            child: Icon(icon,
+                color: dark ? Brand.mint : Brand.tealDeep, size: 22),
+          );
     return Expanded(
       child: InkWell(
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(22),
         onTap: () {
           Navigator.pop(ctx);
           onTap();
         },
         child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 6),
+          padding: const EdgeInsets.symmetric(vertical: 4),
           child: Column(
             children: [
-              Container(
-                width: 58,
-                height: 58,
-                decoration: BoxDecoration(
-                  color: color.withValues(alpha: 0.16),
-                  borderRadius: BorderRadius.circular(20),
-                ),
-                child: Icon(icon, color: color, size: 28),
-              ),
-              const SizedBox(height: 8),
+              circle,
+              const SizedBox(height: 6),
               Text(label,
-                  style: const TextStyle(
-                      fontWeight: FontWeight.w500, fontSize: 13.5)),
+                  style: TextStyle(
+                      fontWeight: primary ? FontWeight.w800 : FontWeight.w600,
+                      fontSize: 12.5,
+                      color: dark ? Colors.white70 : Brand.tealDarkest)),
             ],
           ),
         ),
