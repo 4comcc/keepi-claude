@@ -133,8 +133,8 @@ const _en = <String, String>{
   'تعذّرت المزامنة': 'Sync failed',
   'تعذّرت المزامنة، تحقق من الإنترنت': 'Sync failed, check your connection',
   'وصلت للحد المجاني': 'Free limit reached',
-  'الخطة المجانية تتيح مزامنة 500 عنصر. باقي عناصرك محفوظة على هذا الهاتف. الاشتراك المميز (غير محدود) سيتوفر قريباً.':
-      'The free plan syncs up to 500 items. The rest stay saved on this phone. Premium (unlimited) is coming soon.',
+  'الخطة المجانية تتيح مزامنة 500 عنصر. باقي عناصرك محفوظة على هذا الهاتف. سنضيف خيارات أخرى لاحقاً.':
+      'The free plan syncs up to 500 items. The rest stay saved on this phone. More options will be added later.',
   'حسناً': 'OK',
   'أدخل البريد وكلمة مرور (6 أحرف فأكثر)':
       'Enter your email and a password (6+ characters)',

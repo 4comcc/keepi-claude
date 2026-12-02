@@ -1490,7 +1490,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
       builder: (ctx) => AlertDialog(
         title: Text(tr('وصلت للحد المجاني')),
         content: Text(
-            tr('الخطة المجانية تتيح مزامنة 500 عنصر. باقي عناصرك محفوظة على هذا الهاتف. الاشتراك المميز (غير محدود) سيتوفر قريباً.')),
+            tr('الخطة المجانية تتيح مزامنة 500 عنصر. باقي عناصرك محفوظة على هذا الهاتف. سنضيف خيارات أخرى لاحقاً.')),
         actions: [
           FilledButton(
               onPressed: () => Navigator.pop(ctx), child: Text(tr('حسناً'))),
