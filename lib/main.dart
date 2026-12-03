@@ -17,6 +17,8 @@ import 'package:url_launcher/url_launcher.dart';
 
 import 'auth_view.dart';
 import 'build_flags.dart';
+import 'clip_hash.dart';
+import 'text_view.dart';
 import 'edit_page.dart';
 import 'help.dart';
 import 'intro_view.dart';
@@ -228,7 +230,8 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
       _toast(tr('تعذّر تشغيل النقطة العائمة'));
     }
   }
-  static const _lastClipKey = 'last_clip';
+  static const _lastClipKey = 'last_clip_h'; // بصمة فقط، لا النص
+  static const _legacyClipKey = 'last_clip'; // كان يخزّن النص الخام
 
   final List<Item> _items = [];
   final _search = TextEditingController();
@@ -242,7 +245,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   StreamSubscription? _shareSub;
   bool _ready = false;
   bool _suggest = true;
-  String? _lastClip;
+  String? _lastClipHash;
   String? _suggestion; // نص مقترح للحفظ من الحافظة
 
   bool get _dark => Theme.of(context).brightness == Brightness.dark;
@@ -322,7 +325,13 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     }
     final prefs = await SharedPreferences.getInstance();
     _suggest = prefs.getBool(_suggestKey) ?? true;
-    _lastClip = prefs.getString(_lastClipKey);
+    _lastClipHash = prefs.getString(_lastClipKey);
+    final legacy = prefs.getString(_legacyClipKey);
+    if (legacy != null) {
+      _lastClipHash ??= clipHash(legacy);
+      await prefs.setString(_lastClipKey, _lastClipHash!);
+      await prefs.remove(_legacyClipKey);
+    }
     await _loadItems();
     _trashPurge();
     _bubbleSync();
@@ -378,6 +387,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     L.locale.removeListener(_onLang);
     WidgetsBinding.instance.removeObserver(this);
     _shareSub?.cancel();
+    _undoTimer?.cancel();
     _search.dispose();
     super.dispose();
   }
@@ -430,10 +440,12 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     if (kIsWeb || !_suggest || !_ready || !mounted) return;
     final data = await Clipboard.getData(Clipboard.kTextPlain);
     final text = data?.text?.trim() ?? '';
-    if (text.isEmpty || text == _lastClip) return;
-    _lastClip = text;
+    if (text.isEmpty) return;
+    final h = clipHash(text);
+    if (h == _lastClipHash) return;
+    _lastClipHash = h;
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setString(_lastClipKey, text);
+    await prefs.setString(_lastClipKey, h);
     if (_items.any((e) => e.content == text)) return;
     if (mounted) setState(() => _suggestion = text);
   }
@@ -520,14 +532,20 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     setState(() {}); // متزامن: مطلوب من Dismissible
     _addTomb(it.id).then((_) => _save());
     await _trashAdd(it);
+    if (!mounted) return;
     final messenger = ScaffoldMessenger.of(context);
     messenger.hideCurrentSnackBar();
     final ctrl = messenger.showSnackBar(
       SnackBar(
         content: Text(tr('تم الحذف')),
+        duration: _undoDuration,
+        // في Flutter الحديث يبقى شريط فيه زر حتى يُغلق يدوياً؛ نلغي ذلك.
+        persist: false,
         action: SnackBarAction(
           label: tr('تراجع'),
           onPressed: () async {
+            // وقت جديد كي يغلب حذفاً سبق أن وصل إلى الخادم.
+            it.updatedAt = DateTime.now().toUtc();
             _items.insert(math.min(idx, _items.length), it);
             await _removeTomb(it.id);
             await _trashRemove(it.id);
@@ -537,7 +555,30 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
         ),
       ),
     );
-    await ctrl.closed;
+    // لا نعتمد على ctrl.closed وحده: مؤقّت احتياطي يغلقه بعد المدة.
+    _undoBar = ctrl;
+    _undoTimer?.cancel();
+    _undoTimer = Timer(_undoDuration + const Duration(milliseconds: 500), () {
+      if (identical(_undoBar, ctrl)) _hideUndo();
+    });
+    ctrl.closed.then((_) {
+      if (identical(_undoBar, ctrl)) _undoBar = null;
+    });
+  }
+
+  static const _undoDuration = Duration(seconds: 4);
+  ScaffoldFeatureController<SnackBar, SnackBarClosedReason>? _undoBar;
+  Timer? _undoTimer;
+
+  /// يخفي شريط «تم الحذف / تراجع» عند أي إجراء آخر.
+  void _hideUndo() {
+    final c = _undoBar;
+    if (c == null) return;
+    _undoBar = null;
+    _undoTimer?.cancel();
+    try {
+      c.close();
+    } catch (_) {}
   }
 
   static const _trashKey = 'trash_v1';
@@ -1242,7 +1283,8 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   // ───────────── الحساب والمزامنة ─────────────
   Timer? _syncTimer;
   StreamSubscription? _authSub;
-  bool _syncing = false;
+  /// مزامنة واحدة في كل مرة؛ ما يُطلب أثناءها يُعاد تشغيله بعدها مرة واحدة.
+  late final SyncRunner _syncRunner = SyncRunner((m) => _syncOnce(manual: m));
   String _syncState = '';
   String _syncErr = '';
 
@@ -1360,8 +1402,12 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   }
 
   Future<void> _sync({bool manual = false}) async {
-    if (!SyncService.signedIn || _syncing) return;
-    _syncing = true;
+    if (!SyncService.signedIn) return;
+    await _syncRunner.run(manual: manual);
+  }
+
+  Future<void> _syncOnce({bool manual = false}) async {
+    if (!SyncService.signedIn) return;
     try {
       // لا مزامنة قبل أن ينتهي اختيار المستخدم (دمج/مسح/إلغاء) لهذا الحساب.
       final adopted = await _gate.ensure(SyncService.uid);
@@ -1465,6 +1511,10 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
         ...tomb,
         ...goneIds,
       });
+      // صورة حُذفت من الخادم: نحذف ملفها المحلي أيضاً كي لا يبقى يتيماً.
+      for (final f in merged.goneImageFiles) {
+        await _trashFile({'type': 'image', 'content': f});
+      }
       await prefs.setString(
           _wsKey, jsonEncode(_workspaces.map((e) => e.toJson()).toList()));
       _syncErr = '';
@@ -1478,8 +1528,6 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
       if (_syncErr.length > 260) _syncErr = _syncErr.substring(0, 260);
       if (mounted) setState(() => _syncState = 'تعذّرت المزامنة');
       if (manual) _toast(tr('تعذّرت المزامنة، تحقق من الإنترنت'));
-    } finally {
-      _syncing = false;
     }
   }
 
@@ -1931,11 +1979,15 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
 
   Future<void> _open(Item it) async {
     final v = it.videoUrl;
-    if (v != null) {
-      await launchUrl(Uri.parse(v), mode: LaunchMode.externalApplication);
-    } else if (it.type == ItemType.link) {
-      await launchUrl(Uri.parse(it.content),
-          mode: LaunchMode.externalApplication);
+    if (v != null || it.type == ItemType.link) {
+      // رابط تالف أو لا تطبيق يفتحه: رسالة بدل استثناء غير معالج.
+      try {
+        final ok = await launchUrl(Uri.parse(v ?? it.content.trim()),
+            mode: LaunchMode.externalApplication);
+        if (!ok) _toast(tr('تعذّر فتح الرابط'));
+      } catch (_) {
+        _toast(tr('تعذّر فتح الرابط'));
+      }
     } else if (it.type == ItemType.image) {
       if (!mounted) return;
       Navigator.push(
@@ -1953,15 +2005,43 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                 child: kIsWeb
                     ? const Icon(Icons.image_not_supported_outlined,
                         color: Colors.white54, size: 64)
-                    : Image.file(File(p.join(_imgDir.path, it.content))),
+                    : Image.file(
+                        File(p.join(_imgDir.path, it.content)),
+                        // بدقة الشاشة ×2 للتكبير، بدل فك الصورة بحجمها الأصلي
+                        cacheWidth: (MediaQuery.sizeOf(context).width *
+                                MediaQuery.devicePixelRatioOf(context) *
+                                2)
+                            .round(),
+                        errorBuilder: (_, __, ___) => const Icon(
+                            Icons.broken_image_outlined,
+                            color: Colors.white54,
+                            size: 64),
+                      ),
               ),
             ),
           ),
         ),
       );
     } else {
-      await Clipboard.setData(ClipboardData(text: it.content));
-      _toast(tr('تم النسخ'));
+      // النص يُفتح للعرض كاملاً (كالصورة والرابط)؛ النسخ له زرّه في البطاقة.
+      if (!mounted) return;
+      await Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (ctx) => TextViewPage(
+            text: it.content,
+            onCopy: () async {
+              await Clipboard.setData(ClipboardData(text: it.content));
+              _toast(tr('تم النسخ'));
+            },
+            onShare: () => _shareItem(it),
+            onEdit: () {
+              Navigator.pop(ctx);
+              _editContent(it);
+            },
+          ),
+        ),
+      );
     }
   }
 
@@ -1985,7 +2065,10 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
         systemNavigationBarColor: Colors.transparent,
       ),
       child: Scaffold(
-        body: Column(
+        body: Listener(
+          // أي لمسة في الشاشة (غير الشريط نفسه) تخفي شريط التراجع.
+          onPointerDown: (_) => _hideUndo(),
+          child: Column(
           children: [
             _header(),
             _wsBar(),
@@ -2035,12 +2118,13 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                   : items.isEmpty
                       ? _empty()
                       : ListView.builder(
-                          padding: const EdgeInsets.fromLTRB(14, 8, 14, 110),
+                          padding: const EdgeInsets.fromLTRB(14, 8, 14, 170),
                           itemCount: items.length,
                           itemBuilder: (_, i) => _card(items[i]),
                         ),
             ),
           ],
+          ),
         ),
         floatingActionButton: Material(
           color: Brand.amber,
@@ -2048,7 +2132,10 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
           borderRadius: BorderRadius.circular(22),
           child: InkWell(
             borderRadius: BorderRadius.circular(22),
-            onTap: _showAddMenu,
+            onTap: () {
+              _hideUndo();
+              _showAddMenu();
+            },
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
               child: Row(
@@ -2544,6 +2631,17 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                   height: 180,
                   width: double.infinity,
                   fit: BoxFit.cover,
+                  // بعرض البطاقة على الشاشة فقط: صور الكاميرا الكبيرة كانت
+                  // تُفك بحجمها الكامل في الذاكرة لكل بطاقة.
+                  cacheWidth: (MediaQuery.sizeOf(context).width *
+                          MediaQuery.devicePixelRatioOf(context))
+                      .round(),
+                  errorBuilder: (_, __, ___) => Container(
+                    height: 120,
+                    color: cs.onSurface.withValues(alpha: 0.06),
+                    child: Icon(Icons.broken_image_outlined,
+                        size: 40, color: cs.onSurface.withValues(alpha: 0.4)),
+                  ),
                 ),
         );
       case ItemType.video:

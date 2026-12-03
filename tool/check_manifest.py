@@ -57,6 +57,12 @@ def check(variant, path):
     if "android.permission.INTERNET" not in perms:
         errors.append("INTERNET مفقود")
 
+    app = root.find("application")
+    if app.get(A + "allowBackup") != "false":
+        errors.append("allowBackup ليس false")
+    if not app.get(A + "dataExtractionRules"):
+        errors.append("dataExtractionRules مفقود")
+
     # 4) نسخة المتجر بلا لقطات الشاشة وبلا إذن قراءة الصور
     if variant == "store":
         for bad in ("android.permission.READ_MEDIA_IMAGES", "android.permission.READ_EXTERNAL_STORAGE",

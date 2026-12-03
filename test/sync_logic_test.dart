@@ -201,6 +201,146 @@ void main() {
     });
   });
 
+  group('حذف ← مزامنة ← تراجع/استعادة ← مزامنة', () {
+    // خادم وهمي: يطبّق نتيجة الدمج كما يفعل upsert.
+    ItemMerge syncOnce(List<Item> local, Map<String, Map<String, dynamic>> server,
+        Set<String> tomb, DateTime now) {
+      final m = mergeItems(
+          local: local,
+          remote: {for (final e in server.entries) e.key: Map.of(e.value)},
+          tomb: tomb,
+          now: now);
+      for (final r in [...m.upDel, ...m.up]) {
+        server[r['id'] as String] = Map<String, dynamic>.from(r);
+      }
+      return m;
+    }
+
+    test('التراجع بعد وصول الحذف إلى الخادم يُبقي العنصر', () {
+      final it = mk('a', content: 'مهم');
+      final local = <Item>[it];
+      final server = <String, Map<String, dynamic>>{};
+      syncOnce(local, server, {}, DateTime.utc(2026, 3, 1)); // رُفع
+      expect(server['a']!['deleted'], false);
+
+      // حذف: يُزال محلياً ويدخل قائمة الحذف، ثم مزامنة
+      local.remove(it);
+      syncOnce(local, server, {'a'}, DateTime.utc(2026, 3, 2, 10));
+      expect(server['a']!['deleted'], true);
+
+      // تراجع لاحقاً: وقت جديد، ويخرج من قائمة الحذف
+      it.updatedAt = DateTime.utc(2026, 3, 2, 10, 5);
+      local.add(it);
+      final m = syncOnce(local, server, {}, DateTime.utc(2026, 3, 2, 10, 6));
+
+      expect(local.map((e) => e.id), ['a']);
+      expect(m.goneIds, isEmpty);
+      expect(server['a']!['deleted'], false);
+      expect(server['a']!['content'], 'مهم');
+
+      // مزامنة أخرى: يبقى
+      syncOnce(local, server, {}, DateTime.utc(2026, 3, 3));
+      expect(local.map((e) => e.id), ['a']);
+    });
+
+    test('الاستعادة من السلة بعد مزامنة الحذف تُبقي العنصر', () {
+      final it = mk('b');
+      final local = <Item>[it];
+      final server = <String, Map<String, dynamic>>{};
+      syncOnce(local, server, {}, DateTime.utc(2026, 4, 1));
+      local.remove(it);
+      syncOnce(local, server, {'b'}, DateTime.utc(2026, 4, 5));
+      // الاستعادة من السلة بعد أيام تضع وقتاً جديداً (كما في الكود)
+      final restored = Item.fromJson(it.toJson())
+        ..updatedAt = DateTime.utc(2026, 4, 20);
+      local.insert(0, restored);
+      syncOnce(local, server, {}, DateTime.utc(2026, 4, 20, 0, 1));
+      syncOnce(local, server, {}, DateTime.utc(2026, 4, 21));
+      expect(local.map((e) => e.id), ['b']);
+      expect(server['b']!['deleted'], false);
+    });
+
+    test('حذف من جهاز آخر أحدث من النسخة المحلية: يُحذف محلياً', () {
+      final local = <Item>[mk('c', u: DateTime.utc(2026, 1, 1))];
+      final m = mergeItems(
+        local: local,
+        remote: {
+          'c': {...remote('c'), 'deleted': true, 'updated_at': '2026-02-01T00:00:00Z'}
+        },
+        tomb: {},
+        now: DateTime.utc(2026, 3, 1),
+      );
+      expect(local, isEmpty);
+      expect(m.goneIds, {'c'});
+    });
+
+    test('صورة حذفها الخادم: تُزال وتُعاد في goneImageFiles لحذف ملفها', () {
+      final img = mk('p', type: ItemType.image, content: 'p.jpg',
+          u: DateTime.utc(2026, 1, 1));
+      final local = <Item>[img, mk('t')];
+      final m = mergeItems(
+        local: local,
+        remote: {
+          'p': {...remote('p', type: 'image'), 'deleted': true},
+          't': {...remote('t'), 'deleted': true},
+        },
+        tomb: {},
+        now: DateTime.utc(2026, 3, 1),
+      );
+      expect(local, isEmpty);
+      expect(m.goneImageFiles, ['p.jpg']);
+    });
+
+    test('فرق أقل من ثانية لا يكفي لإلغاء الحذف', () {
+      final local = <Item>[mk('d', u: DateTime.utc(2026, 2, 1, 0, 0, 0, 500))];
+      mergeItems(
+        local: local,
+        remote: {'d': {...remote('d'), 'deleted': true}},
+        tomb: {},
+        now: DateTime.utc(2026, 3, 1),
+      );
+      expect(local, isEmpty);
+    });
+  });
+
+  group('SyncRunner (طلب أثناء مزامنة جارية)', () {
+    test('طلب أثناء التشغيل يعيد التشغيل مرة واحدة بعده', () async {
+      final calls = <bool>[];
+      final gates = <Completer<void>>[];
+      final r = SyncRunner((m) {
+        calls.add(m);
+        final c = Completer<void>();
+        gates.add(c);
+        return c.future;
+      });
+      final first = r.run();
+      expect(r.running, isTrue);
+      r.run(); // يُدمج
+      r.run(manual: true); // يُدمج، ويجعل الإعادة يدوية
+      r.run();
+      expect(calls, [false]);
+      gates[0].complete();
+      await Future<void>.delayed(Duration.zero);
+      expect(calls, [false, true]); // إعادة واحدة فقط
+      gates[1].complete();
+      await first;
+      expect(calls.length, 2);
+      expect(r.running, isFalse);
+    });
+
+    test('بلا طلبات أثناءه: تشغيل واحد فقط، والخطأ لا يقفل التالي', () async {
+      var n = 0;
+      final r = SyncRunner((_) async {
+        n++;
+        if (n == 1) throw StateError('net');
+      });
+      await r.run();
+      await r.run();
+      expect(n, 2);
+      expect(r.running, isFalse);
+    });
+  });
+
   group('AdoptGate (النقطة 2: لا مزامنة قبل اختيار المستخدم)', () {
     test('الاستدعاءات المتزامنة تشترك في عملية واحدة (نافذة واحدة)', () async {
       var calls = 0;

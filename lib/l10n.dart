@@ -67,6 +67,7 @@ const _en = <String, String>{
   'تعذّرت المشاركة': 'Could not share',
   'بحث في الإنترنت': 'Search the web',
   'تعذّر فتح البحث': 'Could not open search',
+  'تعذّر فتح الرابط': 'Could not open the link',
   'احفظ كل شيء بلمسة واحدة!': 'Save anything with one touch!',
   'يقترح حفظ ما نسخته عند فتح التطبيق': 'Suggests saving what you copied when the app opens',
   'حساب مختلف': 'Different account',

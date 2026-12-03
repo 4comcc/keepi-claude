@@ -100,7 +100,16 @@ class ItemMerge {
   final List<Map<String, dynamic>> up;
   final List<Map<String, dynamic>> upDel;
   final Set<String> goneIds;
-  ItemMerge(this.up, this.upDel, this.goneIds);
+
+  /// العناصر التي أُزيلت محلياً لأن الخادم حذفها (لحذف ملفات الصور المحلية).
+  final List<Item> gone;
+  ItemMerge(this.up, this.upDel, this.goneIds, [this.gone = const []]);
+
+  /// أسماء ملفات الصور التي يجب حذفها من الجهاز.
+  List<String> get goneImageFiles => [
+        for (final g in gone)
+          if (g.type == ItemType.image && g.content.isNotEmpty) g.content
+      ];
 }
 
 /// يدمج عناصر الخادم [remote] مع [local] (يعدّل القائمة في مكانها).
@@ -140,7 +149,15 @@ ItemMerge mergeItems({
     if (r == null) {
       if (it.type != ItemType.image) up.add(it.toRemote());
     } else if (r['deleted'] == true) {
-      gone.add(it);
+      // حذف على الخادم، لكن النسخة المحلية أحدث (تراجع أو استعادة من السلة
+      // بعد مزامنة الحذف): نعيد رفعها بـ deleted=false بدل حذفها محلياً.
+      final ru = DateTime.parse(r['updated_at']).toUtc();
+      if (it.type != ItemType.image &&
+          it.updatedAt.toUtc().isAfter(ru.add(const Duration(seconds: 1)))) {
+        up.add(it.toRemote());
+      } else {
+        gone.add(it);
+      }
     } else {
       final ru = DateTime.parse(r['updated_at']).toUtc();
       final lu = it.updatedAt.toUtc();
@@ -162,7 +179,7 @@ ItemMerge mergeItems({
       local.add(itemFromRemote(r));
     }
   }
-  return ItemMerge(up, upDel, gone.map((e) => e.id).toSet());
+  return ItemMerge(up, upDel, gone.map((e) => e.id).toSet(), gone);
 }
 
 /// يضمن أن اختيار «حساب مختلف» (دمج/مسح/إلغاء) ينتهي قبل أي مزامنة،
@@ -198,4 +215,41 @@ class AdoptGate {
 
   /// عند تسجيل الخروج يُعاد التقييم في الدخول التالي.
   void reset() => _doneUid = null;
+}
+
+/// يشغّل المزامنة واحدة تلو الأخرى. طلب يصل أثناء مزامنة جارية لا يُتجاهل:
+/// تُعاد المزامنة مرة واحدة بعد انتهائها (وتُعدّ يدوية إن كان أي طلب يدوياً)،
+/// فلا يضيع تعديل حدث أثناءها. طلبات كثيرة أثناءها تُدمج في إعادة واحدة.
+class SyncRunner {
+  final Future<void> Function(bool manual) _body;
+  SyncRunner(this._body);
+
+  bool _running = false;
+  bool _again = false;
+  bool _againManual = false;
+
+  bool get running => _running;
+
+  Future<void> run({bool manual = false}) async {
+    if (_running) {
+      _again = true;
+      _againManual = _againManual || manual;
+      return;
+    }
+    var m = manual;
+    while (true) {
+      _running = true;
+      try {
+        await _body(m);
+      } catch (_) {
+        // الأخطاء تُعالج داخل _body؛ لا نوقف إعادة التشغيل بسببها.
+      } finally {
+        _running = false;
+      }
+      if (!_again) break;
+      m = _againManual;
+      _again = false;
+      _againManual = false;
+    }
+  }
 }
