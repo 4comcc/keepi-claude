@@ -18,6 +18,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'auth_view.dart';
 import 'build_flags.dart';
 import 'clip_hash.dart';
+import 'text_view.dart';
 import 'edit_page.dart';
 import 'help.dart';
 import 'intro_view.dart';
@@ -2022,8 +2023,25 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
         ),
       );
     } else {
-      await Clipboard.setData(ClipboardData(text: it.content));
-      _toast(tr('تم النسخ'));
+      // النص يُفتح للعرض كاملاً (كالصورة والرابط)؛ النسخ له زرّه في البطاقة.
+      if (!mounted) return;
+      await Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (ctx) => TextViewPage(
+            text: it.content,
+            onCopy: () async {
+              await Clipboard.setData(ClipboardData(text: it.content));
+              _toast(tr('تم النسخ'));
+            },
+            onShare: () => _shareItem(it),
+            onEdit: () {
+              Navigator.pop(ctx);
+              _editContent(it);
+            },
+          ),
+        ),
+      );
     }
   }
 
