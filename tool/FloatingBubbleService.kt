@@ -174,7 +174,9 @@ class FloatingBubbleService : Service() {
         val params = WindowManager.LayoutParams(
             size, size, type,
             WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
-                WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
+                WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS or
+                // يُستبعد الزر من لقطات الشاشة وتسجيلها (حسب الجهاز قد يظهر مكانه داكناً).
+                WindowManager.LayoutParams.FLAG_SECURE,
             PixelFormat.TRANSLUCENT
         )
         params.gravity = Gravity.TOP or Gravity.START

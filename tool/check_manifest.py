@@ -10,6 +10,11 @@ A = "{http://schemas.android.com/apk/res/android}"
 
 
 def comps(root):
+    for p in root.findall("uses-permission"):
+        if p.get(A + "name") == "android.permission.WRITE_EXTERNAL_STORAGE":
+            mx = p.get(A + "maxSdkVersion")
+            if mx is None or int(mx) > 28:
+                errors.append("WRITE_EXTERNAL_STORAGE بلا maxSdkVersion<=28")
     app = root.find("application")
     for tag in ("activity", "activity-alias", "service", "receiver"):
         for c in app.findall(tag):

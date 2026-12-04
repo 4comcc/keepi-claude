@@ -1050,6 +1050,21 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     }
   }
 
+  /// ينسخ الصورة إلى معرض الهاتف (Pictures/Keepi).
+  Future<void> _saveToGallery(Item it) async {
+    try {
+      final r = await _bubbleCh.invokeMethod<String>(
+          'saveToGallery', p.join(_imgDir.path, it.content));
+      _toast(r == 'ok'
+          ? tr('حُفظت الصورة في المعرض')
+          : r == 'denied'
+              ? tr('يلزم السماح بحفظ الصور')
+              : tr('تعذّر حفظ الصورة'));
+    } catch (_) {
+      _toast(tr('تعذّر حفظ الصورة'));
+    }
+  }
+
   Future<void> _shareItem(Item it) async {
     try {
       if (it.type == ItemType.image) {
@@ -2923,6 +2938,10 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                           Row(
                             mainAxisAlignment: MainAxisAlignment.end,
                             children: [
+                              if (it.type == ItemType.image && !kIsWeb)
+                                action(Icons.download_rounded,
+                                    tr('حفظ في المعرض'),
+                                    () => _saveToGallery(it)),
                               if (it.type != ItemType.image)
                                 action(Icons.copy_rounded, tr('نسخ'), () {
                                   Clipboard.setData(
