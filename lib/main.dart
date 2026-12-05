@@ -2302,8 +2302,8 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                       _showAddMenu();
                     },
                     child: SizedBox(
-                      width: 48,
-                      height: 48,
+                      width: 52,
+                      height: 52,
                       child: Icon(Icons.add_rounded,
                           size: 26,
                           color: _dark ? Colors.white : Brand.tealDeep),
@@ -2311,35 +2311,24 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                   ),
                 ),
               ),
-              const SizedBox(width: 10),
-              Material(
-                color: Brand.amber,
-                elevation: 4,
-                borderRadius: BorderRadius.circular(24),
-                child: InkWell(
-                  borderRadius: BorderRadius.circular(24),
-                  onTap: () {
-                    _hideUndo();
-                    _pasteAndSave();
-                  },
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 18, vertical: 13),
-                    child: Directionality(
-                      textDirection: Directionality.of(context),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          const Icon(Icons.content_paste_go_rounded,
-                              size: 21, color: Brand.onAmber),
-                          const SizedBox(width: 7),
-                          Text(tr('لصق'),
-                              style: const TextStyle(
-                                  fontWeight: FontWeight.bold,
-                                  fontSize: 15,
-                                  color: Brand.onAmber)),
-                        ],
-                      ),
+              const SizedBox(width: 12),
+              Tooltip(
+                message: tr('لصق'),
+                child: Material(
+                  color: Brand.amber,
+                  elevation: 4,
+                  shape: const CircleBorder(),
+                  child: InkWell(
+                    customBorder: const CircleBorder(),
+                    onTap: () {
+                      _hideUndo();
+                      _pasteAndSave();
+                    },
+                    child: const SizedBox(
+                      width: 52,
+                      height: 52,
+                      child: Icon(Icons.content_paste_go_rounded,
+                          size: 24, color: Brand.onAmber),
                     ),
                   ),
                 ),
