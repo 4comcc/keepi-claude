@@ -190,11 +190,11 @@ Uzun basmak Keepi'yi açar. Pano boşsa normal dokunuş da Keepi'yi açar.
 Keepi'nin içindeyken bir dokunuş sizi önceki uygulamaya döndürür.
 Ayarlar'dan “Ekran görüntüsünü kaydetmeyi öner”i açın.
 Ekran görüntüsünden sonra balon kehribar rengine döner; görüntüyü kaydetmek için dokunun.
-Keepi'yi açtığınızda “Yeni ekran görüntüsü” kartı Kaydet ya da Kapat seçeneği sunar.
+Keepi'yi açtığınızda “Yeni ekran görüntüsü” kartı Kaydet ya da Kapat seçeneği sunar; balon ya da Paylaş ile zaten kaydettiyseniz görünmez.
 Herhangi bir uygulamadan: Paylaş'a dokunup Keepi'yi seçin (metinler, bağlantılar, görseller, video bağlantıları).
 Herhangi bir uygulamada metin seçip menüden Keepi'yi seçin.
-Sağ alttaki sarı Yapıştır düğmesi kopyaladığınızı tek dokunuşla kaydeder.
-Yanındaki + düğmesiyle metin yazabilir ya da elle görsel ekleyebilirsiniz.
+Sağ alttaki sarı düğme (pano simgesi) kopyaladığınızı tek dokunuşla yapıştırıp kaydeder.
+Yanındaki beyaz + düğmesiyle metin yazabilir ya da elle görsel ekleyebilirsiniz.
 Kaydetme önerileri: Keepi az önce kopyaladığınızı gösterir, tek dokunuşla kaydedersiniz.
 Metin: yazdığınız ya da kopyaladığınız şey; tamamını okumak için dokunun, kopyalama, paylaşma ve düzenleme ile.
 Bağlantı: site adını ve URL'yi gösterir; açmak için dokunun.
@@ -220,6 +220,7 @@ Giriş yaptıktan sonra ekranın üstünde hesabınız ve eşitleme durumu gör�
 Eşitleme şimdilik en fazla 500 öğeyi kapsar; görseller telefonda kalır.
 Hesap değiştirdiğinizde Keepi telefondaki öğelerin birleştirilmesini mi silinmesini mi istediğinizi sorar.
 Koyu, açık ya da otomatik mod ve uygulama dili.
+Diller: Arapça, İngilizce, Fransızca, İspanyolca, Portekizce, Endonezce ve Türkçe.
 Yedek: verilerinizi panoya kopyalayın, istediğiniz yerde saklayın ve sonra geri yükleyin.
 Sürüm numarası Ayarlar'ın en altında görünür.
 Kayan düğme: tek dokunuşla kaydet

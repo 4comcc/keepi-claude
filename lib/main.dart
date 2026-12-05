@@ -145,8 +145,9 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   Future<void> _checkShot() async {
     if (kStore || !_shotOn || !_ready || !mounted) return;
     try {
+      // null يعني لا لقطة جديدة (أو حُفظت بالزر العائم/المشاركة): نخفي البطاقة.
       final id = await _bubbleCh.invokeMethod<int>('latestShot');
-      if (id != null && mounted) setState(() => _shotId = id);
+      if (mounted && id != _shotId) setState(() => _shotId = id);
     } catch (_) {}
   }
 

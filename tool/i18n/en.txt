@@ -190,11 +190,11 @@ Drag it anywhere you like; it snaps to the nearest edge.
 Inside Keepi itself, a tap takes you back to your previous app.
 Turn on “Suggest saving screenshots” in Settings.
 After a screenshot the bubble turns amber; tap it to save the screenshot.
-When you open Keepi, a “New screenshot” card offers Save or Dismiss.
+When you open Keepi, a “New screenshot” card offers Save or Dismiss, unless you already saved it with the bubble or Share.
 From any app: Share, then choose Keepi (text, links, images, video links).
 Select text in any app and choose Keepi from the menu.
-The yellow Paste button at the bottom right saves what you copied in one tap.
-The + button next to it lets you type text or add an image manually.
+The yellow button (clipboard icon) at the bottom right pastes and saves what you copied in one tap.
+The white + button next to it lets you type text or add an image manually.
 Save suggestions: Keepi shows what you just copied so you can save it in one tap.
 Text: what you type or copy; tap to read it in full, with copy, share and edit.
 Link: shows the site name and URL; tap to open.
@@ -220,6 +220,7 @@ Once signed in, the top of the screen shows your account and sync status.
 Sync currently covers up to 500 items; images stay on the phone.
 When you switch accounts, Keepi asks whether to merge or clear the items on the phone.
 Dark, light or automatic mode, and the app language.
+Languages: Arabic, English, French, Spanish, Portuguese, Indonesian and Turkish.
 Backup: copy your data to the clipboard, keep it anywhere, and restore it later.
 The version number is shown at the bottom of Settings.
 Floating button: save with one touch

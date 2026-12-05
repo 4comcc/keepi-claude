@@ -190,11 +190,11 @@ Déplacez-la où vous voulez ; elle se colle au bord le plus proche.
 Dans Keepi même, un appui vous ramène à l'appli précédente.
 Activez « Proposer d'enregistrer les captures » dans les Paramètres.
 Après une capture, la bulle devient ambre ; touchez-la pour enregistrer la capture.
-À l'ouverture de Keepi, une carte « Nouvelle capture d'écran » propose Enregistrer ou Ignorer.
+À l'ouverture de Keepi, une carte « Nouvelle capture d'écran » propose Enregistrer ou Ignorer, sauf si vous l'avez déjà enregistrée avec la bulle ou Partager.
 Depuis n'importe quelle appli : Partager, puis choisissez Keepi (textes, liens, images, liens vidéo).
 Sélectionnez un texte dans n'importe quelle appli et choisissez Keepi dans le menu.
-Le bouton jaune Coller en bas à droite enregistre ce que vous avez copié d'une seule touche.
-Le bouton + à côté permet de saisir un texte ou d'ajouter une image manuellement.
+Le bouton jaune (icône presse-papiers) en bas à droite colle et enregistre ce que vous avez copié d'une seule touche.
+Le bouton blanc + à côté permet de saisir un texte ou d'ajouter une image manuellement.
 Suggestions d'enregistrement : Keepi affiche ce que vous venez de copier pour l'enregistrer d'une touche.
 Texte : ce que vous saisissez ou copiez ; touchez pour le lire en entier, avec copier, partager et modifier.
 Lien : affiche le nom du site et l'URL ; touchez pour l'ouvrir.
@@ -220,6 +220,7 @@ Une fois connecté, le haut de l'écran affiche votre compte et l'état de la sy
 La synchronisation couvre actuellement jusqu'à 500 éléments ; les images restent sur le téléphone.
 Quand vous changez de compte, Keepi vous demande s'il faut fusionner ou effacer les éléments du téléphone.
 Mode sombre, clair ou automatique, et la langue de l'appli.
+Langues : arabe, anglais, français, espagnol, portugais, indonésien et turc.
 Sauvegarde : copiez vos données dans le presse-papiers, gardez-les où vous voulez et restaurez-les plus tard.
 Le numéro de version s'affiche en bas des Paramètres.
 Bouton flottant : enregistrez d'une seule touche

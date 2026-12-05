@@ -190,11 +190,11 @@ Arraste para onde quiser; ela se encaixa na borda mais próxima.
 Dentro do próprio Keepi, um toque leva você de volta ao app anterior.
 Ative “Sugerir salvar capturas de tela” nas Configurações.
 Após uma captura, a bolha fica âmbar; toque nela para salvar a captura.
-Ao abrir o Keepi, um cartão “Nova captura de tela” oferece Salvar ou Dispensar.
+Ao abrir o Keepi, um cartão “Nova captura de tela” oferece Salvar ou Dispensar, a menos que você já a tenha salvo com a bolha ou Compartilhar.
 De qualquer app: Compartilhar e escolha o Keepi (textos, links, imagens, links de vídeo).
 Selecione um texto em qualquer app e escolha o Keepi no menu.
-O botão amarelo Colar, no canto inferior direito, salva o que você copiou com um toque.
-O botão + ao lado permite digitar um texto ou adicionar uma imagem manualmente.
+O botão amarelo (ícone de área de transferência), no canto inferior direito, cola e salva o que você copiou com um toque.
+O botão branco + ao lado permite digitar um texto ou adicionar uma imagem manualmente.
 Sugestões de salvamento: o Keepi mostra o que você acabou de copiar para salvar com um toque.
 Texto: o que você digita ou copia; toque para ler por inteiro, com copiar, compartilhar e editar.
 Link: mostra o nome do site e a URL; toque para abrir.
@@ -220,6 +220,7 @@ Depois de entrar, o topo da tela mostra sua conta e o status da sincronização.
 A sincronização cobre por enquanto até 500 itens; as imagens ficam no celular.
 Ao trocar de conta, o Keepi pergunta se deve juntar ou apagar os itens do celular.
 Modo escuro, claro ou automático, e o idioma do app.
+Idiomas: árabe, inglês, francês, espanhol, português, indonésio e turco.
 Backup: copie seus dados para a área de transferência, guarde onde quiser e restaure depois.
 O número da versão aparece no fim das Configurações.
 Botão flutuante: salve com um toque

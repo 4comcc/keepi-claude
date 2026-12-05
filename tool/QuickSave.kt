@@ -66,7 +66,12 @@ object QuickSave {
         out.put(item)
         for (i in 0 until old.length()) out.put(old.get(i))
         prefs.edit().putString("flutter.items_v1", out.toString()).commit()
-        FloatingBubbleService.instance?.flash()
+        context.getSharedPreferences("keepi_native", Context.MODE_PRIVATE).edit()
+            .putLong("last_image_saved_sec", System.currentTimeMillis() / 1000).apply()
+        FloatingBubbleService.instance?.let {
+            it.clearAlert()
+            it.flash()
+        }
         return true
     }
 }

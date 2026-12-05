@@ -190,11 +190,11 @@ Seret ke mana saja; gelembung menempel ke tepi terdekat.
 Di dalam Keepi sendiri, ketukan membawa Anda kembali ke aplikasi sebelumnya.
 Aktifkan “Sarankan menyimpan tangkapan layar” di Setelan.
 Setelah tangkapan layar, gelembung berubah kuning; ketuk untuk menyimpan tangkapan layar.
-Saat Keepi dibuka, kartu “Tangkapan layar baru” menawarkan Simpan atau Abaikan.
+Saat Keepi dibuka, kartu “Tangkapan layar baru” menawarkan Simpan atau Abaikan, kecuali Anda sudah menyimpannya dengan gelembung atau Bagikan.
 Dari aplikasi mana pun: Bagikan, lalu pilih Keepi (teks, tautan, gambar, tautan video).
 Pilih teks di aplikasi mana pun dan pilih Keepi dari menu.
-Tombol kuning Tempel di kanan bawah menyimpan yang Anda salin dengan satu sentuhan.
-Tombol + di sebelahnya untuk mengetik teks atau menambah gambar secara manual.
+Tombol kuning (ikon papan klip) di kanan bawah menempel dan menyimpan yang Anda salin dengan satu sentuhan.
+Tombol putih + di sebelahnya untuk mengetik teks atau menambah gambar secara manual.
 Saran penyimpanan: Keepi menampilkan yang baru Anda salin agar bisa disimpan dengan satu ketukan.
 Teks: yang Anda ketik atau salin; ketuk untuk membaca lengkap, dengan salin, bagikan, dan edit.
 Tautan: menampilkan nama situs dan URL; ketuk untuk membuka.
@@ -220,6 +220,7 @@ Setelah masuk, bagian atas layar menampilkan akun dan status sinkronisasi Anda.
 Sinkronisasi saat ini mencakup hingga 500 item; gambar tetap di ponsel.
 Saat berganti akun, Keepi menanyakan apakah item di ponsel digabung atau dihapus.
 Mode gelap, terang, atau otomatis, dan bahasa aplikasi.
+Bahasa: Arab, Inggris, Prancis, Spanyol, Portugis, Indonesia, dan Turki.
 Cadangan: salin data Anda ke papan klip, simpan di mana saja, dan pulihkan nanti.
 Nomor versi ditampilkan di bagian bawah Setelan.
 Tombol mengambang: simpan dengan satu sentuhan

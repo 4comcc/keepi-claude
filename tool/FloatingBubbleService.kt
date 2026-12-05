@@ -71,6 +71,11 @@ class FloatingBubbleService : Service() {
         "FlutterSharedPreferences", Context.MODE_PRIVATE
     ).getBoolean("flutter.shot_on", false)
 
+    /** يطفئ تنبيه اللقطة (بعد حفظ صورة من أي مسار). */
+    fun clearAlert() {
+        main.post { setAlert(false) }
+    }
+
     private fun setAlert(on: Boolean) {
         val b = bg ?: return
         main.removeCallbacks(alertOff)
