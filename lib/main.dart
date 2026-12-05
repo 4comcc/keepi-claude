@@ -2278,31 +2278,73 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
           ],
           ),
         ),
-        floatingActionButton: Material(
-          color: Brand.amber,
-          elevation: 3,
-          borderRadius: BorderRadius.circular(22),
-          child: InkWell(
-            borderRadius: BorderRadius.circular(22),
-            onTap: () {
-              _hideUndo();
-              _showAddMenu();
-            },
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const Icon(Icons.add_rounded, size: 20, color: Brand.onAmber),
-                  const SizedBox(width: 5),
-                  Text(tr('إضافة'),
-                      style: const TextStyle(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 14,
-                          color: Brand.onAmber)),
-                ],
+        // زرا الإجراءات أسفل اليمين دائماً (أقرب للإبهام) في العربية والإنجليزية:
+        // «لصق» بارز عند الحافة، و«إضافة» أصغر بجانبه.
+        floatingActionButtonLocation:
+            Directionality.of(context) == TextDirection.rtl
+                ? FloatingActionButtonLocation.startFloat
+                : FloatingActionButtonLocation.endFloat,
+        floatingActionButton: Directionality(
+          textDirection: TextDirection.ltr,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Tooltip(
+                message: tr('إضافة'),
+                child: Material(
+                  color: _dark ? const Color(0xFF1F3B33) : Colors.white,
+                  elevation: 3,
+                  shape: const CircleBorder(),
+                  child: InkWell(
+                    customBorder: const CircleBorder(),
+                    onTap: () {
+                      _hideUndo();
+                      _showAddMenu();
+                    },
+                    child: SizedBox(
+                      width: 48,
+                      height: 48,
+                      child: Icon(Icons.add_rounded,
+                          size: 26,
+                          color: _dark ? Colors.white : Brand.tealDeep),
+                    ),
+                  ),
+                ),
               ),
-            ),
+              const SizedBox(width: 10),
+              Material(
+                color: Brand.amber,
+                elevation: 4,
+                borderRadius: BorderRadius.circular(24),
+                child: InkWell(
+                  borderRadius: BorderRadius.circular(24),
+                  onTap: () {
+                    _hideUndo();
+                    _pasteAndSave();
+                  },
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 18, vertical: 13),
+                    child: Directionality(
+                      textDirection: Directionality.of(context),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const Icon(Icons.content_paste_go_rounded,
+                              size: 21, color: Brand.onAmber),
+                          const SizedBox(width: 7),
+                          Text(tr('لصق'),
+                              style: const TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 15,
+                                  color: Brand.onAmber)),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
           ),
         ),
       ),
@@ -2427,8 +2469,6 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                 ? Icons.search_rounded
                 : Icons.manage_search_rounded,
             () => setState(() => _searching = true)),
-        _hBtn(tr('لصق وحفظ'), Icons.content_paste_go_rounded, _pasteAndSave,
-            primary: true),
         _hBtn(tr('الإعدادات'), Icons.settings_outlined, _settingsSheet),
       ],
     );
