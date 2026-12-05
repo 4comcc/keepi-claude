@@ -1,0 +1,243 @@
+Floating button
+Tap: save clipboard · Long press: open Keepi
+Screenshots
+Suggest saving the latest screenshot and light up the button
+Suggest saving what you copied when the app opens
+Edit
+Discard changes?
+You have unsaved changes.
+Keep editing
+or with email
+An account is optional; it only syncs your items across devices
+Continue without an account
+Share
+Could not share
+Search the web
+Could not open search
+Could not open the link
+Save to gallery
+Image saved to gallery
+Permission to save images is required
+Could not save the image
+Edit image
+Changes saved
+Could not edit the image
+Sign in to sync
+Later
+Sign in to keep your items in the cloud
+Your items stay safe even if you change phones
+Open them on any device and on the web
+And help us make Keepi better
+Sign in with email
+Sign in so your items are saved to the cloud
+Save anything with one touch!
+Different account
+This phone has items saved from another account. What do you want to do with them?
+Merge them into this account
+Delete them and load the items of this account
+Cancel and sign out
+Clear search
+Could not save
+New screenshot
+Photo access is required
+Allow display over other apps, then return to Keepi
+Could not start the floating bubble
+Settings
+Close
+Account
+Appearance & language
+Auto
+Light
+Dark
+Save suggestions
+Data
+Help
+Help & how to use
+Note
+Continue with Google
+Quick save
+Save suggestions on
+Save suggestions off
+Saved
+Clipboard is empty (text only)
+Pasted and saved
+Deleted
+Undo
+Tags (separate with commas)
+Backup (texts and links) copied to clipboard
+Copy the backup text first, then try again
+Syncing…
+Free limit reached
+Synced ✓
+You reached 500 items (free limit)
+Sync complete
+Sync failed
+Sync failed, check your connection
+The free plan syncs up to 500 items. The rest stay saved on this phone. More options will be added later.
+OK
+Enter your email and a password (6+ characters)
+A confirmation email was sent. Confirm it, then sign in.
+Account & sync
+Sync now
+Sign out
+Sign in to sync your items across devices
+Email
+Password
+Sign in
+Create account
+Name
+Cancel
+Save
+New workspace
+Rename
+Delete workspace (items are kept)
+Move to workspace
+No workspace
+All
+Favorites
+Copied
+Add
+Save anything, fast
+More
+Backup (copy to clipboard)
+Restore from clipboard
+Language
+Search
+Search your items...
+Texts
+Videos
+Video link
+Edit caption
+Trash
+Empty trash
+Items are permanently deleted after 30 days
+Trash is empty
+Restore
+Delete forever
+Links
+Images
+New link in clipboard
+New text in clipboard
+Dismiss
+Nothing here yet
+No results
+Copy a text or link then open the app, or select any text and choose “Keepi” from the selection menu, or share content to it directly.
+Try another search term or change the filter.
+Link
+Image
+Text
+Copy
+Remove from favorites
+Favorite
+Unpin
+Pin
+Tags
+Delete my account and data
+Delete account?
+Your account and everything you synced on our servers will be permanently deleted. This cannot be undone. Items saved on this phone stay.
+Account deleted
+Could not delete the account. Try again later or contact us.
+Privacy
+Anonymous statistics
+Identity-free counters (first open, first save, return). No texts, links or email.
+Color
+Card color
+No color
+Move
+Delete
+Add new
+Paste
+Type
+Gallery
+Camera
+Text or link
+Type here or paste a link...
+Wrong email or password
+Email already registered, sign in
+Password too short (6+ characters)
+Confirm your email first
+Connection failed, check your internet
+Keepi keeps your texts, links, images and video links in one organized place so you can find them fast, all with one touch of the floating button.
+FAQ
+One organized place for everything you want to remember, ready when you need it.
+Video links
+The floating button
+Save anything with one touch
+A small bubble stays above any app. Copy, touch, done!
+Copy text or a link
+Touch the bubble
+Saved!
+Turn it on now
+It takes seconds and saves you a lot
+Tap: saves what you copied
+Long press: opens Keepi
+Drag it anywhere
+Lights up after a screenshot to save it
+Skip
+Turn on the floating button
+Next
+Continue without it
+Restored {n} items
+{n} / 500 items · images stay on this phone
+Search results: {n} (list is filtered)
+items
+Today
+Yesterday
+Turn it on in Settings and allow Keepi to display over other apps. A small bubble then floats above any app.
+Copy any text or link, then tap the bubble: it is saved instantly and the bubble flashes to confirm.
+A long press opens Keepi. If the clipboard is empty, a normal tap opens Keepi too.
+Drag it anywhere you like; it snaps to the nearest edge.
+Inside Keepi itself, a tap takes you back to your previous app.
+Turn on “Suggest saving screenshots” in Settings.
+After a screenshot the bubble turns amber; tap it to save the screenshot.
+When you open Keepi, a “New screenshot” card offers Save or Dismiss, unless you already saved it with the bubble or Share.
+From any app: Share, then choose Keepi (text, links, images, video links).
+Select text in any app and choose Keepi from the menu.
+The yellow button (clipboard icon) at the bottom right pastes and saves what you copied in one tap, with an Undo button for a few seconds if it was a mistake.
+The white + button next to it lets you type text or add an image manually.
+Save suggestions: Keepi shows what you just copied so you can save it in one tap.
+Text: what you type or copy; tap to read it in full, with copy, share and edit.
+Link: shows the site name and URL; tap to open.
+Image: stored on your phone; tap to view it full size.
+Video: saves the video link with its caption (not the video file itself) from YouTube, TikTok, Instagram and Facebook.
+Copy the content to the clipboard (text, links and videos).
+Edit image: crop and rotate; the edited copy replaces the original.
+Save to gallery: the image is saved to the Pictures/Keepi folder.
+Favorite: find it later in the Favorites tab.
+Pin: keeps the card at the top of the list.
+Note: write your own comment (for videos: edit the caption).
+Share: send the text, link or image to any app.
+More: tags and moving the card to a workspace.
+Delete: moves the card to Trash, with an Undo button for a few seconds.
+Swiping a card left or right deletes it too.
+Workspaces (Work, Study…) organize your cards; create them with the folder button in the workspace bar below the header.
+Tags #: type them separated by commas; tap a tag to see everything with it.
+Search covers text, tags and notes, and clears itself after 5 minutes away.
+Deleted items stay for 30 days: restore them, delete forever, or empty the trash from Settings.
+Sign in with Google or email to sync your items across your devices and the web.
+If you are not signed in, tap “Sign in to sync” at the top, or “Sign in” on the reminder card.
+Once signed in, the top of the screen shows your account and sync status.
+Sync currently covers up to 500 items; images stay on the phone.
+When you switch accounts, Keepi asks whether to merge or clear the items on the phone.
+Dark, light or automatic mode, and the app language.
+Languages: Arabic, English, French, Spanish, Portuguese, Indonesian and Turkish.
+Backup: copy your data to the clipboard, keep it anywhere, and restore it later.
+The version number is shown at the bottom of Settings.
+Floating button: save with one touch
+More ways to save
+Card types
+Card icons
+Workspaces, tags & search
+Appearance & data
+Does it save the video itself?
+No. It saves the video link and its caption only, so it does not use your phone storage. Tap the card to open the video in its app.
+Is my data safe?
+Your data lives on your phone, and if you sign in it is protected in your account with access rules that are yours alone.
+Does it work offline?
+Yes. Saving, editing and search work offline and sync when you are back online.
+Why are my images not on another device?
+Images are kept on your phone only, to protect your privacy and keep your account light. You can save any image to your gallery with the download icon on its card.
+Do I have to sign in?
+No, Keepi works fully without an account. Signing in keeps your items in the cloud, so they are not lost if you change phones or uninstall the app.
+The floating button stopped working?
+On some phones battery saving stops it. Lock Keepi in recent apps and allow background activity.

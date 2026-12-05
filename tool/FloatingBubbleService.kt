@@ -71,6 +71,11 @@ class FloatingBubbleService : Service() {
         "FlutterSharedPreferences", Context.MODE_PRIVATE
     ).getBoolean("flutter.shot_on", false)
 
+    /** يطفئ تنبيه اللقطة (بعد حفظ صورة من أي مسار). */
+    fun clearAlert() {
+        main.post { setAlert(false) }
+    }
+
     private fun setAlert(on: Boolean) {
         val b = bg ?: return
         main.removeCallbacks(alertOff)
@@ -135,9 +140,9 @@ class FloatingBubbleService : Service() {
         else Notification.Builder(this)
         val n = b.setSmallIcon(R.drawable.ic_keepi_tile)
             .setContentTitle("Keepi")
-            .setContentText("النقطة العائمة تعمل")
+            .setContentText(KStr.t(this, "النقطة العائمة تعمل"))
             .setOngoing(true)
-            .addAction(0, "إيقاف", stop)
+            .addAction(0, KStr.t(this, "إيقاف"), stop)
             .build()
         if (Build.VERSION.SDK_INT >= 34) {
             startForeground(id, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE)
@@ -253,7 +258,7 @@ class FloatingBubbleService : Service() {
                 setAlert(false)
                 Toast.makeText(
                     this,
-                    if (ok) "تم حفظ لقطة الشاشة في Keepi" else "تعذّر حفظ لقطة الشاشة",
+                    if (ok) KStr.t(this, "تم حفظ لقطة الشاشة في Keepi") else KStr.t(this, "تعذّر حفظ لقطة الشاشة"),
                     Toast.LENGTH_SHORT
                 ).show()
                 return

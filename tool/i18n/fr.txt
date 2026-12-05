@@ -1,0 +1,243 @@
+Bouton flottant
+Appui : enregistrer le presse-papiers · Appui long : ouvrir Keepi
+Captures d'écran
+Proposer d'enregistrer la dernière capture et allumer le bouton
+Proposer d'enregistrer ce que vous avez copié à l'ouverture
+Modifier
+Abandonner les modifications ?
+Vous avez des modifications non enregistrées.
+Continuer à modifier
+ou avec un e-mail
+Le compte est facultatif ; il sert seulement à synchroniser vos éléments entre appareils
+Continuer sans compte
+Partager
+Partage impossible
+Rechercher sur le web
+Impossible d'ouvrir la recherche
+Impossible d'ouvrir le lien
+Enregistrer dans la galerie
+Image enregistrée dans la galerie
+L'autorisation d'enregistrer des images est requise
+Impossible d'enregistrer l'image
+Modifier l'image
+Modifications enregistrées
+Impossible de modifier l'image
+Connectez-vous pour synchroniser
+Plus tard
+Connectez-vous pour garder vos éléments dans le cloud
+Vos éléments restent en sécurité même si vous changez de téléphone
+Ouvrez-les sur n'importe quel appareil et sur le web
+Et aidez-nous à améliorer Keepi
+Se connecter avec un e-mail
+Connectez-vous pour que vos éléments soient enregistrés dans le cloud
+Enregistrez tout d'une seule touche !
+Autre compte
+Ce téléphone contient des éléments d'un autre compte. Que voulez-vous en faire ?
+Les fusionner dans ce compte
+Les supprimer et charger les éléments de ce compte
+Annuler et se déconnecter
+Effacer la recherche
+Enregistrement impossible
+Nouvelle capture d'écran
+L'accès aux photos est requis
+Autorisez l'affichage par-dessus les autres applis, puis revenez à Keepi
+Impossible de lancer la bulle flottante
+Paramètres
+Fermer
+Compte
+Apparence et langue
+Auto
+Clair
+Sombre
+Suggestions d'enregistrement
+Données
+Aide
+Aide et mode d'emploi
+Note
+Continuer avec Google
+Enregistrement rapide
+Suggestions activées
+Suggestions désactivées
+Enregistré
+Le presse-papiers est vide (texte uniquement)
+Collé et enregistré
+Supprimé
+Annuler
+Tags (séparés par des virgules)
+Sauvegarde (textes et liens) copiée dans le presse-papiers
+Copiez d'abord le texte de sauvegarde, puis réessayez
+Synchronisation…
+Limite gratuite atteinte
+Synchronisé ✓
+Vous avez atteint 500 éléments (limite gratuite)
+Synchronisation terminée
+Échec de la synchronisation
+Échec de la synchronisation, vérifiez votre connexion
+L'offre gratuite synchronise jusqu'à 500 éléments. Les autres restent enregistrés sur ce téléphone. D'autres options seront ajoutées plus tard.
+OK
+Saisissez votre e-mail et un mot de passe (6 caractères min.)
+Un e-mail de confirmation a été envoyé. Confirmez-le, puis connectez-vous.
+Compte et synchronisation
+Synchroniser maintenant
+Se déconnecter
+Connectez-vous pour synchroniser vos éléments entre appareils
+E-mail
+Mot de passe
+Se connecter
+Créer un compte
+Nom
+Annuler
+Enregistrer
+Nouvel espace
+Renommer
+Supprimer l'espace (les éléments sont conservés)
+Déplacer vers un espace
+Aucun espace
+Tout
+Favoris
+Copié
+Ajouter
+Enregistrez tout, vite
+Plus
+Sauvegarde (copier dans le presse-papiers)
+Restaurer depuis le presse-papiers
+Langue
+Rechercher
+Rechercher dans vos éléments...
+Textes
+Vidéos
+Lien vidéo
+Modifier la légende
+Corbeille
+Vider la corbeille
+Les éléments sont supprimés définitivement après 30 jours
+La corbeille est vide
+Restaurer
+Supprimer définitivement
+Liens
+Images
+Nouveau lien dans le presse-papiers
+Nouveau texte dans le presse-papiers
+Ignorer
+Rien ici pour l'instant
+Aucun résultat
+Copiez un texte ou un lien puis ouvrez l'appli, ou sélectionnez un texte et choisissez « Keepi » dans le menu, ou partagez directement du contenu vers l'appli.
+Essayez un autre mot ou changez le filtre.
+Lien
+Image
+Texte
+Copier
+Retirer des favoris
+Favori
+Désépingler
+Épingler
+Tags
+Supprimer mon compte et mes données
+Supprimer le compte ?
+Votre compte et tout ce que vous avez synchronisé sur nos serveurs seront supprimés définitivement. Cette action est irréversible. Les éléments enregistrés sur ce téléphone restent.
+Compte supprimé
+Impossible de supprimer le compte. Réessayez plus tard ou contactez-nous.
+Confidentialité
+Statistiques anonymes
+Compteurs sans identité (première ouverture, premier enregistrement, retour). Aucun texte, lien ni e-mail.
+Couleur
+Couleur de la carte
+Sans couleur
+Déplacer
+Supprimer
+Ajouter
+Coller
+Saisir
+Galerie
+Appareil photo
+Texte ou lien
+Saisissez ici ou collez un lien...
+E-mail ou mot de passe incorrect
+E-mail déjà enregistré, connectez-vous
+Mot de passe trop court (6 caractères min.)
+Confirmez d'abord votre e-mail
+Échec de connexion, vérifiez votre internet
+Keepi réunit vos textes, liens, images et liens vidéo en un seul endroit organisé pour les retrouver vite, le tout d'une seule touche du bouton flottant.
+FAQ
+Un seul endroit organisé pour tout ce que vous voulez retenir, prêt quand vous en avez besoin.
+Liens vidéo
+Le bouton flottant
+Enregistrez tout d'une seule touche
+Une petite bulle reste au-dessus de toutes les applis. Copiez, touchez, c'est fait !
+Copiez un texte ou un lien
+Touchez la bulle
+Enregistré !
+Activez-le maintenant
+Ça prend quelques secondes et vous fait gagner beaucoup de temps
+Appui : enregistre ce que vous avez copié
+Appui long : ouvre Keepi
+Déplacez-la où vous voulez
+S'allume après une capture d'écran pour l'enregistrer
+Passer
+Activer le bouton flottant
+Suivant
+Continuer sans
+{n} éléments restaurés
+{n} / 500 éléments · les images restent sur ce téléphone
+Résultats : {n} (liste filtrée)
+éléments
+Aujourd'hui
+Hier
+Activez-le dans les Paramètres et autorisez Keepi à s'afficher par-dessus les autres applis. Une petite bulle flotte alors au-dessus de toutes les applis.
+Copiez un texte ou un lien, puis touchez la bulle : il est enregistré aussitôt et la bulle clignote pour confirmer.
+Un appui long ouvre Keepi. Si le presse-papiers est vide, un appui normal ouvre aussi Keepi.
+Déplacez-la où vous voulez ; elle se colle au bord le plus proche.
+Dans Keepi même, un appui vous ramène à l'appli précédente.
+Activez « Proposer d'enregistrer les captures » dans les Paramètres.
+Après une capture, la bulle devient ambre ; touchez-la pour enregistrer la capture.
+À l'ouverture de Keepi, une carte « Nouvelle capture d'écran » propose Enregistrer ou Ignorer, sauf si vous l'avez déjà enregistrée avec la bulle ou Partager.
+Depuis n'importe quelle appli : Partager, puis choisissez Keepi (textes, liens, images, liens vidéo).
+Sélectionnez un texte dans n'importe quelle appli et choisissez Keepi dans le menu.
+Le bouton jaune (icône presse-papiers) en bas à droite colle et enregistre ce que vous avez copié d'une seule touche, avec un bouton Annuler pendant quelques secondes en cas d'erreur.
+Le bouton blanc + à côté permet de saisir un texte ou d'ajouter une image manuellement.
+Suggestions d'enregistrement : Keepi affiche ce que vous venez de copier pour l'enregistrer d'une touche.
+Texte : ce que vous saisissez ou copiez ; touchez pour le lire en entier, avec copier, partager et modifier.
+Lien : affiche le nom du site et l'URL ; touchez pour l'ouvrir.
+Image : stockée sur votre téléphone ; touchez pour l'afficher en grand.
+Vidéo : enregistre le lien de la vidéo avec sa légende (pas le fichier vidéo lui-même) depuis YouTube, TikTok, Instagram et Facebook.
+Copier le contenu dans le presse-papiers (textes, liens et vidéos).
+Modifier l'image : recadrer et pivoter ; la copie modifiée remplace l'originale.
+Enregistrer dans la galerie : l'image est enregistrée dans le dossier Pictures/Keepi.
+Favori : retrouvez-le plus tard dans l'onglet Favoris.
+Épingler : garde la carte en haut de la liste.
+Note : écrivez votre propre commentaire (pour les vidéos : modifier la légende).
+Partager : envoyez le texte, le lien ou l'image vers n'importe quelle appli.
+Plus : tags et déplacement de la carte vers un espace.
+Supprimer : déplace la carte dans la corbeille, avec un bouton Annuler pendant quelques secondes.
+Balayer une carte vers la gauche ou la droite la supprime aussi.
+Les espaces (Travail, Études…) organisent vos cartes ; créez-les avec le bouton dossier dans la barre des espaces sous l'en-tête.
+Tags # : saisissez-les séparés par des virgules ; touchez un tag pour voir tout ce qui le porte.
+La recherche couvre les textes, les tags et les notes, et s'efface après 5 minutes d'absence.
+Les éléments supprimés restent 30 jours : restaurez-les, supprimez-les définitivement ou videz la corbeille depuis les Paramètres.
+Connectez-vous avec Google ou un e-mail pour synchroniser vos éléments entre vos appareils et le web.
+Si vous n'êtes pas connecté, touchez « Connectez-vous pour synchroniser » en haut, ou « Se connecter » sur la carte de rappel.
+Une fois connecté, le haut de l'écran affiche votre compte et l'état de la synchronisation.
+La synchronisation couvre actuellement jusqu'à 500 éléments ; les images restent sur le téléphone.
+Quand vous changez de compte, Keepi vous demande s'il faut fusionner ou effacer les éléments du téléphone.
+Mode sombre, clair ou automatique, et la langue de l'appli.
+Langues : arabe, anglais, français, espagnol, portugais, indonésien et turc.
+Sauvegarde : copiez vos données dans le presse-papiers, gardez-les où vous voulez et restaurez-les plus tard.
+Le numéro de version s'affiche en bas des Paramètres.
+Bouton flottant : enregistrez d'une seule touche
+Autres façons d'enregistrer
+Types de cartes
+Icônes des cartes
+Espaces, tags et recherche
+Apparence et données
+Enregistre-t-il la vidéo elle-même ?
+Non. Il enregistre seulement le lien de la vidéo et sa légende, sans utiliser le stockage de votre téléphone. Touchez la carte pour ouvrir la vidéo dans son appli.
+Mes données sont-elles en sécurité ?
+Vos données sont sur votre téléphone, et si vous vous connectez, elles sont protégées dans votre compte par des règles d'accès qui ne concernent que vous.
+Fonctionne-t-il hors ligne ?
+Oui. L'enregistrement, la modification et la recherche fonctionnent hors ligne et se synchronisent au retour de la connexion.
+Pourquoi mes images ne sont-elles pas sur un autre appareil ?
+Les images restent uniquement sur votre téléphone, pour protéger votre vie privée et alléger votre compte. Vous pouvez enregistrer n'importe quelle image dans la galerie avec l'icône de téléchargement sur sa carte.
+Dois-je me connecter ?
+Non, Keepi fonctionne entièrement sans compte. Se connecter garde vos éléments dans le cloud, pour ne pas les perdre si vous changez de téléphone ou désinstallez l'appli.
+Le bouton flottant ne fonctionne plus ?
+Sur certains téléphones, l'économiseur de batterie l'arrête. Verrouillez Keepi dans les applis récentes et autorisez l'activité en arrière-plan.

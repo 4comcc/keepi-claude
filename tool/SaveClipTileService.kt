@@ -22,7 +22,7 @@ class SaveClipTileService : TileService() {
         try {
             launch()
         } catch (e: Exception) {
-            Toast.makeText(this, "Keepi: تعذّر التشغيل من هذا الزر، استخدم اختصار الأيقونة", Toast.LENGTH_LONG).show()
+            Toast.makeText(this, KStr.t(this, "Keepi: تعذّر التشغيل من هذا الزر، استخدم اختصار الأيقونة"), Toast.LENGTH_LONG).show()
         }
     }
 

@@ -33,7 +33,7 @@ class ScreenshotSaveActivity : Activity() {
         if (results.isNotEmpty() && results[0] == PackageManager.PERMISSION_GRANTED) {
             run()
         } else {
-            toast("يلزم السماح بقراءة الصور لحفظ لقطة الشاشة")
+            toast(KStr.t(this, "يلزم السماح بقراءة الصور لحفظ لقطة الشاشة"))
             finish()
         }
     }
@@ -42,7 +42,7 @@ class ScreenshotSaveActivity : Activity() {
         try {
             toast(saveLatest())
         } catch (e: Exception) {
-            toast("تعذّر حفظ لقطة الشاشة")
+            toast(KStr.t(this, "تعذّر حفظ لقطة الشاشة"))
         }
         finish()
     }
@@ -56,19 +56,19 @@ class ScreenshotSaveActivity : Activity() {
         val args = if (Build.VERSION.SDK_INT >= 29) arrayOf("%creenshot%", "%creenshot%", "%creenshot%")
         else arrayOf("%creenshot%", "%creenshot%")
         contentResolver.query(base, projection, sel, args, "${MediaStore.Images.Media.DATE_ADDED} DESC")?.use { c ->
-            if (!c.moveToFirst()) return "لا توجد لقطات شاشة"
+            if (!c.moveToFirst()) return KStr.t(this, "لا توجد لقطات شاشة")
             val id = c.getLong(0)
             val addedSec = c.getLong(1)
             if (System.currentTimeMillis() / 1000 - addedSec > 86400) {
-                return "لا توجد لقطة شاشة حديثة (خلال آخر 24 ساعة)"
+                return KStr.t(this, "لا توجد لقطة شاشة حديثة (خلال آخر 24 ساعة)")
             }
             val prefs = getSharedPreferences("keepi_native", MODE_PRIVATE)
-            if (prefs.getLong("last_shot_id", -1) == id) return "هذه اللقطة محفوظة مسبقاً"
+            if (prefs.getLong("last_shot_id", -1) == id) return KStr.t(this, "هذه اللقطة محفوظة مسبقاً")
             val ok = QuickSave.saveImage(this, ContentUris.withAppendedId(base, id))
             if (ok) prefs.edit().putLong("last_shot_id", id).apply()
-            return if (ok) "تم حفظ لقطة الشاشة في Keepi" else "تعذّر حفظ لقطة الشاشة"
+            return if (ok) KStr.t(this, "تم حفظ لقطة الشاشة في Keepi") else KStr.t(this, "تعذّر حفظ لقطة الشاشة")
         }
-        return "تعذّر الوصول إلى الصور"
+        return KStr.t(this, "تعذّر الوصول إلى الصور")
     }
 
     private fun toast(m: String) = Toast.makeText(this, m, Toast.LENGTH_LONG).show()

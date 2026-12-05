@@ -253,3 +253,21 @@ class SyncRunner {
     }
   }
 }
+
+/// هل يظهر تذكير التسجيل للمزامنة؟ بعد [minItems] عناصر لغير المسجّل،
+/// ويعود بعد كل إغلاق عند [untilMs]، ويتوقف نهائياً بعد [maxDismiss] إغلاقات.
+bool syncNudgeDue({
+  required bool signedIn,
+  required bool available,
+  required int items,
+  required int dismissed,
+  required int untilMs,
+  required int nowMs,
+  int minItems = 5,
+  int maxDismiss = 3,
+}) =>
+    !signedIn &&
+    available &&
+    items >= minItems &&
+    dismissed < maxDismiss &&
+    nowMs >= untilMs;

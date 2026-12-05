@@ -45,6 +45,11 @@ else:
 
 save_activity = """
         <activity
+            android:name="com.yalantis.ucrop.UCropActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
+        <activity
             android:name=".SaveTextActivity"
             android:exported="true"
             android:icon="@mipmap/ic_launcher"
@@ -131,7 +136,9 @@ if extras:
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
 
 """
-    perms += """    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    perms += """    <!-- حفظ صورة في المعرض على Android 7-9 فقط؛ الأحدث لا يحتاج إذناً -->
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />

@@ -1,0 +1,243 @@
+Kayan düğme
+Dokun: panoyu kaydet · Uzun bas: Keepi'yi aç
+Ekran görüntüleri
+Son ekran görüntüsünü kaydetmeyi öner ve düğmeyi yak
+Uygulama açıldığında kopyaladığını kaydetmeyi öner
+Düzenle
+Değişiklikler silinsin mi?
+Kaydedilmemiş değişiklikleriniz var.
+Düzenlemeye devam et
+ya da e-postayla
+Hesap isteğe bağlıdır; yalnızca öğelerinizi cihazlar arasında eşitler
+Hesapsız devam et
+Paylaş
+Paylaşılamadı
+Web'de ara
+Arama açılamadı
+Bağlantı açılamadı
+Galeriye kaydet
+Görsel galeriye kaydedildi
+Görsel kaydetme izni gerekli
+Görsel kaydedilemedi
+Görseli düzenle
+Değişiklikler kaydedildi
+Görsel düzenlenemedi
+Eşitlemek için giriş yap
+Sonra
+Öğelerinizi bulutta tutmak için giriş yapın
+Telefon değiştirseniz bile öğeleriniz güvende kalır
+Onları her cihazda ve web'de açın
+Ve Keepi'yi geliştirmemize yardım edin
+E-postayla giriş yap
+Öğeleriniz buluta kaydedilsin diye giriş yapın
+Her şeyi tek dokunuşla kaydedin!
+Farklı hesap
+Bu telefonda başka bir hesaptan kaydedilmiş öğeler var. Bunlarla ne yapmak istersiniz?
+Bu hesapla birleştir
+Sil ve bu hesabın öğelerini yükle
+İptal et ve çıkış yap
+Aramayı temizle
+Kaydedilemedi
+Yeni ekran görüntüsü
+Fotoğraflara erişim gerekli
+Diğer uygulamaların üzerinde göstermeye izin verin, sonra Keepi'ye dönün
+Kayan balon başlatılamadı
+Ayarlar
+Kapat
+Hesap
+Görünüm ve dil
+Otomatik
+Açık
+Koyu
+Kaydetme önerileri
+Veriler
+Yardım
+Yardım ve kullanım
+Not
+Google ile devam et
+Hızlı kaydet
+Öneriler açık
+Öneriler kapalı
+Kaydedildi
+Pano boş (yalnızca metin)
+Yapıştırıldı ve kaydedildi
+Silindi
+Geri al
+Etiketler (virgülle ayırın)
+Yedek (metinler ve bağlantılar) panoya kopyalandı
+Önce yedek metnini kopyalayın, sonra tekrar deneyin
+Eşitleniyor…
+Ücretsiz sınıra ulaşıldı
+Eşitlendi ✓
+500 öğeye ulaştınız (ücretsiz sınır)
+Eşitleme tamamlandı
+Eşitleme başarısız
+Eşitleme başarısız, bağlantınızı kontrol edin
+Ücretsiz plan en fazla 500 öğeyi eşitler. Diğerleri bu telefonda kayıtlı kalır. İleride başka seçenekler eklenecek.
+Tamam
+E-postanızı ve bir şifre girin (en az 6 karakter)
+Onay e-postası gönderildi. Onaylayın, sonra giriş yapın.
+Hesap ve eşitleme
+Şimdi eşitle
+Çıkış yap
+Öğelerinizi cihazlar arasında eşitlemek için giriş yapın
+E-posta
+Şifre
+Giriş yap
+Hesap oluştur
+Ad
+İptal
+Kaydet
+Yeni alan
+Yeniden adlandır
+Alanı sil (öğeler korunur)
+Bir alana taşı
+Alan yok
+Tümü
+Favoriler
+Kopyalandı
+Ekle
+Her şeyi hızla kaydedin
+Diğer
+Yedek (panoya kopyala)
+Panodan geri yükle
+Dil
+Ara
+Öğelerinizde arayın...
+Metinler
+Videolar
+Video bağlantısı
+Açıklamayı düzenle
+Çöp kutusu
+Çöp kutusunu boşalt
+Öğeler 30 gün sonra kalıcı olarak silinir
+Çöp kutusu boş
+Geri yükle
+Kalıcı olarak sil
+Bağlantılar
+Görseller
+Panoda yeni bağlantı
+Panoda yeni metin
+Kapat
+Henüz burada bir şey yok
+Sonuç yok
+Bir metin ya da bağlantı kopyalayıp uygulamayı açın, ya da herhangi bir metni seçip menüden “Keepi”yi seçin, ya da içeriği doğrudan uygulamaya paylaşın.
+Başka bir kelime deneyin ya da filtreyi değiştirin.
+Bağlantı
+Görsel
+Metin
+Kopyala
+Favorilerden çıkar
+Favorilere ekle
+Sabitlemeyi kaldır
+Sabitle
+Etiketler
+Hesabımı ve verilerimi sil
+Hesap silinsin mi?
+Hesabınız ve sunucularımızda eşitlediğiniz her şey kalıcı olarak silinecek. Bu işlem geri alınamaz. Bu telefonda kayıtlı öğeler kalır.
+Hesap silindi
+Hesap silinemedi. Daha sonra tekrar deneyin ya da bize ulaşın.
+Gizlilik
+Anonim istatistikler
+Kimliksiz sayaçlar (ilk açılış, ilk kayıt, geri dönüş). Metin, bağlantı ya da e-posta yok.
+Renk
+Kart rengi
+Renk yok
+Taşı
+Sil
+Yeni ekle
+Yapıştır
+Yaz
+Galeri
+Kamera
+Metin ya da bağlantı
+Buraya yazın ya da bir bağlantı yapıştırın...
+E-posta ya da şifre yanlış
+E-posta zaten kayıtlı, giriş yapın
+Şifre çok kısa (en az 6 karakter)
+Önce e-postanızı onaylayın
+Bağlantı başarısız, internetinizi kontrol edin
+Keepi metinlerinizi, bağlantılarınızı, görsellerinizi ve video bağlantılarınızı tek ve düzenli bir yerde tutar; hepsini hızla bulursunuz, üstelik kayan düğmeye tek dokunuşla.
+SSS
+Hatırlamak istediğiniz her şey için tek ve düzenli bir yer, ihtiyacınız olduğunda hazır.
+Video bağlantıları
+Kayan düğme
+Her şeyi tek dokunuşla kaydedin
+Küçük bir balon her uygulamanın üzerinde durur. Kopyala, dokun, tamam!
+Bir metin ya da bağlantı kopyalayın
+Balona dokunun
+Kaydedildi!
+Hemen açın
+Birkaç saniye sürer ve size çok zaman kazandırır
+Dokun: kopyaladığını kaydeder
+Uzun bas: Keepi'yi açar
+İstediğin yere sürükle
+Ekran görüntüsünden sonra kaydetmen için yanar
+Atla
+Kayan düğmeyi aç
+İleri
+Onsuz devam et
+{n} öğe geri yüklendi
+{n} / 500 öğe · görseller bu telefonda kalır
+Arama sonuçları: {n} (liste filtreli)
+öğe
+Bugün
+Dün
+Ayarlar'dan açın ve Keepi'nin diğer uygulamaların üzerinde görünmesine izin verin. Böylece küçük bir balon her uygulamanın üzerinde süzülür.
+Herhangi bir metni ya da bağlantıyı kopyalayıp balona dokunun: anında kaydedilir ve balon onay için yanıp söner.
+Uzun basmak Keepi'yi açar. Pano boşsa normal dokunuş da Keepi'yi açar.
+İstediğiniz yere sürükleyin; en yakın kenara yapışır.
+Keepi'nin içindeyken bir dokunuş sizi önceki uygulamaya döndürür.
+Ayarlar'dan “Ekran görüntüsünü kaydetmeyi öner”i açın.
+Ekran görüntüsünden sonra balon kehribar rengine döner; görüntüyü kaydetmek için dokunun.
+Keepi'yi açtığınızda “Yeni ekran görüntüsü” kartı Kaydet ya da Kapat seçeneği sunar; balon ya da Paylaş ile zaten kaydettiyseniz görünmez.
+Herhangi bir uygulamadan: Paylaş'a dokunup Keepi'yi seçin (metinler, bağlantılar, görseller, video bağlantıları).
+Herhangi bir uygulamada metin seçip menüden Keepi'yi seçin.
+Sağ alttaki sarı düğme (pano simgesi) kopyaladığınızı tek dokunuşla yapıştırıp kaydeder; yanlışlıkla bastıysanız birkaç saniye Geri al düğmesi görünür.
+Yanındaki beyaz + düğmesiyle metin yazabilir ya da elle görsel ekleyebilirsiniz.
+Kaydetme önerileri: Keepi az önce kopyaladığınızı gösterir, tek dokunuşla kaydedersiniz.
+Metin: yazdığınız ya da kopyaladığınız şey; tamamını okumak için dokunun, kopyalama, paylaşma ve düzenleme ile.
+Bağlantı: site adını ve URL'yi gösterir; açmak için dokunun.
+Görsel: telefonunuzda saklanır; tam boyutta görmek için dokunun.
+Video: YouTube, TikTok, Instagram ve Facebook'tan video bağlantısını açıklamasıyla kaydeder (video dosyasının kendisini değil).
+İçeriği panoya kopyala (metinler, bağlantılar ve videolar).
+Görseli düzenle: kırp ve döndür; düzenlenen kopya orijinalin yerini alır.
+Galeriye kaydet: görsel Pictures/Keepi klasörüne kaydedilir.
+Favori: sonra Favoriler sekmesinde bulun.
+Sabitle: kartı listenin en üstünde tutar.
+Not: kendi yorumunuzu yazın (videolarda: açıklamayı düzenleyin).
+Paylaş: metni, bağlantıyı ya da görseli herhangi bir uygulamaya gönderin.
+Diğer: etiketler ve kartı bir alana taşıma.
+Sil: kartı çöp kutusuna taşır, birkaç saniye Geri al düğmesi görünür.
+Kartı sola ya da sağa kaydırmak da onu siler.
+Alanlar (İş, Ders…) kartlarınızı düzenler; başlığın altındaki alan çubuğundaki klasör düğmesiyle oluşturun.
+Etiketler #: virgülle ayırarak yazın; bir etikete dokunarak onu taşıyan her şeyi görün.
+Arama metinleri, etiketleri ve notları kapsar; 5 dakika uzak kaldıktan sonra kendiliğinden temizlenir.
+Silinen öğeler 30 gün kalır: geri yükleyin, kalıcı olarak silin ya da Ayarlar'dan çöp kutusunu boşaltın.
+Öğelerinizi cihazlarınız ve web arasında eşitlemek için Google ya da e-postayla giriş yapın.
+Giriş yapmadıysanız üstteki “Eşitlemek için giriş yap”a ya da hatırlatma kartındaki “Giriş yap”a dokunun.
+Giriş yaptıktan sonra ekranın üstünde hesabınız ve eşitleme durumu görünür.
+Eşitleme şimdilik en fazla 500 öğeyi kapsar; görseller telefonda kalır.
+Hesap değiştirdiğinizde Keepi telefondaki öğelerin birleştirilmesini mi silinmesini mi istediğinizi sorar.
+Koyu, açık ya da otomatik mod ve uygulama dili.
+Diller: Arapça, İngilizce, Fransızca, İspanyolca, Portekizce, Endonezce ve Türkçe.
+Yedek: verilerinizi panoya kopyalayın, istediğiniz yerde saklayın ve sonra geri yükleyin.
+Sürüm numarası Ayarlar'ın en altında görünür.
+Kayan düğme: tek dokunuşla kaydet
+Kaydetmenin diğer yolları
+Kart türleri
+Kart simgeleri
+Alanlar, etiketler ve arama
+Görünüm ve veriler
+Videonun kendisini kaydeder mi?
+Hayır. Yalnızca video bağlantısını ve açıklamasını kaydeder, bu yüzden telefon depolamanızı kullanmaz. Videoyu kendi uygulamasında açmak için karta dokunun.
+Verilerim güvende mi?
+Verileriniz telefonunuzda durur; giriş yaparsanız hesabınızda yalnızca size ait erişim kurallarıyla korunur.
+Çevrimdışı çalışır mı?
+Evet. Kaydetme, düzenleme ve arama çevrimdışı çalışır, bağlantı gelince eşitlenir.
+Görsellerim neden başka bir cihazda yok?
+Görseller gizliliğinizi korumak ve hesabınızı hafif tutmak için yalnızca telefonunuzda saklanır. Herhangi bir görseli kartındaki indirme simgesiyle galeriye kaydedebilirsiniz.
+Giriş yapmak zorunda mıyım?
+Hayır, Keepi hesap olmadan tam çalışır. Giriş yapmak öğelerinizi bulutta tutar; telefon değiştirseniz ya da uygulamayı silseniz bile kaybolmazlar.
+Kayan düğme çalışmayı bıraktı mı?
+Bazı telefonlarda pil tasarrufu onu durdurur. Keepi'yi son uygulamalarda kilitleyin ve arka plan etkinliğine izin verin.

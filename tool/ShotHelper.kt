@@ -44,6 +44,9 @@ object ShotHelper {
                 if (age > maxAgeSec) return null
                 if (p.getLong("last_shot_id", -1) == id) return null
                 if (p.getLong("dismissed_shot_id", -1) == id) return null
+                // حُفظت صورة في Keepi بعد التقاط اللقطة (من المشاركة أو غيرها):
+                // نعتبرها محفوظة ولا نعرض اقتراحها مرة أخرى.
+                if (p.getLong("last_image_saved_sec", 0) >= c.getLong(1)) return null
                 id
             }
         } catch (e: Exception) {

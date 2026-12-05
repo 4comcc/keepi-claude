@@ -34,6 +34,12 @@ jobs:
           KEEPI_VARIANT=store python3 tool/patch_android.py
           sed -i 's#</application>#<activity android:name=".X" android:exported="true"><intent-filter><action android:name="android.intent.action.VIEW"/><data android:scheme="https"/></intent-filter></activity></application>#' android/app/src/main/AndroidManifest.xml
           if python3 tool/check_manifest.py store android/app/src/main/AndroidManifest.xml; then echo "checker did not catch a violation"; exit 1; fi
+      - name: Translations complete and up to date
+        run: |
+          cp tool/i18n/en.txt /tmp/en.txt
+          python3 tool/i18n/extract.py
+          diff -u /tmp/en.txt tool/i18n/en.txt || { echo "en.txt قديم: شغّل extract.py وترجم الجديد"; exit 1; }
+          python3 tool/i18n/gen.py --check
       - run: flutter pub get
       - run: flutter analyze --no-fatal-infos --no-fatal-warnings lib test
       - run: flutter test

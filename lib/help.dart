@@ -44,8 +44,8 @@ const _secs = <_Sec>[
     _Line('بعد أي لقطة تتحول الدائرة إلى اللون الكهرماني؛ اضغطها لتحفظ اللقطة.',
         'After a screenshot the bubble turns amber; tap it to save the screenshot.',
         Icons.bubble_chart_rounded),
-    _Line('عند فتح Keepi تظهر بطاقة «لقطة شاشة جديدة» فيها احفظ أو تجاهل.',
-        'When you open Keepi, a “New screenshot” card offers Save or Dismiss.',
+    _Line('عند فتح Keepi تظهر بطاقة «لقطة شاشة جديدة» فيها احفظ أو تجاهل، إلا إن حفظتها بالزر العائم أو بالمشاركة.',
+        'When you open Keepi, a “New screenshot” card offers Save or Dismiss, unless you already saved it with the bubble or Share.',
         Icons.bookmark_add_rounded),
   ]),
   _Sec(Icons.ios_share_rounded, 'طرق الحفظ الأخرى', 'More ways to save', [
@@ -55,18 +55,20 @@ const _secs = <_Sec>[
     _Line('حدّد نصاً في أي تطبيق واختر Keepi من القائمة.',
         'Select text in any app and choose Keepi from the menu.',
         Icons.text_fields_rounded),
-    _Line('زر اللصق في أعلى الشاشة يحفظ ما نسخته.',
-        'The paste button at the top saves what you copied.',
+    _Line('الزر الأصفر (أيقونة الحافظة) أسفل يمين الشاشة يلصق ما نسخته ويحفظه بلمسة، مع زر «تراجع» لثوانٍ إن ضغطته بالخطأ.',
+        'The yellow button (clipboard icon) at the bottom right pastes and saves what you copied in one tap, with an Undo button for a few seconds if it was a mistake.',
         Icons.content_paste_go_rounded),
-    _Line('زر «إضافة» لكتابة نص أو إضافة صورة يدوياً.',
-        'The Add button lets you type text or add an image manually.',
+    _Line('الزر الأبيض + بجانبه لكتابة نص أو إضافة صورة يدوياً.',
+        'The white + button next to it lets you type text or add an image manually.',
         Icons.add_rounded),
     _Line('اقتراح الحفظ: يعرض Keepi ما نسخته حديثاً لتحفظه بضغطة.',
         'Save suggestions: Keepi shows what you just copied so you can save it in one tap.',
         Icons.lightbulb_outline_rounded),
   ]),
   _Sec(Icons.grid_view_rounded, 'أنواع البطاقات', 'Card types', [
-    _Line('نص: ما تكتبه أو تنسخه.', 'Text: what you type or copy.', Icons.notes_rounded),
+    _Line('نص: ما تكتبه أو تنسخه، وبالضغط يُعرض كاملاً مع النسخ والمشاركة والتعديل.',
+        'Text: what you type or copy; tap to read it in full, with copy, share and edit.',
+        Icons.notes_rounded),
     _Line('رابط: يعرض اسم الموقع والرابط، وبالضغط يفتح.',
         'Link: shows the site name and URL; tap to open.', Icons.link_rounded),
     _Line('صورة: محفوظة على هاتفك، وبالضغط تُعرض كاملة.',
@@ -77,7 +79,15 @@ const _secs = <_Sec>[
         Icons.play_circle_outline_rounded),
   ]),
   _Sec(Icons.touch_app_rounded, 'أيقونات البطاقة', 'Card icons', [
-    _Line('نسخ المحتوى إلى الحافظة.', 'Copy the content to the clipboard.', Icons.copy_rounded),
+    _Line('نسخ المحتوى إلى الحافظة (للنصوص والروابط والفيديو).',
+        'Copy the content to the clipboard (text, links and videos).',
+        Icons.copy_rounded),
+    _Line('تعديل الصورة: قص وتدوير، والنسخة المعدّلة تحل محل الأصل.',
+        'Edit image: crop and rotate; the edited copy replaces the original.',
+        Icons.crop_rotate_rounded),
+    _Line('حفظ في المعرض: تُحفظ الصورة في مجلد Pictures/Keepi.',
+        'Save to gallery: the image is saved to the Pictures/Keepi folder.',
+        Icons.download_rounded),
     _Line('مفضلة: تجدها لاحقاً من تبويب المفضلة.',
         'Favorite: find it later in the Favorites tab.', Icons.star_outline_rounded),
     _Line('تثبيت: تبقى البطاقة في أعلى القائمة.',
@@ -89,16 +99,16 @@ const _secs = <_Sec>[
         'Share: send the text, link or image to any app.', Icons.share_rounded),
     _Line('المزيد: الوسوم 🏷️ ونقل البطاقة إلى مساحة 📁.',
         'More: tags and moving the card to a workspace.', Icons.more_horiz_rounded),
-    _Line('حذف: ينقل البطاقة إلى سلة المهملات، ويمكنك التراجع فوراً.',
-        'Delete: moves the card to Trash, and you can undo right away.',
+    _Line('حذف: ينقل البطاقة إلى سلة المهملات، ويظهر زر «تراجع» لثوانٍ قليلة.',
+        'Delete: moves the card to Trash, with an Undo button for a few seconds.',
         Icons.delete_outline_rounded),
     _Line('السحب يميناً أو يساراً على البطاقة يحذفها أيضاً.',
         'Swiping a card left or right deletes it too.', Icons.swipe_rounded),
   ]),
   _Sec(Icons.folder_open_rounded, 'المساحات والوسوم والبحث',
       'Workspaces, tags & search', [
-    _Line('المساحات (عمل، دراسة…) تنظّم بطاقاتك؛ أنشئها من زر المجلد في الأعلى.',
-        'Workspaces (Work, Study…) organize your cards; create them with the folder button at the top.',
+    _Line('المساحات (عمل، دراسة…) تنظّم بطاقاتك؛ أنشئها من زر المجلد في شريط المساحات تحت الرأس.',
+        'Workspaces (Work, Study…) organize your cards; create them with the folder button in the workspace bar below the header.',
         Icons.create_new_folder_outlined),
     _Line('الوسوم #: اكتبها مفصولة بفاصلة، وبالضغط على وسم ترى كل ما يحمله.',
         'Tags #: type them separated by commas; tap a tag to see everything with it.',
@@ -113,23 +123,35 @@ const _secs = <_Sec>[
         Icons.restore_rounded),
   ]),
   _Sec(Icons.cloud_sync_outlined, 'الحساب والمزامنة', 'Account & sync', [
-    _Line('ادخل بحساب جوجل أو بالبريد لمزامنة عناصرك بين أجهزتك.',
-        'Sign in with Google or email to sync your items across devices.',
+    _Line('ادخل بحساب جوجل أو بالبريد لمزامنة عناصرك بين أجهزتك ونسخة الويب.',
+        'Sign in with Google or email to sync your items across your devices and the web.',
         Icons.login_rounded),
-    _Line('الخطة المجانية تزامن حتى 500 عنصر، والصور تبقى على الهاتف.',
-        'The free plan syncs up to 500 items; images stay on the phone.',
+    _Line('إن لم تكن مسجّلاً، المس «سجّل للمزامنة» في أعلى الشاشة، أو «دخول» في بطاقة التذكير.',
+        'If you are not signed in, tap “Sign in to sync” at the top, or “Sign in” on the reminder card.',
+        Icons.touch_app_rounded),
+    _Line('بعد تسجيل الدخول يظهر في أعلى الشاشة اسم حسابك وحالة المزامنة.',
+        'Once signed in, the top of the screen shows your account and sync status.',
+        Icons.cloud_done_outlined),
+    _Line('المزامنة تشمل حتى 500 عنصر حالياً، والصور تبقى على الهاتف.',
+        'Sync currently covers up to 500 items; images stay on the phone.',
         Icons.photo_library_outlined),
     _Line('عند تبديل الحساب يسألك Keepi: دمج عناصر الهاتف أو مسحها.',
         'When you switch accounts, Keepi asks whether to merge or clear the items on the phone.',
         Icons.swap_horiz_rounded),
   ]),
   _Sec(Icons.settings_rounded, 'المظهر والبيانات', 'Appearance & data', [
-    _Line('الوضع الداكن أو الفاتح أو التلقائي، واللغة العربية أو الإنجليزية.',
-        'Dark, light or automatic mode, and Arabic or English.',
+    _Line('الوضع الداكن أو الفاتح أو التلقائي، واختيار لغة التطبيق.',
+        'Dark, light or automatic mode, and the app language.',
         Icons.dark_mode_rounded),
+    _Line('اللغات: العربية والإنجليزية والفرنسية والإسبانية والبرتغالية والإندونيسية والتركية.',
+        'Languages: Arabic, English, French, Spanish, Portuguese, Indonesian and Turkish.',
+        Icons.translate_rounded),
     _Line('نسخ احتياطي: انسخ بياناتك إلى الحافظة واحفظها في أي مكان، واستعدها لاحقاً.',
         'Backup: copy your data to the clipboard, keep it anywhere, and restore it later.',
         Icons.upload_rounded),
+    _Line('رقم النسخة يظهر أسفل الإعدادات.',
+        'The version number is shown at the bottom of Settings.',
+        Icons.info_outline_rounded),
   ]),
 ];
 
@@ -155,8 +177,14 @@ const _faq = <List<String>>[
   [
     'لماذا لا تظهر صوري على جهاز آخر؟',
     'Why are my images not on another device?',
-    'الصور تُحفظ على هاتفك فقط حفاظاً على خصوصيتك وحجم حسابك.',
-    'Images are kept on your phone only, to protect your privacy and keep your account light.'
+    'الصور تُحفظ على هاتفك فقط حفاظاً على خصوصيتك وحجم حسابك. ويمكنك حفظ أي صورة في معرض الهاتف من أيقونة التنزيل في بطاقتها.',
+    'Images are kept on your phone only, to protect your privacy and keep your account light. You can save any image to your gallery with the download icon on its card.'
+  ],
+  [
+    'هل يجب أن أسجّل الدخول؟',
+    'Do I have to sign in?',
+    'لا، Keepi يعمل كاملاً بدون حساب. لكن تسجيل الدخول يحفظ عناصرك على السحابة فلا تضيع إن غيّرت هاتفك أو حذفت التطبيق.',
+    'No, Keepi works fully without an account. Signing in keeps your items in the cloud, so they are not lost if you change phones or uninstall the app.'
   ],
   [
     'الزر العائم توقف عن العمل؟',
@@ -172,7 +200,6 @@ class HelpPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
-    final ar = L.isAr;
     final dark = Theme.of(context).brightness == Brightness.dark;
     final card = dark
         ? Colors.white.withValues(alpha: 0.06)
@@ -198,7 +225,7 @@ class HelpPage extends StatelessWidget {
                 ),
                 const SizedBox(width: 10),
                 Expanded(
-                  child: Text(ar ? s.ar : s.en,
+                  child: Text(tx(s.ar, s.en),
                       style: const TextStyle(
                           fontSize: 16.5, fontWeight: FontWeight.w800)),
                 ),
@@ -218,7 +245,7 @@ class HelpPage extends StatelessWidget {
                       ),
                       const SizedBox(width: 10),
                       Expanded(
-                        child: Text(ar ? l.ar : l.en,
+                        child: Text(tx(l.ar, l.en),
                             style: const TextStyle(fontSize: 14, height: 1.5)),
                       ),
                     ],
@@ -230,7 +257,7 @@ class HelpPage extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(ar ? 'المساعدة' : 'Help',
+        title: Text(tx('المساعدة', 'Help'),
             style: const TextStyle(fontWeight: FontWeight.w800)),
         leading: IconButton(
           icon: const Icon(Icons.close_rounded),
@@ -258,9 +285,7 @@ class HelpPage extends StatelessWidget {
                         color: Colors.white)),
                 const SizedBox(height: 2),
                 Text(
-                    ar
-                        ? 'احفظ كل شيء بلمسة واحدة!'
-                        : 'Save anything with one touch!',
+                    tx('احفظ كل شيء بلمسة واحدة!', 'Save anything with one touch!'),
                     style: const TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.w700,
@@ -273,9 +298,7 @@ class HelpPage extends StatelessWidget {
                         color: Colors.white70)),
                 const SizedBox(height: 10),
                 Text(
-                    ar
-                        ? 'Keepi يحفظ نصوصك وروابطك وصورك وروابط فيديوهاتك في مكان واحد منظّم، ويتيح لك العثور عليها بسرعة، وكل ذلك بلمسة واحدة من الزر العائم.'
-                        : 'Keepi keeps your texts, links, images and video links in one organized place so you can find them fast, all with one touch of the floating button.',
+                    tx('Keepi يحفظ نصوصك وروابطك وصورك وروابط فيديوهاتك في مكان واحد منظّم، ويتيح لك العثور عليها بسرعة، وكل ذلك بلمسة واحدة من الزر العائم.', 'Keepi keeps your texts, links, images and video links in one organized place so you can find them fast, all with one touch of the floating button.'),
                     style: const TextStyle(
                         fontSize: 14, height: 1.5, color: Colors.white)),
               ],
@@ -284,7 +307,7 @@ class HelpPage extends StatelessWidget {
           for (final s in _secs) secCard(s),
           Padding(
             padding: const EdgeInsets.fromLTRB(18, 8, 18, 8),
-            child: Text(ar ? 'أسئلة شائعة' : 'FAQ',
+            child: Text(tx('أسئلة شائعة', 'FAQ'),
                 style: const TextStyle(
                     fontSize: 16.5, fontWeight: FontWeight.w800)),
           ),
@@ -298,11 +321,11 @@ class HelpPage extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(ar ? f[0] : f[1],
+                  Text(tx(f[0], f[1]),
                       style: const TextStyle(
                           fontSize: 14.5, fontWeight: FontWeight.w700)),
                   const SizedBox(height: 4),
-                  Text(ar ? f[2] : f[3],
+                  Text(tx(f[2], f[3]),
                       style: const TextStyle(fontSize: 13.5, height: 1.5)),
                 ],
               ),
