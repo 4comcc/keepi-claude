@@ -36,13 +36,13 @@ class ClipboardSaveActivity : Activity() {
                 return
             }
             val msg = when {
-                text.isNullOrEmpty() -> "الحافظة فارغة أو ليست نصاً"
-                QuickSave.save(this, text) -> "تم حفظ الحافظة في Keepi"
-                else -> "محفوظ مسبقاً في Keepi"
+                text.isNullOrEmpty() -> KStr.t(this, "الحافظة فارغة أو ليست نصاً")
+                QuickSave.save(this, text) -> KStr.t(this, "تم حفظ الحافظة في Keepi")
+                else -> KStr.t(this, "محفوظ مسبقاً في Keepi")
             }
             Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
         } catch (e: Exception) {
-            Toast.makeText(this, "تعذّر الحفظ", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, KStr.t(this, "تعذّر الحفظ"), Toast.LENGTH_SHORT).show()
         }
         finish()
     }

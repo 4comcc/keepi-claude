@@ -113,7 +113,7 @@ class QuickKeepApp extends StatelessWidget {
       title: 'Keepi',
       debugShowCheckedModeBanner: false,
       locale: loc,
-      supportedLocales: const [Locale('ar'), Locale('en')],
+      supportedLocales: [for (final c in L.names.keys) Locale(c)],
       localizationsDelegates: const [
         GlobalMaterialLocalizations.delegate,
         GlobalWidgetsLocalizations.delegate,
@@ -1423,7 +1423,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
       await _save();
       await _saveWs();
       setState(() {});
-      _toast(L.isAr ? 'تمت استعادة $added عنصر' : 'Restored $added items');
+      _toast(tx('تمت استعادة {n} عنصر', 'Restored {n} items').replaceAll('{n}', '$added'));
     } catch (_) {
       _toast(tr('انسخ أولاً نص النسخة الاحتياطية ثم أعد المحاولة'));
     }
@@ -1802,7 +1802,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                       ),
                     ],
                     const SizedBox(height: 4),
-                    Text(L.isAr ? '${_items.where((e) => e.type != ItemType.image).length} / 500 عنصر (الخطة المجانية) · الصور تبقى على الهاتف' : '${_items.where((e) => e.type != ItemType.image).length} / 500 items (free plan) · images stay on this phone',
+                    Text(tx('{n} / 500 عنصر · الصور تبقى على الهاتف', '{n} / 500 items · images stay on this phone').replaceAll('{n}', '${_items.where((e) => e.type != ItemType.image).length}'),
                         style: const TextStyle(fontSize: 12.5)),
                     const SizedBox(height: 14),
                     FilledButton.icon(
@@ -2235,9 +2235,9 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                   children: [
                     Expanded(
                       child: Text(
-                        L.isAr
-                            ? 'نتائج البحث: ${items.length} (القائمة مفلترة)'
-                            : 'Search results: ${items.length} (list is filtered)',
+                        tx('نتائج البحث: {n} (القائمة مفلترة)',
+                                'Search results: {n} (list is filtered)')
+                            .replaceAll('{n}', '${items.length}'),
                         style: const TextStyle(fontSize: 13),
                       ),
                     ),
@@ -2388,7 +2388,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     final style = TextStyle(color: dim, fontSize: 11.5, height: 1.2);
     final count = _items.isEmpty
         ? tr('احفظ أي شيء بسرعة')
-        : '${_items.length} ${L.isAr ? 'عنصر محفوظ' : 'items'}';
+        : '${_items.length} ${tx('عنصر محفوظ', 'items')}';
     Widget? status;
     if (SyncService.available) {
       if (SyncService.signedIn) {
@@ -2818,8 +2818,8 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     final diff = today.difference(day).inDays;
     final hm =
         '${d.hour.toString().padLeft(2, '0')}:${d.minute.toString().padLeft(2, '0')}';
-    if (diff == 0) return L.isAr ? 'اليوم $hm' : 'Today $hm';
-    if (diff == 1) return L.isAr ? 'أمس $hm' : 'Yesterday $hm';
+    if (diff == 0) return '${tx('اليوم', 'Today')} $hm';
+    if (diff == 1) return '${tx('أمس', 'Yesterday')} $hm';
     return '${d.year}/${d.month}/${d.day}';
   }
 

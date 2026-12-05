@@ -53,7 +53,6 @@ class _IntroViewState extends State<IntroView> {
       );
 
   Widget _page1() {
-    final ar = L.isAr;
     return _Slide(
       top: Container(
         padding: const EdgeInsets.all(4),
@@ -68,18 +67,16 @@ class _IntroViewState extends State<IntroView> {
       ),
       title: 'Keepi',
       subtitle: tr('احفظ كل شيء بلمسة واحدة!'),
-      body: ar
-          ? 'مكان واحد منظّم لكل ما تريد أن تتذكره، تجده بسرعة وقت الحاجة.'
-          : 'One organized place for everything you want to remember, ready when you need it.',
+      body: tx('مكان واحد منظّم لكل ما تريد أن تتذكره، تجده بسرعة وقت الحاجة.', 'One organized place for everything you want to remember, ready when you need it.'),
       extra: Wrap(
         alignment: WrapAlignment.center,
         runSpacing: 12,
         children: [
           for (final e in [
-            [Icons.notes_rounded, ar ? 'نصوص' : 'Texts'],
-            [Icons.link_rounded, ar ? 'روابط' : 'Links'],
-            [Icons.image_outlined, ar ? 'صور' : 'Images'],
-            [Icons.play_circle_outline_rounded, ar ? 'روابط فيديو' : 'Video links'],
+            [Icons.notes_rounded, tx('نصوص', 'Texts')],
+            [Icons.link_rounded, tx('روابط', 'Links')],
+            [Icons.image_outlined, tx('صور', 'Images')],
+            [Icons.play_circle_outline_rounded, tx('روابط فيديو', 'Video links')],
           ])
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 9),
@@ -104,7 +101,6 @@ class _IntroViewState extends State<IntroView> {
   }
 
   Widget _page2() {
-    final ar = L.isAr;
     Widget step(IconData i, String t, {bool gold = false}) => Expanded(
           child: Column(children: [
             Container(
@@ -131,26 +127,23 @@ class _IntroViewState extends State<IntroView> {
         );
     return _Slide(
       top: _bubble(112),
-      title: ar ? 'الزر العائم' : 'The floating button',
-      subtitle: ar ? 'احفظ أي شيء بلمسة واحدة' : 'Save anything with one touch',
-      body: ar
-          ? 'دائرة صغيرة تبقى فوق أي تطبيق. انسخ، المس، تم!'
-          : 'A small bubble stays above any app. Copy, touch, done!',
+      title: tx('الزر العائم', 'The floating button'),
+      subtitle: tx('احفظ أي شيء بلمسة واحدة', 'Save anything with one touch'),
+      body: tx('دائرة صغيرة تبقى فوق أي تطبيق. انسخ، المس، تم!', 'A small bubble stays above any app. Copy, touch, done!'),
       extra: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          step(Icons.content_copy_rounded, ar ? 'انسخ نصاً أو رابطاً' : 'Copy text or a link'),
+          step(Icons.content_copy_rounded, tx('انسخ نصاً أو رابطاً', 'Copy text or a link')),
           arrow(),
-          step(Icons.touch_app_rounded, ar ? 'المس الدائرة' : 'Touch the bubble', gold: true),
+          step(Icons.touch_app_rounded, tx('المس الدائرة', 'Touch the bubble'), gold: true),
           arrow(),
-          step(Icons.check_circle_rounded, ar ? 'تم الحفظ!' : 'Saved!'),
+          step(Icons.check_circle_rounded, tx('تم الحفظ!', 'Saved!')),
         ],
       ),
     );
   }
 
   Widget _page3() {
-    final ar = L.isAr;
     Widget row(IconData i, String t) => Padding(
           padding: const EdgeInsets.symmetric(vertical: 5),
           child: Row(children: [
@@ -164,8 +157,8 @@ class _IntroViewState extends State<IntroView> {
         );
     return _Slide(
       top: _bubble(112),
-      title: ar ? 'فعّلها الآن' : 'Turn it on now',
-      subtitle: ar ? 'تأخذ ثوانٍ وتوفّر عليك الكثير' : 'It takes seconds and saves you a lot',
+      title: tx('فعّلها الآن', 'Turn it on now'),
+      subtitle: tx('تأخذ ثوانٍ وتوفّر عليك الكثير', 'It takes seconds and saves you a lot'),
       body: '',
       extra: Container(
         padding: const EdgeInsets.fromLTRB(16, 10, 16, 10),
@@ -174,11 +167,11 @@ class _IntroViewState extends State<IntroView> {
           borderRadius: BorderRadius.circular(18),
         ),
         child: Column(children: [
-          row(Icons.touch_app_rounded, ar ? 'ضغطة: تحفظ ما نسخته' : 'Tap: saves what you copied'),
-          row(Icons.open_in_new_rounded, ar ? 'ضغطة مطوّلة: تفتح Keepi' : 'Long press: opens Keepi'),
-          row(Icons.open_with_rounded, ar ? 'اسحبها حيث تريد' : 'Drag it anywhere'),
+          row(Icons.touch_app_rounded, tx('ضغطة: تحفظ ما نسخته', 'Tap: saves what you copied')),
+          row(Icons.open_in_new_rounded, tx('ضغطة مطوّلة: تفتح Keepi', 'Long press: opens Keepi')),
+          row(Icons.open_with_rounded, tx('اسحبها حيث تريد', 'Drag it anywhere')),
           if (!kStore)
-          row(Icons.screenshot_rounded, ar ? 'تلوّن عند لقطة الشاشة لتحفظها' : 'Lights up after a screenshot to save it'),
+          row(Icons.screenshot_rounded, tx('تلوّن عند لقطة الشاشة لتحفظها', 'Lights up after a screenshot to save it')),
         ]),
       ),
     );
@@ -186,7 +179,6 @@ class _IntroViewState extends State<IntroView> {
 
   @override
   Widget build(BuildContext context) {
-    final ar = L.isAr;
     final last = _page == _count - 1;
     return Scaffold(
       body: Container(
@@ -204,7 +196,7 @@ class _IntroViewState extends State<IntroView> {
                 alignment: AlignmentDirectional.centerEnd,
                 child: TextButton(
                   onPressed: widget.onFinish,
-                  child: Text(ar ? 'تخطي' : 'Skip',
+                  child: Text(tx('تخطي', 'Skip'),
                       style: const TextStyle(color: Colors.white, fontSize: 15)),
                 ),
               ),
@@ -250,8 +242,8 @@ class _IntroViewState extends State<IntroView> {
                         onPressed: last ? widget.onEnableBubble : _next,
                         child: Text(
                           last
-                              ? (ar ? 'فعّل الزر العائم' : 'Turn on the floating button')
-                              : (ar ? 'التالي' : 'Next'),
+                              ? (tx('فعّل الزر العائم', 'Turn on the floating button'))
+                              : (tx('التالي', 'Next')),
                           style: const TextStyle(
                               fontSize: 16.5, fontWeight: FontWeight.w800),
                         ),
@@ -263,7 +255,7 @@ class _IntroViewState extends State<IntroView> {
                           ? TextButton(
                               onPressed: widget.onFinish,
                               child: Text(
-                                  ar ? 'ابدأ دون تفعيل' : 'Continue without it',
+                                  tx('ابدأ دون تفعيل', 'Continue without it'),
                                   style: const TextStyle(color: Colors.white)),
                             )
                           : null,

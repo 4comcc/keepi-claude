@@ -1,0 +1,242 @@
+Botón flotante
+Toque: guardar el portapapeles · Pulsación larga: abrir Keepi
+Capturas de pantalla
+Sugerir guardar la última captura e iluminar el botón
+Sugerir guardar lo que copiaste al abrir la app
+Editar
+¿Descartar los cambios?
+Tienes cambios sin guardar.
+Seguir editando
+o con correo
+La cuenta es opcional; solo sincroniza tus elementos entre dispositivos
+Continuar sin cuenta
+Compartir
+No se pudo compartir
+Buscar en la web
+No se pudo abrir la búsqueda
+No se pudo abrir el enlace
+Guardar en la galería
+Imagen guardada en la galería
+Se necesita permiso para guardar imágenes
+No se pudo guardar la imagen
+Editar imagen
+Cambios guardados
+No se pudo editar la imagen
+Inicia sesión para sincronizar
+Más tarde
+Inicia sesión para guardar tus elementos en la nube
+Tus elementos están a salvo aunque cambies de teléfono
+Ábrelos en cualquier dispositivo y en la web
+Y ayúdanos a mejorar Keepi
+Iniciar sesión con correo
+Inicia sesión para que tus elementos se guarden en la nube
+¡Guarda cualquier cosa con un toque!
+Otra cuenta
+Este teléfono tiene elementos guardados de otra cuenta. ¿Qué quieres hacer con ellos?
+Combinarlos con esta cuenta
+Eliminarlos y cargar los elementos de esta cuenta
+Cancelar y cerrar sesión
+Borrar búsqueda
+No se pudo guardar
+Nueva captura de pantalla
+Se necesita acceso a las fotos
+Permite mostrar sobre otras apps y vuelve a Keepi
+No se pudo iniciar la burbuja flotante
+Ajustes
+Cerrar
+Cuenta
+Apariencia e idioma
+Automático
+Claro
+Oscuro
+Sugerencias de guardado
+Datos
+Ayuda
+Ayuda y uso
+Nota
+Continuar con Google
+Guardado rápido
+Sugerencias activadas
+Sugerencias desactivadas
+Guardado
+El portapapeles está vacío (solo texto)
+Pegado y guardado
+Eliminado
+Deshacer
+Etiquetas (separadas por comas)
+Copia de seguridad (textos y enlaces) copiada al portapapeles
+Copia primero el texto de la copia de seguridad y vuelve a intentarlo
+Sincronizando…
+Límite gratuito alcanzado
+Sincronizado ✓
+Llegaste a 500 elementos (límite gratuito)
+Sincronización completa
+Error de sincronización
+Error de sincronización, revisa tu conexión
+El plan gratuito sincroniza hasta 500 elementos. El resto sigue guardado en este teléfono. Más opciones llegarán más adelante.
+Aceptar
+Escribe tu correo y una contraseña (mín. 6 caracteres)
+Se envió un correo de confirmación. Confírmalo y luego inicia sesión.
+Cuenta y sincronización
+Sincronizar ahora
+Cerrar sesión
+Inicia sesión para sincronizar tus elementos entre dispositivos
+Correo
+Contraseña
+Iniciar sesión
+Crear cuenta
+Nombre
+Cancelar
+Guardar
+Nuevo espacio
+Renombrar
+Eliminar espacio (los elementos se conservan)
+Mover a un espacio
+Sin espacio
+Todo
+Favoritos
+Copiado
+Añadir
+Guarda cualquier cosa, rápido
+Más
+Copia de seguridad (copiar al portapapeles)
+Restaurar desde el portapapeles
+Idioma
+Buscar
+Busca en tus elementos...
+Textos
+Videos
+Enlace de video
+Editar descripción
+Papelera
+Vaciar papelera
+Los elementos se eliminan definitivamente tras 30 días
+La papelera está vacía
+Restaurar
+Eliminar definitivamente
+Enlaces
+Imágenes
+Nuevo enlace en el portapapeles
+Nuevo texto en el portapapeles
+Descartar
+Aún no hay nada aquí
+Sin resultados
+Copia un texto o enlace y abre la app, o selecciona cualquier texto y elige «Keepi» en el menú, o comparte contenido directamente con la app.
+Prueba otra búsqueda o cambia el filtro.
+Enlace
+Imagen
+Texto
+Copiar
+Quitar de favoritos
+Favorito
+Desfijar
+Fijar
+Etiquetas
+Eliminar mi cuenta y mis datos
+¿Eliminar la cuenta?
+Tu cuenta y todo lo que sincronizaste en nuestros servidores se eliminará definitivamente. No se puede deshacer. Los elementos guardados en este teléfono se conservan.
+Cuenta eliminada
+No se pudo eliminar la cuenta. Inténtalo más tarde o contáctanos.
+Privacidad
+Estadísticas anónimas
+Contadores sin identidad (primera apertura, primer guardado, regreso). Sin textos, enlaces ni correo.
+Color
+Color de la tarjeta
+Sin color
+Mover
+Eliminar
+Añadir nuevo
+Pegar
+Escribir
+Galería
+Cámara
+Texto o enlace
+Escribe aquí o pega un enlace...
+Correo o contraseña incorrectos
+El correo ya está registrado, inicia sesión
+Contraseña demasiado corta (mín. 6 caracteres)
+Confirma primero tu correo
+Error de conexión, revisa tu internet
+Keepi reúne tus textos, enlaces, imágenes y enlaces de video en un solo lugar organizado para encontrarlos rápido, todo con un toque del botón flotante.
+Preguntas frecuentes
+Un solo lugar organizado para todo lo que quieres recordar, listo cuando lo necesites.
+Enlaces de video
+El botón flotante
+Guarda cualquier cosa con un toque
+Una pequeña burbuja queda sobre cualquier app. ¡Copia, toca y listo!
+Copia un texto o un enlace
+Toca la burbuja
+¡Guardado!
+Actívalo ahora
+Toma segundos y te ahorra mucho
+Toque: guarda lo que copiaste
+Pulsación larga: abre Keepi
+Muévela donde quieras
+Se ilumina tras una captura para guardarla
+Omitir
+Activar el botón flotante
+Siguiente
+Continuar sin él
+{n} elementos restaurados
+{n} / 500 elementos · las imágenes se quedan en este teléfono
+Resultados: {n} (lista filtrada)
+elementos
+Hoy
+Ayer
+Actívalo en Ajustes y permite que Keepi se muestre sobre otras apps. Una pequeña burbuja flotará sobre cualquier app.
+Copia cualquier texto o enlace y toca la burbuja: se guarda al instante y la burbuja parpadea para confirmarlo.
+Una pulsación larga abre Keepi. Si el portapapeles está vacío, un toque normal también abre Keepi.
+Muévela donde quieras; se ajusta al borde más cercano.
+Dentro de Keepi, un toque te devuelve a la app anterior.
+Activa «Sugerir guardar capturas» en Ajustes.
+Tras una captura, la burbuja se vuelve ámbar; tócala para guardar la captura.
+Al abrir Keepi, una tarjeta «Nueva captura de pantalla» ofrece Guardar o Descartar.
+Desde cualquier app: Compartir y elige Keepi (textos, enlaces, imágenes, enlaces de video).
+Selecciona texto en cualquier app y elige Keepi en el menú.
+El botón amarillo Pegar, abajo a la derecha, guarda lo que copiaste con un toque.
+El botón + a su lado te permite escribir texto o añadir una imagen manualmente.
+Sugerencias de guardado: Keepi muestra lo que acabas de copiar para guardarlo con un toque.
+Texto: lo que escribes o copias; tócalo para leerlo completo, con copiar, compartir y editar.
+Enlace: muestra el nombre del sitio y la URL; tócalo para abrirlo.
+Imagen: guardada en tu teléfono; tócala para verla a tamaño completo.
+Video: guarda el enlace del video con su descripción (no el archivo de video) de YouTube, TikTok, Instagram y Facebook.
+Copiar el contenido al portapapeles (textos, enlaces y videos).
+Editar imagen: recortar y girar; la copia editada reemplaza a la original.
+Guardar en la galería: la imagen se guarda en la carpeta Pictures/Keepi.
+Favorito: encuéntralo luego en la pestaña Favoritos.
+Fijar: mantiene la tarjeta al principio de la lista.
+Nota: escribe tu propio comentario (en videos: editar la descripción).
+Compartir: envía el texto, el enlace o la imagen a cualquier app.
+Más: etiquetas y mover la tarjeta a un espacio.
+Eliminar: mueve la tarjeta a la papelera, con un botón Deshacer durante unos segundos.
+Deslizar una tarjeta a la izquierda o a la derecha también la elimina.
+Los espacios (Trabajo, Estudio…) organizan tus tarjetas; créalos con el botón de carpeta en la barra de espacios bajo el encabezado.
+Etiquetas #: escríbelas separadas por comas; toca una etiqueta para ver todo lo que la lleva.
+La búsqueda abarca textos, etiquetas y notas, y se borra sola tras 5 minutos de ausencia.
+Los elementos eliminados se guardan 30 días: restáuralos, elimínalos definitivamente o vacía la papelera desde Ajustes.
+Inicia sesión con Google o con tu correo para sincronizar tus elementos entre tus dispositivos y la web.
+Si no has iniciado sesión, toca «Inicia sesión para sincronizar» arriba, o «Iniciar sesión» en la tarjeta de recordatorio.
+Con la sesión iniciada, la parte superior muestra tu cuenta y el estado de la sincronización.
+La sincronización cubre por ahora hasta 500 elementos; las imágenes se quedan en el teléfono.
+Al cambiar de cuenta, Keepi te pregunta si combinar o borrar los elementos del teléfono.
+Modo oscuro, claro o automático, y el idioma de la app.
+Copia de seguridad: copia tus datos al portapapeles, guárdalos donde quieras y restáuralos después.
+El número de versión aparece al final de Ajustes.
+Botón flotante: guarda con un toque
+Más formas de guardar
+Tipos de tarjeta
+Iconos de la tarjeta
+Espacios, etiquetas y búsqueda
+Apariencia y datos
+¿Guarda el video en sí?
+No. Solo guarda el enlace del video y su descripción, así que no usa el almacenamiento de tu teléfono. Toca la tarjeta para abrir el video en su app.
+¿Mis datos están seguros?
+Tus datos están en tu teléfono y, si inicias sesión, se protegen en tu cuenta con reglas de acceso solo tuyas.
+¿Funciona sin conexión?
+Sí. Guardar, editar y buscar funcionan sin conexión y se sincronizan al volver la conexión.
+¿Por qué mis imágenes no están en otro dispositivo?
+Las imágenes se guardan solo en tu teléfono para proteger tu privacidad y mantener tu cuenta ligera. Puedes guardar cualquier imagen en la galería con el icono de descarga de su tarjeta.
+¿Tengo que iniciar sesión?
+No, Keepi funciona completo sin cuenta. Iniciar sesión guarda tus elementos en la nube, para que no se pierdan si cambias de teléfono o desinstalas la app.
+¿El botón flotante dejó de funcionar?
+En algunos teléfonos el ahorro de batería lo detiene. Bloquea Keepi en las apps recientes y permite la actividad en segundo plano.

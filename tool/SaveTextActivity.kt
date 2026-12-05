@@ -16,7 +16,7 @@ class SaveTextActivity : Activity() {
             val msg = if (intent?.type?.startsWith("image/") == true) saveSharedImage() else saveText()
             Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
         } catch (e: Exception) {
-            Toast.makeText(this, "تعذّر الحفظ", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, KStr.t(this, "تعذّر الحفظ"), Toast.LENGTH_SHORT).show()
         }
         finish()
     }
@@ -25,8 +25,8 @@ class SaveTextActivity : Activity() {
         val text = (intent?.getCharSequenceExtra(Intent.EXTRA_PROCESS_TEXT)
             ?: intent?.getCharSequenceExtra(Intent.EXTRA_TEXT)
             ?: intent?.dataString)?.toString()?.trim()
-        if (text.isNullOrEmpty()) return "لا يوجد نص"
-        return if (QuickSave.save(this, text)) "تم الحفظ في Keepi" else "محفوظ مسبقاً في Keepi"
+        if (text.isNullOrEmpty()) return KStr.t(this, "لا يوجد نص")
+        return if (QuickSave.save(this, text)) KStr.t(this, "تم الحفظ في Keepi") else KStr.t(this, "محفوظ مسبقاً في Keepi")
     }
 
     private fun saveSharedImage(): String {
@@ -34,7 +34,7 @@ class SaveTextActivity : Activity() {
             intent.getParcelableExtra(Intent.EXTRA_STREAM, Uri::class.java)
         else
             @Suppress("DEPRECATION") intent.getParcelableExtra(Intent.EXTRA_STREAM)
-        if (uri == null) return "لا توجد صورة"
-        return if (QuickSave.saveImage(this, uri)) "تم حفظ الصورة في Keepi" else "تعذّر حفظ الصورة"
+        if (uri == null) return KStr.t(this, "لا توجد صورة")
+        return if (QuickSave.saveImage(this, uri)) KStr.t(this, "تم حفظ الصورة في Keepi") else KStr.t(this, "تعذّر حفظ الصورة")
     }
 }

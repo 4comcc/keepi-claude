@@ -140,8 +140,8 @@ const _secs = <_Sec>[
         Icons.swap_horiz_rounded),
   ]),
   _Sec(Icons.settings_rounded, 'المظهر والبيانات', 'Appearance & data', [
-    _Line('الوضع الداكن أو الفاتح أو التلقائي، واللغة العربية أو الإنجليزية.',
-        'Dark, light or automatic mode, and Arabic or English.',
+    _Line('الوضع الداكن أو الفاتح أو التلقائي، واختيار لغة التطبيق.',
+        'Dark, light or automatic mode, and the app language.',
         Icons.dark_mode_rounded),
     _Line('نسخ احتياطي: انسخ بياناتك إلى الحافظة واحفظها في أي مكان، واستعدها لاحقاً.',
         'Backup: copy your data to the clipboard, keep it anywhere, and restore it later.',
@@ -197,7 +197,6 @@ class HelpPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
-    final ar = L.isAr;
     final dark = Theme.of(context).brightness == Brightness.dark;
     final card = dark
         ? Colors.white.withValues(alpha: 0.06)
@@ -223,7 +222,7 @@ class HelpPage extends StatelessWidget {
                 ),
                 const SizedBox(width: 10),
                 Expanded(
-                  child: Text(ar ? s.ar : s.en,
+                  child: Text(tx(s.ar, s.en),
                       style: const TextStyle(
                           fontSize: 16.5, fontWeight: FontWeight.w800)),
                 ),
@@ -243,7 +242,7 @@ class HelpPage extends StatelessWidget {
                       ),
                       const SizedBox(width: 10),
                       Expanded(
-                        child: Text(ar ? l.ar : l.en,
+                        child: Text(tx(l.ar, l.en),
                             style: const TextStyle(fontSize: 14, height: 1.5)),
                       ),
                     ],
@@ -255,7 +254,7 @@ class HelpPage extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(ar ? 'المساعدة' : 'Help',
+        title: Text(tx('المساعدة', 'Help'),
             style: const TextStyle(fontWeight: FontWeight.w800)),
         leading: IconButton(
           icon: const Icon(Icons.close_rounded),
@@ -283,9 +282,7 @@ class HelpPage extends StatelessWidget {
                         color: Colors.white)),
                 const SizedBox(height: 2),
                 Text(
-                    ar
-                        ? 'احفظ كل شيء بلمسة واحدة!'
-                        : 'Save anything with one touch!',
+                    tx('احفظ كل شيء بلمسة واحدة!', 'Save anything with one touch!'),
                     style: const TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.w700,
@@ -298,9 +295,7 @@ class HelpPage extends StatelessWidget {
                         color: Colors.white70)),
                 const SizedBox(height: 10),
                 Text(
-                    ar
-                        ? 'Keepi يحفظ نصوصك وروابطك وصورك وروابط فيديوهاتك في مكان واحد منظّم، ويتيح لك العثور عليها بسرعة، وكل ذلك بلمسة واحدة من الزر العائم.'
-                        : 'Keepi keeps your texts, links, images and video links in one organized place so you can find them fast, all with one touch of the floating button.',
+                    tx('Keepi يحفظ نصوصك وروابطك وصورك وروابط فيديوهاتك في مكان واحد منظّم، ويتيح لك العثور عليها بسرعة، وكل ذلك بلمسة واحدة من الزر العائم.', 'Keepi keeps your texts, links, images and video links in one organized place so you can find them fast, all with one touch of the floating button.'),
                     style: const TextStyle(
                         fontSize: 14, height: 1.5, color: Colors.white)),
               ],
@@ -309,7 +304,7 @@ class HelpPage extends StatelessWidget {
           for (final s in _secs) secCard(s),
           Padding(
             padding: const EdgeInsets.fromLTRB(18, 8, 18, 8),
-            child: Text(ar ? 'أسئلة شائعة' : 'FAQ',
+            child: Text(tx('أسئلة شائعة', 'FAQ'),
                 style: const TextStyle(
                     fontSize: 16.5, fontWeight: FontWeight.w800)),
           ),
@@ -323,11 +318,11 @@ class HelpPage extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(ar ? f[0] : f[1],
+                  Text(tx(f[0], f[1]),
                       style: const TextStyle(
                           fontSize: 14.5, fontWeight: FontWeight.w700)),
                   const SizedBox(height: 4),
-                  Text(ar ? f[2] : f[3],
+                  Text(tx(f[2], f[3]),
                       style: const TextStyle(fontSize: 13.5, height: 1.5)),
                 ],
               ),

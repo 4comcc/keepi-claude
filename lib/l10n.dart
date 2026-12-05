@@ -1,11 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// ترجمة خفيفة: النص العربي هو المفتاح. لإضافة لغة جديدة: أضف خريطة جديدة
-/// في [_maps] واسمها في [L.names].
+import 'l10n_more.dart';
+
+/// ترجمة خفيفة: العربي والإنجليزي في الكود، وبقية اللغات تُترجم من النص
+/// الإنجليزي عبر [kMore] (lib/l10n_more.dart، مولَّد من tool/i18n).
 class L {
   static final ValueNotifier<Locale> locale = ValueNotifier(const Locale('ar'));
-  static const names = {'ar': 'العربية', 'en': 'English'};
+  static const names = {
+    'ar': 'العربية',
+    'en': 'English',
+    'fr': 'Français',
+    'es': 'Español',
+    'pt': 'Português',
+    'id': 'Bahasa Indonesia',
+    'tr': 'Türkçe',
+  };
   static const rtl = {'ar', 'fa', 'ur', 'he'};
 
   static String get code => locale.value.languageCode;
@@ -45,10 +55,18 @@ class ThemeCtl {
 }
 
 /// يعيد ترجمة النص العربي حسب اللغة الحالية.
-String tr(String ar) {
-  if (L.isAr) return ar;
-  return _en[ar] ?? ar;
+String tr(String ar) => tx(ar, _en[ar] ?? ar);
+
+/// نص بلغتين في الكود؛ اللغات الأخرى تُترجم من الإنجليزي، وإلا يظهر الإنجليزي.
+String tx(String ar, String en) {
+  final c = L.code;
+  if (c == 'ar') return ar;
+  if (c == 'en') return en;
+  return kMore[c]?[en] ?? en;
 }
+
+/// كل نصوص الإنجليزية المعروفة (لأداة الترجمة والاختبارات).
+Iterable<String> get kEnStrings => _en.values;
 
 const _en = <String, String>{
   'الزر العائم': 'Floating button',
@@ -84,7 +102,6 @@ const _en = <String, String>{
   'الدخول بالبريد الإلكتروني': 'Sign in with email',
   'سجّل دخولك لتُحفظ عناصرك على السحابة': 'Sign in so your items are saved to the cloud',
   'احفظ كل شيء بلمسة واحدة!': 'Save anything with one touch!',
-  'يقترح حفظ ما نسخته عند فتح التطبيق': 'Suggests saving what you copied when the app opens',
   'حساب مختلف': 'Different account',
   'هذا الهاتف يحتوي عناصر محفوظة من حساب آخر. ماذا تريد أن تفعل بها؟': 'This phone has items saved from another account. What do you want to do with them?',
   'دمجها في هذا الحساب': 'Merge them into this account',
@@ -92,12 +109,8 @@ const _en = <String, String>{
   'إلغاء وتسجيل الخروج': 'Cancel and sign out',
   'مسح البحث': 'Clear search',
   'تعذّر الحفظ': 'Could not save',
-  'اقتراح حفظ لقطة الشاشة': 'Suggest saving screenshots',
-  'تظهر لقطتك الأخيرة للحفظ، وتلوّن النقطة العائمة': 'Shows your latest screenshot to save and highlights the bubble',
   'لقطة شاشة جديدة': 'New screenshot',
   'يلزم السماح بقراءة الصور': 'Photo access is required',
-  'نقطة عائمة للحفظ السريع': 'Floating quick-save bubble',
-  'ضغطة: حفظ الحافظة · ضغطة مطوّلة: فتح Keepi': 'Tap: save clipboard · Long press: open Keepi',
   'اسمح بالظهور فوق التطبيقات ثم ارجع إلى Keepi': 'Allow display over other apps, then return to Keepi',
   'تعذّر تشغيل النقطة العائمة': 'Could not start the floating bubble',
   'الإعدادات': 'Settings',
@@ -108,27 +121,12 @@ const _en = <String, String>{
   'فاتح': 'Light',
   'داكن': 'Dark',
   'اقتراح الحفظ': 'Save suggestions',
-  'الحفظ': 'Saving',
   'البيانات': 'Data',
   'المساعدة': 'Help',
   'مساعدة وطريقة الاستخدام': 'Help & how to use',
   'ملاحظة': 'Note',
   'المتابعة بحساب جوجل': 'Continue with Google',
   'الحفظ السريع': 'Quick save',
-  'شارك أي نص أو رابط أو صورة من أي تطبيق إلى Keepi، أو حدّد النص واختر Keepi من القائمة، أو اضغط زر اللصق في الأعلى لحفظ ما نسخته.': 'Share any text, link or image from any app to Keepi, or select text and choose Keepi from the menu, or tap the paste button at the top to save what you copied.',
-  'الإضافة اليدوية': 'Manual add',
-  'زر «إضافة» في الأسفل لكتابة نص أو إضافة صورة.': 'Use the Add button at the bottom to type text or add an image.',
-  'الفيديو': 'Video',
-  'روابط يوتيوب وتيك توك وإنستجرام وفيسبوك تظهر في تصنيف الفيديو. أيقونة الملاحظة تتيح كتابة الكابشن.': 'YouTube, TikTok, Instagram and Facebook links appear under Videos. The note icon lets you write the caption.',
-  'الملاحظات والوسوم': 'Notes & tags',
-  'على كل بطاقة: نسخ، مفضلة، تثبيت، ملاحظة، وسوم، نقل لمساحة، وحذف.': 'Every card has: copy, favorite, pin, note, tags, move to workspace, and delete.',
-  'المساحات': 'Workspaces',
-  'أنشئ مساحات (مثل عمل، دراسة) من زر المجلد، ثم انقل العناصر إليها.': 'Create workspaces (like Work, Study) with the folder button, then move items into them.',
-  'البحث': 'Search',
-  'ابحث في النص والوسوم والملاحظات. اضغط على وسم لعرض كل ما يحمله.': 'Search text, tags and notes. Tap a tag to see everything with it.',
-  'المحذوفات تبقى 30 يوماً ويمكن استعادتها من الإعدادات.': 'Deleted items stay for 30 days and can be restored from Settings.',
-  'المزامنة': 'Sync',
-  'سجّل الدخول لمزامنة عناصرك (حتى 500 عنصر مجاناً). الصور تبقى على هاتفك.': 'Sign in to sync your items (up to 500 free). Images stay on your phone.',
   'اقتراح الحفظ مفعّل': 'Save suggestions on',
   'اقتراح الحفظ متوقف': 'Save suggestions off',
   'تم الحفظ': 'Saved',
@@ -165,8 +163,6 @@ const _en = <String, String>{
   'كلمة المرور': 'Password',
   'دخول': 'Sign in',
   'إنشاء حساب جديد': 'Create account',
-  'الاستخدام دون حساب متاح دائماً، وعناصرك تبقى على هاتفك.':
-      'You can always use the app without an account; items stay on your phone.',
   'الاسم': 'Name',
   'إلغاء': 'Cancel',
   'حفظ': 'Save',
@@ -180,9 +176,6 @@ const _en = <String, String>{
   'تم النسخ': 'Copied',
   'إضافة': 'Add',
   'احفظ أي شيء بسرعة': 'Save anything, fast',
-  'إيقاف اقتراح الحفظ': 'Turn off save suggestions',
-  'تفعيل اقتراح الحفظ': 'Turn on save suggestions',
-  'لصق وحفظ': 'Paste & save',
   'المزيد': 'More',
   'نسخ احتياطي (نسخ إلى الحافظة)': 'Backup (copy to clipboard)',
   'استعادة من الحافظة': 'Restore from clipboard',
@@ -199,10 +192,6 @@ const _en = <String, String>{
   'السلة فارغة': 'Trash is empty',
   'استعادة': 'Restore',
   'حذف نهائي': 'Delete forever',
-
-  'سجّل الدخول لعرض محفوظاتك': 'Sign in to view your items',
-  'محفوظاتك مخفية حتى تسجّل الدخول، وتختفي بعد تسجيل الخروج.': 'Your items stay hidden until you sign in, and hide again after you sign out.',
-  'تسجيل الدخول': 'Sign in',
   'روابط': 'Links',
   'صور': 'Images',
   'رابط جديد في الحافظة': 'New link in clipboard',
