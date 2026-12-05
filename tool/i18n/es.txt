@@ -193,7 +193,7 @@ Tras una captura, la burbuja se vuelve ámbar; tócala para guardar la captura.
 Al abrir Keepi, una tarjeta «Nueva captura de pantalla» ofrece Guardar o Descartar, salvo que ya la hayas guardado con la burbuja o Compartir.
 Desde cualquier app: Compartir y elige Keepi (textos, enlaces, imágenes, enlaces de video).
 Selecciona texto en cualquier app y elige Keepi en el menú.
-El botón amarillo (icono de portapapeles), abajo a la derecha, pega y guarda lo que copiaste con un toque.
+El botón amarillo (icono de portapapeles), abajo a la derecha, pega y guarda lo que copiaste con un toque, con un botón Deshacer durante unos segundos si fue un error.
 El botón blanco + a su lado te permite escribir texto o añadir una imagen manualmente.
 Sugerencias de guardado: Keepi muestra lo que acabas de copiar para guardarlo con un toque.
 Texto: lo que escribes o copias; tócalo para leerlo completo, con copiar, compartir y editar.

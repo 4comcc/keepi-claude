@@ -529,22 +529,33 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     _toast(_suggest ? tr('اقتراح الحفظ مفعّل') : tr('اقتراح الحفظ متوقف'));
   }
 
-  Future<void> _addText(String text) async {
+  Future<Item?> _addText(String text) async {
     final t = text.trim();
-    if (t.isEmpty) return;
-    _items.insert(
-      0,
-      Item(
-        id: _newId(),
-        type: _isLink(t) ? ItemType.link : ItemType.text,
-        content: t,
-        createdAt: DateTime.now(),
-        ws: _wsFilter,
-      ),
+    if (t.isEmpty) return null;
+    final it = Item(
+      id: _newId(),
+      type: _isLink(t) ? ItemType.link : ItemType.text,
+      content: t,
+      createdAt: DateTime.now(),
+      ws: _wsFilter,
     );
+    _items.insert(0, it);
     await _save();
     if (mounted) setState(() {});
     _fillCaptions();
+    return it;
+  }
+
+  /// حفظ نص مع رسالة فيها «تراجع» يحذف العنصر الجديد نهائياً (لا إلى السلة).
+  Future<void> _addTextWithUndo(String text, String msg) async {
+    final it = await _addText(text);
+    if (it == null) return;
+    _showUndo(msg, () async {
+      _items.removeWhere((e) => e.id == it.id);
+      await _addTomb(it.id); // إن كانت المزامنة رفعته فعلاً
+      await _save();
+      if (mounted) setState(() {});
+    });
   }
 
   Future<void> _addImageFile(String path) async {
@@ -583,9 +594,8 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
       _toast(tr('الحافظة فارغة (النص فقط)'));
       return;
     }
-    await _addText(text);
     setState(() => _suggestion = null);
-    _toast(tr('تم اللصق والحفظ'));
+    await _addTextWithUndo(text, tr('تم اللصق والحفظ'));
   }
 
   Future<void> _pickImage(ImageSource src) async {
@@ -601,27 +611,29 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     setState(() {}); // متزامن: مطلوب من Dismissible
     _addTomb(it.id).then((_) => _save());
     await _trashAdd(it);
+    _showUndo(tr('تم الحذف'), () async {
+      // وقت جديد كي يغلب حذفاً سبق أن وصل إلى الخادم.
+      it.updatedAt = DateTime.now().toUtc();
+      _items.insert(math.min(idx, _items.length), it);
+      await _removeTomb(it.id);
+      await _trashRemove(it.id);
+      await _save();
+      if (mounted) setState(() {});
+    });
+  }
+
+  /// شريط رسالة مع «تراجع» لمدة قصيرة، يختفي عند لمس الشاشة.
+  void _showUndo(String msg, Future<void> Function() onUndo) {
     if (!mounted) return;
     final messenger = ScaffoldMessenger.of(context);
     messenger.hideCurrentSnackBar();
     final ctrl = messenger.showSnackBar(
       SnackBar(
-        content: Text(tr('تم الحذف')),
+        content: Text(msg),
         duration: _undoDuration,
         // في Flutter الحديث يبقى شريط فيه زر حتى يُغلق يدوياً؛ نلغي ذلك.
         persist: false,
-        action: SnackBarAction(
-          label: tr('تراجع'),
-          onPressed: () async {
-            // وقت جديد كي يغلب حذفاً سبق أن وصل إلى الخادم.
-            it.updatedAt = DateTime.now().toUtc();
-            _items.insert(math.min(idx, _items.length), it);
-            await _removeTomb(it.id);
-            await _trashRemove(it.id);
-            await _save();
-            if (mounted) setState(() {});
-          },
-        ),
+        action: SnackBarAction(label: tr('تراجع'), onPressed: onUndo),
       ),
     );
     // لا نعتمد على ctrl.closed وحده: مؤقّت احتياطي يغلقه بعد المدة.
@@ -2699,8 +2711,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                     style: TextStyle(fontWeight: FontWeight.bold)),
                 onPressed: () async {
                   setState(() => _suggestion = null);
-                  await _addText(text);
-                  _toast(tr('تم الحفظ'));
+                  await _addTextWithUndo(text, tr('تم الحفظ'));
                 },
               ),
             ],

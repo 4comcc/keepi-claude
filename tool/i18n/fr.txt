@@ -193,7 +193,7 @@ Après une capture, la bulle devient ambre ; touchez-la pour enregistrer la capt
 À l'ouverture de Keepi, une carte « Nouvelle capture d'écran » propose Enregistrer ou Ignorer, sauf si vous l'avez déjà enregistrée avec la bulle ou Partager.
 Depuis n'importe quelle appli : Partager, puis choisissez Keepi (textes, liens, images, liens vidéo).
 Sélectionnez un texte dans n'importe quelle appli et choisissez Keepi dans le menu.
-Le bouton jaune (icône presse-papiers) en bas à droite colle et enregistre ce que vous avez copié d'une seule touche.
+Le bouton jaune (icône presse-papiers) en bas à droite colle et enregistre ce que vous avez copié d'une seule touche, avec un bouton Annuler pendant quelques secondes en cas d'erreur.
 Le bouton blanc + à côté permet de saisir un texte ou d'ajouter une image manuellement.
 Suggestions d'enregistrement : Keepi affiche ce que vous venez de copier pour l'enregistrer d'une touche.
 Texte : ce que vous saisissez ou copiez ; touchez pour le lire en entier, avec copier, partager et modifier.

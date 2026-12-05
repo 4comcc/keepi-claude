@@ -193,7 +193,7 @@ Setelah tangkapan layar, gelembung berubah kuning; ketuk untuk menyimpan tangkap
 Saat Keepi dibuka, kartu “Tangkapan layar baru” menawarkan Simpan atau Abaikan, kecuali Anda sudah menyimpannya dengan gelembung atau Bagikan.
 Dari aplikasi mana pun: Bagikan, lalu pilih Keepi (teks, tautan, gambar, tautan video).
 Pilih teks di aplikasi mana pun dan pilih Keepi dari menu.
-Tombol kuning (ikon papan klip) di kanan bawah menempel dan menyimpan yang Anda salin dengan satu sentuhan.
+Tombol kuning (ikon papan klip) di kanan bawah menempel dan menyimpan yang Anda salin dengan satu sentuhan, dengan tombol Urungkan selama beberapa detik jika tidak sengaja.
 Tombol putih + di sebelahnya untuk mengetik teks atau menambah gambar secara manual.
 Saran penyimpanan: Keepi menampilkan yang baru Anda salin agar bisa disimpan dengan satu ketukan.
 Teks: yang Anda ketik atau salin; ketuk untuk membaca lengkap, dengan salin, bagikan, dan edit.

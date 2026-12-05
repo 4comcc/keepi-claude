@@ -193,7 +193,7 @@ Após uma captura, a bolha fica âmbar; toque nela para salvar a captura.
 Ao abrir o Keepi, um cartão “Nova captura de tela” oferece Salvar ou Dispensar, a menos que você já a tenha salvo com a bolha ou Compartilhar.
 De qualquer app: Compartilhar e escolha o Keepi (textos, links, imagens, links de vídeo).
 Selecione um texto em qualquer app e escolha o Keepi no menu.
-O botão amarelo (ícone de área de transferência), no canto inferior direito, cola e salva o que você copiou com um toque.
+O botão amarelo (ícone de área de transferência), no canto inferior direito, cola e salva o que você copiou com um toque, com um botão Desfazer por alguns segundos se foi engano.
 O botão branco + ao lado permite digitar um texto ou adicionar uma imagem manualmente.
 Sugestões de salvamento: o Keepi mostra o que você acabou de copiar para salvar com um toque.
 Texto: o que você digita ou copia; toque para ler por inteiro, com copiar, compartilhar e editar.

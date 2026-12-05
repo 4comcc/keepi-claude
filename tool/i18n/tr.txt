@@ -193,7 +193,7 @@ Ekran görüntüsünden sonra balon kehribar rengine döner; görüntüyü kayde
 Keepi'yi açtığınızda “Yeni ekran görüntüsü” kartı Kaydet ya da Kapat seçeneği sunar; balon ya da Paylaş ile zaten kaydettiyseniz görünmez.
 Herhangi bir uygulamadan: Paylaş'a dokunup Keepi'yi seçin (metinler, bağlantılar, görseller, video bağlantıları).
 Herhangi bir uygulamada metin seçip menüden Keepi'yi seçin.
-Sağ alttaki sarı düğme (pano simgesi) kopyaladığınızı tek dokunuşla yapıştırıp kaydeder.
+Sağ alttaki sarı düğme (pano simgesi) kopyaladığınızı tek dokunuşla yapıştırıp kaydeder; yanlışlıkla bastıysanız birkaç saniye Geri al düğmesi görünür.
 Yanındaki beyaz + düğmesiyle metin yazabilir ya da elle görsel ekleyebilirsiniz.
 Kaydetme önerileri: Keepi az önce kopyaladığınızı gösterir, tek dokunuşla kaydedersiniz.
 Metin: yazdığınız ya da kopyaladığınız şey; tamamını okumak için dokunun, kopyalama, paylaşma ve düzenleme ile.

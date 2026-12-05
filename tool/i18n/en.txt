@@ -193,7 +193,7 @@ After a screenshot the bubble turns amber; tap it to save the screenshot.
 When you open Keepi, a “New screenshot” card offers Save or Dismiss, unless you already saved it with the bubble or Share.
 From any app: Share, then choose Keepi (text, links, images, video links).
 Select text in any app and choose Keepi from the menu.
-The yellow button (clipboard icon) at the bottom right pastes and saves what you copied in one tap.
+The yellow button (clipboard icon) at the bottom right pastes and saves what you copied in one tap, with an Undo button for a few seconds if it was a mistake.
 The white + button next to it lets you type text or add an image manually.
 Save suggestions: Keepi shows what you just copied so you can save it in one tap.
 Text: what you type or copy; tap to read it in full, with copy, share and edit.
