@@ -10,11 +10,6 @@ A = "{http://schemas.android.com/apk/res/android}"
 
 
 def comps(root):
-    for p in root.findall("uses-permission"):
-        if p.get(A + "name") == "android.permission.WRITE_EXTERNAL_STORAGE":
-            mx = p.get(A + "maxSdkVersion")
-            if mx is None or int(mx) > 28:
-                errors.append("WRITE_EXTERNAL_STORAGE بلا maxSdkVersion<=28")
     app = root.find("application")
     for tag in ("activity", "activity-alias", "service", "receiver"):
         for c in app.findall(tag):
@@ -33,6 +28,16 @@ def check(variant, path):
     errors = []
     perms = {p.get(A + "name") for p in root.findall("uses-permission")}
     names = [n for _, n, _ in comps(root)]
+
+    for p in root.findall("uses-permission"):
+        if p.get(A + "name") == "android.permission.WRITE_EXTERNAL_STORAGE":
+            mx = p.get(A + "maxSdkVersion")
+            if mx is None or int(mx) > 28:
+                errors.append("WRITE_EXTERNAL_STORAGE بلا maxSdkVersion<=28")
+
+    # محرر قص الصور (image_cropper) يحتاج تعريف UCropActivity
+    if not any(n == "com.yalantis.ucrop.UCropActivity" for n in names):
+        errors.append("UCropActivity مفقود (تعديل الصور)")
 
     # 1) التطبيق ليس فاتحاً لروابط الويب
     for tag, name, c in comps(root):

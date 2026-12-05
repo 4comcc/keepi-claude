@@ -45,6 +45,11 @@ else:
 
 save_activity = """
         <activity
+            android:name="com.yalantis.ucrop.UCropActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
+        <activity
             android:name=".SaveTextActivity"
             android:exported="true"
             android:icon="@mipmap/ic_launcher"

@@ -7,6 +7,7 @@ import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
@@ -315,6 +316,71 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool('intro_done', true);
     if (mounted) setState(() => kIntroDone = true);
+    // بعد المقدمة (أكملها أو تخطاها): شاشة دخول مُشجَّعة مع «لاحقاً».
+    if (!SyncService.signedIn && SyncService.available) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted && !SyncService.signedIn) _openAuth(welcome: true);
+      });
+    }
+  }
+
+  // ───── تذكير التسجيل للمزامنة: بعد 5 عناصر، يعود بعد 7 أيام، 3 مرات كحد أقصى ─────
+  static const _nudgeCountKey = 'sync_nudge_dismissed';
+  static const _nudgeUntilKey = 'sync_nudge_until';
+  int _nudgeDismissed = 0;
+  int _nudgeUntil = 0;
+
+  bool get _showNudge => syncNudgeDue(
+        signedIn: SyncService.signedIn,
+        available: SyncService.available,
+        items: _items.length,
+        dismissed: _nudgeDismissed,
+        untilMs: _nudgeUntil,
+        nowMs: DateTime.now().millisecondsSinceEpoch,
+      );
+
+  Future<void> _dismissNudge() async {
+    final prefs = await SharedPreferences.getInstance();
+    _nudgeDismissed++;
+    _nudgeUntil = DateTime.now()
+        .add(const Duration(days: 7))
+        .millisecondsSinceEpoch;
+    await prefs.setInt(_nudgeCountKey, _nudgeDismissed);
+    await prefs.setInt(_nudgeUntilKey, _nudgeUntil);
+    if (mounted) setState(() {});
+  }
+
+  Widget _nudgeCard() {
+    return Container(
+      width: double.infinity,
+      margin: const EdgeInsets.fromLTRB(14, 10, 14, 0),
+      padding: const EdgeInsetsDirectional.fromSTEB(14, 6, 4, 6),
+      decoration: BoxDecoration(
+        color: _dark ? const Color(0xFF1C3A30) : const Color(0xFFE3F3EE),
+        borderRadius: BorderRadius.circular(16),
+        border:
+            Border.all(color: Brand.amber.withValues(alpha: 0.7), width: 1.1),
+      ),
+      child: Row(children: [
+        const Icon(Icons.cloud_upload_outlined, color: Brand.tealMid, size: 22),
+        const SizedBox(width: 10),
+        Expanded(
+          child: Text(tr('سجّل دخولك لتُحفظ عناصرك على السحابة'),
+              style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600)),
+        ),
+        TextButton(
+          onPressed: () => _openAuth(welcome: true),
+          child: Text(tr('دخول'),
+              style: const TextStyle(fontWeight: FontWeight.w800)),
+        ),
+        IconButton(
+          tooltip: tr('إغلاق'),
+          visualDensity: VisualDensity.compact,
+          icon: const Icon(Icons.close_rounded, size: 20),
+          onPressed: _dismissNudge,
+        ),
+      ]),
+    );
   }
 
   Future<void> _init() async {
@@ -325,6 +391,8 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     }
     final prefs = await SharedPreferences.getInstance();
     _suggest = prefs.getBool(_suggestKey) ?? true;
+    _nudgeDismissed = prefs.getInt(_nudgeCountKey) ?? 0;
+    _nudgeUntil = prefs.getInt(_nudgeUntilKey) ?? 0;
     _lastClipHash = prefs.getString(_lastClipKey);
     final legacy = prefs.getString(_legacyClipKey);
     if (legacy != null) {
@@ -1065,6 +1133,72 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     }
   }
 
+  /// قص/تدوير الصورة بمحرر uCrop؛ النتيجة تحل محل الأصل باسم ملف جديد
+  /// (حتى لا تعرض البطاقات النسخة القديمة من ذاكرة الصور).
+  Future<void> _editImage(Item it) async {
+    final id = it.id;
+    final src = p.join(_imgDir.path, it.content);
+    CroppedFile? out;
+    try {
+      out = await ImageCropper().cropImage(
+        sourcePath: src,
+        compressFormat: ImageCompressFormat.jpg,
+        compressQuality: 92,
+        uiSettings: [
+          AndroidUiSettings(
+            toolbarTitle: tr('تعديل الصورة'),
+            toolbarColor: Brand.tealDeep,
+            toolbarWidgetColor: Colors.white,
+            activeControlsWidgetColor: Brand.amber,
+            initAspectRatio: CropAspectRatioPreset.original,
+            lockAspectRatio: false,
+            freeStyleCropEnabled: true,
+            aspectRatioPresets: const [
+              CropAspectRatioPreset.original,
+              CropAspectRatioPreset.square,
+              CropAspectRatioPreset.ratio4x3,
+              CropAspectRatioPreset.ratio16x9,
+            ],
+          ),
+        ],
+      );
+    } catch (_) {
+      _toast(tr('تعذّر تعديل الصورة'));
+      return;
+    }
+    if (out == null) return; // ألغى المستخدم
+    final tmp = File(out.path);
+    try {
+      final name = 'img_${DateTime.now().millisecondsSinceEpoch}.jpg';
+      await tmp.copy(p.join(_imgDir.path, name));
+      // قد يضيف الحفظ السريع عناصر أثناء وجود المستخدم في المحرر: نعيد التحميل أولاً.
+      await _loadItems();
+      Item? cur;
+      for (final e in _items) {
+        if (e.id == id) cur = e;
+      }
+      if (cur == null || cur.type != ItemType.image) {
+        await File(p.join(_imgDir.path, name)).delete();
+        return;
+      }
+      final old = p.join(_imgDir.path, cur.content);
+      cur.content = name;
+      cur.updatedAt = DateTime.now().toUtc();
+      await _save();
+      if (mounted) setState(() {});
+      try {
+        await File(old).delete();
+      } catch (_) {}
+      _toast(tr('حُفظت التعديلات'));
+    } catch (_) {
+      _toast(tr('تعذّر تعديل الصورة'));
+    } finally {
+      try {
+        if (await tmp.exists()) await tmp.delete();
+      } catch (_) {}
+    }
+  }
+
   Future<void> _shareItem(Item it) async {
     try {
       if (it.type == ItemType.image) {
@@ -1373,7 +1507,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     }
   }
 
-  void _openAuth() {
+  void _openAuth({bool welcome = false}) {
     if (!SyncService.available) {
       _toast(tr('تعذّر الاتصال، تحقق من الإنترنت'));
       return;
@@ -1382,6 +1516,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     final route = MaterialPageRoute<void>(
       builder: (ctx) => AuthView(
         onLang: _langDialog,
+        welcome: welcome,
         onSkip: _closeAuthRoute,
         onDone: () async {
           // لا إغلاق قبل أن ينتهي اختيار المستخدم في «حساب مختلف».
@@ -2123,9 +2258,11 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
               alignment: Alignment.topCenter,
               child: _shotId != null
                   ? _shotCard()
-                  : _suggestion == null
-                      ? const SizedBox(width: double.infinity)
-                      : _suggestionCard(_suggestion!),
+                  : _suggestion != null
+                      ? _suggestionCard(_suggestion!)
+                      : _ready && _query.isEmpty && _showNudge
+                          ? _nudgeCard()
+                          : const SizedBox(width: double.infinity),
             ),
             Expanded(
               child: !_ready
@@ -2174,32 +2311,71 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
 
   bool _searching = false;
 
-  Widget _hBtn(String tip, IconData icon, VoidCallback onTap) {
-    return Padding(
-      padding: const EdgeInsetsDirectional.only(start: 6),
-      child: Tooltip(
-        message: tip,
+  /// زر رأس بسيط بلا دائرة بيضاء: لمسة 44×48، وزر اللصق مميّز بخلفية كهرمانية.
+  Widget _hBtn(String tip, IconData icon, VoidCallback onTap,
+      {bool primary = false}) {
+    return Tooltip(
+      message: tip,
+      child: SizedBox(
+        width: 44,
+        height: 48,
         child: InkResponse(
           onTap: onTap,
           radius: 22,
-          child: Container(
-            width: 36,
-            height: 36,
-            decoration: BoxDecoration(
-              color: Colors.white,
-              shape: BoxShape.circle,
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.12),
-                  blurRadius: 6,
-                  offset: const Offset(0, 2),
-                ),
-              ],
-            ),
-            child: Icon(icon, size: 20, color: Brand.tealDeep),
+          child: Center(
+            child: primary
+                ? Container(
+                    width: 36,
+                    height: 36,
+                    decoration: BoxDecoration(
+                      color: Brand.amber,
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Icon(icon, size: 20, color: Brand.onAmber),
+                  )
+                : Icon(icon, size: 23, color: Colors.white),
           ),
         ),
       ),
+    );
+  }
+
+  /// سطر المعلومات تحت الاسم: عدد العناصر · حالة الحساب/المزامنة.
+  Widget _infoLine() {
+    final dim = Colors.white.withValues(alpha: 0.78);
+    final style = TextStyle(color: dim, fontSize: 11.5, height: 1.2);
+    final count = _items.isEmpty
+        ? tr('احفظ أي شيء بسرعة')
+        : '${_items.length} ${L.isAr ? 'عنصر محفوظ' : 'items'}';
+    Widget? status;
+    if (SyncService.available) {
+      if (SyncService.signedIn) {
+        final mail = SyncService.email ?? '';
+        final who = mail.contains('@') ? mail.split('@').first : mail;
+        final t = _syncState.isNotEmpty ? tr(_syncState) : who;
+        if (t.isNotEmpty) {
+          status = Text(t,
+              maxLines: 1, overflow: TextOverflow.ellipsis, style: style);
+        }
+      } else {
+        status = GestureDetector(
+          onTap: () => _openAuth(welcome: true),
+          child: Text(tr('سجّل للمزامنة'),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: style.copyWith(
+                  color: Brand.amber, fontWeight: FontWeight.w600)),
+        );
+      }
+    }
+    return Row(
+      children: [
+        Text(count, maxLines: 1, style: style),
+        if (status != null) ...[
+          Text('  ·  ', style: style),
+          Flexible(child: status),
+        ],
+      ],
     );
   }
 
@@ -2208,11 +2384,6 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     final titleRow = Row(
       key: const ValueKey('title'),
       children: [
-        ClipRRect(
-          borderRadius: BorderRadius.circular(10),
-          child: Image.asset('assets/icon/icon.png', width: 34, height: 34),
-        ),
-        const SizedBox(width: 10),
         Expanded(
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -2223,36 +2394,30 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                 textBaseline: TextBaseline.alphabetic,
                 children: [
                   Text('Keepi',
+                      textDirection: TextDirection.ltr,
                       style: TextStyle(
                           color: white,
                           fontSize: 21,
-                          letterSpacing: 0.3,
+                          letterSpacing: 0.2,
                           fontWeight: FontWeight.bold,
-                          height: 1.05)),
+                          height: 1.1)),
                   const SizedBox(width: 8),
                   Flexible(
-                    child: FittedBox(
-                      fit: BoxFit.scaleDown,
-                      child: Text('Save it. Keep it. Find it.',
-                          maxLines: 1,
-                          style: TextStyle(
-                              color: Brand.amber.withValues(alpha: 0.95),
-                              fontSize: 10.5,
-                              fontStyle: FontStyle.italic,
-                              fontWeight: FontWeight.w600)),
-                    ),
+                    child: Text('Save it. Keep it. Find it.',
+                        textDirection: TextDirection.ltr,
+                        maxLines: 1,
+                        overflow: TextOverflow.fade,
+                        softWrap: false,
+                        style: TextStyle(
+                            color: Brand.amber.withValues(alpha: 0.9),
+                            fontSize: 10.5,
+                            fontStyle: FontStyle.italic,
+                            fontWeight: FontWeight.w600)),
                   ),
                 ],
               ),
-              Text(
-                _items.isEmpty
-                    ? '${tr('احفظ أي شيء بسرعة')} · $kBuildLabel'
-                    : '${_items.length} ${L.isAr ? 'عنصر محفوظ' : 'items'} · $kBuildLabel${_syncState.isEmpty ? '' : ' · ${tr(_syncState)}'}',
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                    color: white.withValues(alpha: 0.75), fontSize: 11.5),
-              ),
+              const SizedBox(height: 2),
+              _infoLine(),
             ],
           ),
         ),
@@ -2262,8 +2427,9 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                 ? Icons.search_rounded
                 : Icons.manage_search_rounded,
             () => setState(() => _searching = true)),
-        _hBtn(tr('لصق وحفظ'), Icons.content_paste_go_rounded, _pasteAndSave),
-        _hBtn(tr('الإعدادات'), Icons.settings_rounded, _settingsSheet),
+        _hBtn(tr('لصق وحفظ'), Icons.content_paste_go_rounded, _pasteAndSave,
+            primary: true),
+        _hBtn(tr('الإعدادات'), Icons.settings_outlined, _settingsSheet),
       ],
     );
 
@@ -2305,46 +2471,51 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
       ],
     );
 
-    return Container(
-      decoration: const BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [Brand.tealLight, Brand.tealDeep],
+    // الرأس لا يتضخم مع تكبير خط النظام (كان الاسم ينكسر إلى «Keep / i»).
+    return MediaQuery.withClampedTextScaling(
+      maxScaleFactor: 1.12,
+      child: Container(
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [Brand.tealLight, Brand.tealDeep],
+          ),
+          borderRadius: BorderRadius.vertical(bottom: Radius.circular(22)),
         ),
-        borderRadius: BorderRadius.vertical(bottom: Radius.circular(24)),
-      ),
-      child: SafeArea(
-        bottom: false,
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(14, 2, 6, 10),
-          child: Column(
-            children: [
-              SizedBox(
-                height: 48,
-                child: AnimatedSwitcher(
-                  duration: const Duration(milliseconds: 160),
-                  child: _searching || _query.isNotEmpty ? searchRow : titleRow,
-                ),
-              ),
-              const SizedBox(height: 4),
-              Padding(
-                padding: const EdgeInsetsDirectional.only(end: 8),
-                child: SizedBox(
-                  height: 34,
-                  child: Row(
-                    children: [
-                      _chip(tr('الكل'), Icons.apps_rounded, null),
-                      _chip(tr('نصوص'), Icons.notes_rounded, ItemType.text),
-                      _chip(tr('روابط'), Icons.link_rounded, ItemType.link),
-                      _chip(tr('صور'), Icons.image_outlined, ItemType.image),
-                      _chip(tr('فيديو'), Icons.play_circle_outline_rounded,
-                          ItemType.video),
-                    ],
+        child: SafeArea(
+          bottom: false,
+          child: Padding(
+            padding: const EdgeInsetsDirectional.fromSTEB(16, 0, 4, 8),
+            child: Column(
+              children: [
+                SizedBox(
+                  height: 50,
+                  child: AnimatedSwitcher(
+                    duration: const Duration(milliseconds: 160),
+                    child:
+                        _searching || _query.isNotEmpty ? searchRow : titleRow,
                   ),
                 ),
-              ),
-            ],
+                const SizedBox(height: 4),
+                Padding(
+                  padding: const EdgeInsetsDirectional.only(end: 10),
+                  child: SizedBox(
+                    height: 32,
+                    child: Row(
+                      children: [
+                        _chip(tr('الكل'), Icons.apps_rounded, null),
+                        _chip(tr('نصوص'), Icons.notes_rounded, ItemType.text),
+                        _chip(tr('روابط'), Icons.link_rounded, ItemType.link),
+                        _chip(tr('صور'), Icons.image_outlined, ItemType.image),
+                        _chip(tr('فيديو'), Icons.play_circle_outline_rounded,
+                            ItemType.video),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),
@@ -2374,29 +2545,29 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     final fg = sel ? Brand.tealDeep : Colors.white;
     return Expanded(
       child: Padding(
-        padding: const EdgeInsetsDirectional.only(end: 6),
+        padding: const EdgeInsetsDirectional.only(end: 5),
         child: GestureDetector(
           onTap: () => setState(() => _filter = t),
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 180),
             padding: const EdgeInsets.symmetric(horizontal: 6),
             decoration: BoxDecoration(
-              color: sel ? Colors.white : Colors.white.withValues(alpha: 0.15),
-              borderRadius: BorderRadius.circular(20),
+              color: sel ? Colors.white : Colors.white.withValues(alpha: 0.13),
+              borderRadius: BorderRadius.circular(16),
             ),
             child: FittedBox(
               fit: BoxFit.scaleDown,
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(icon, size: 16, color: fg),
-                  const SizedBox(width: 5),
+                  Icon(icon, size: 15, color: fg),
+                  const SizedBox(width: 4),
                   Text(
                     label,
                     style: TextStyle(
                       color: fg,
                       fontWeight: sel ? FontWeight.bold : FontWeight.w500,
-                      fontSize: 14,
+                      fontSize: 13.5,
                     ),
                   ),
                 ],
@@ -2938,10 +3109,14 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                           Row(
                             mainAxisAlignment: MainAxisAlignment.end,
                             children: [
-                              if (it.type == ItemType.image && !kIsWeb)
+                              if (it.type == ItemType.image && !kIsWeb) ...[
+                                action(Icons.crop_rotate_rounded,
+                                    tr('تعديل الصورة'),
+                                    () => _editImage(it)),
                                 action(Icons.download_rounded,
                                     tr('حفظ في المعرض'),
                                     () => _saveToGallery(it)),
+                              ],
                               if (it.type != ItemType.image)
                                 action(Icons.copy_rounded, tr('نسخ'), () {
                                   Clipboard.setData(

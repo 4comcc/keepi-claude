@@ -10,8 +10,16 @@ class AuthView extends StatefulWidget {
 
   /// عند تمريرها يظهر خيار «المتابعة بدون حساب» (تسجيل الدخول اختياري).
   final VoidCallback? onSkip;
+
+  /// وضع الترحيب (بعد المقدمة وفي التذكير): مزايا الحساب وزر جوجل بارز،
+  /// والبريد مطوي خلف رابط، وزر التخطي «لاحقاً».
+  final bool welcome;
   const AuthView(
-      {super.key, required this.onLang, required this.onDone, this.onSkip});
+      {super.key,
+      required this.onLang,
+      required this.onDone,
+      this.onSkip,
+      this.welcome = false});
 
   @override
   State<AuthView> createState() => _AuthViewState();
@@ -22,6 +30,7 @@ class _AuthViewState extends State<AuthView> {
   final _pw = TextEditingController();
   bool _busy = false;
   bool _show = false;
+  bool _emailOpen = false;
   String? _err;
 
   @override
@@ -217,68 +226,114 @@ class _AuthViewState extends State<AuthView> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  googleBtn,
-                  const SizedBox(height: 14),
-                  divider,
-                  const SizedBox(height: 14),
-                  TextField(
-                    controller: _email,
-                    keyboardType: TextInputType.emailAddress,
-                    textDirection: TextDirection.ltr,
-                    decoration:
-                        deco(tr('البريد الإلكتروني'), Icons.mail_outline_rounded),
-                  ),
-                  const SizedBox(height: 10),
-                  TextField(
-                    controller: _pw,
-                    obscureText: !_show,
-                    textDirection: TextDirection.ltr,
-                    decoration: deco(
-                      tr('كلمة المرور'),
-                      Icons.lock_outline_rounded,
-                      IconButton(
-                        icon: Icon(_show
-                            ? Icons.visibility_off_outlined
-                            : Icons.visibility_outlined),
-                        onPressed: () => setState(() => _show = !_show),
+                  if (widget.welcome) ...[
+                    Text(tr('سجّل دخولك لتحفظ عناصرك على السحابة'),
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(
+                            fontSize: 18, fontWeight: FontWeight.w800)),
+                    const SizedBox(height: 14),
+                    for (final b in [
+                      (Icons.cloud_done_outlined,
+                          tr('عناصرك محفوظة حتى لو غيّرت هاتفك')),
+                      (Icons.devices_outlined,
+                          tr('افتحها من أي جهاز ومن نسخة الويب')),
+                      (Icons.favorite_outline_rounded,
+                          tr('وتساعدنا في تحسين Keepi')),
+                    ])
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 10),
+                        child: Row(children: [
+                          Icon(b.$1, size: 22, color: cs.primary),
+                          const SizedBox(width: 12),
+                          Expanded(
+                              child: Text(b.$2,
+                                  style: const TextStyle(fontSize: 14.5))),
+                        ]),
                       ),
-                    ),
-                  ),
-                  if (_err != null)
+                    const SizedBox(height: 12),
+                  ],
+                  googleBtn,
+                  if (widget.welcome && !_emailOpen && _err != null)
                     Padding(
                       padding: const EdgeInsets.only(top: 10),
                       child: Text(_err!,
                           style: const TextStyle(color: Colors.red)),
                     ),
-                  const SizedBox(height: 14),
-                  SizedBox(
-                    height: 50,
-                    child: FilledButton(
-                      style: FilledButton.styleFrom(
-                        shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(16)),
-                      ),
-                      onPressed: _busy ? null : () => _go(false),
-                      child: _busy
-                          ? const SizedBox(
-                              height: 20,
-                              width: 20,
-                              child: CircularProgressIndicator(strokeWidth: 2))
-                          : Text(tr('دخول'),
-                              style: const TextStyle(
-                                  fontSize: 16, fontWeight: FontWeight.w700)),
+                  if (widget.welcome && !_emailOpen)
+                    TextButton(
+                      onPressed: _busy
+                          ? null
+                          : () => setState(() => _emailOpen = true),
+                      child: Text(tr('الدخول بالبريد الإلكتروني'),
+                          style: const TextStyle(
+                              fontSize: 14.5, fontWeight: FontWeight.w600)),
                     ),
-                  ),
-                  TextButton(
-                    onPressed: _busy ? null : () => _go(true),
-                    child: Text(tr('إنشاء حساب جديد'),
-                        style: const TextStyle(
-                            fontSize: 15, fontWeight: FontWeight.w700)),
-                  ),
+                  if (!widget.welcome || _emailOpen) ...[
+                    const SizedBox(height: 14),
+                    divider,
+                    const SizedBox(height: 14),
+                    TextField(
+                      controller: _email,
+                      keyboardType: TextInputType.emailAddress,
+                      textDirection: TextDirection.ltr,
+                      decoration:
+                          deco(tr('البريد الإلكتروني'), Icons.mail_outline_rounded),
+                    ),
+                    const SizedBox(height: 10),
+                    TextField(
+                      controller: _pw,
+                      obscureText: !_show,
+                      textDirection: TextDirection.ltr,
+                      decoration: deco(
+                        tr('كلمة المرور'),
+                        Icons.lock_outline_rounded,
+                        IconButton(
+                          icon: Icon(_show
+                              ? Icons.visibility_off_outlined
+                              : Icons.visibility_outlined),
+                          onPressed: () => setState(() => _show = !_show),
+                        ),
+                      ),
+                    ),
+                    if (_err != null)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 10),
+                        child: Text(_err!,
+                            style: const TextStyle(color: Colors.red)),
+                      ),
+                    const SizedBox(height: 14),
+                    SizedBox(
+                      height: 50,
+                      child: FilledButton(
+                        style: FilledButton.styleFrom(
+                          shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(16)),
+                        ),
+                        onPressed: _busy ? null : () => _go(false),
+                        child: _busy
+                            ? const SizedBox(
+                                height: 20,
+                                width: 20,
+                                child: CircularProgressIndicator(strokeWidth: 2))
+                            : Text(tr('دخول'),
+                                style: const TextStyle(
+                                    fontSize: 16, fontWeight: FontWeight.w700)),
+                      ),
+                    ),
+                    TextButton(
+                      onPressed: _busy ? null : () => _go(true),
+                      child: Text(tr('إنشاء حساب جديد'),
+                          style: const TextStyle(
+                              fontSize: 15, fontWeight: FontWeight.w700)),
+                    ),
+                  ],
                   if (widget.onSkip != null)
                     TextButton(
                       onPressed: _busy ? null : widget.onSkip,
-                      child: Text(tr('المتابعة بدون حساب'),
+                      child: Text(
+                          widget.welcome
+                              ? tr('لاحقاً')
+                              : tr('المتابعة بدون حساب'),
                           style: TextStyle(
                               fontSize: 14.5,
                               color: cs.onSurface.withValues(alpha: 0.7))),
