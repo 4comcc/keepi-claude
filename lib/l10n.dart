@@ -213,7 +213,6 @@ const _en = <String, String>{
   'تجاهل': 'Dismiss',
   'احفظ': 'Save',
   'لا توجد نتائج': 'No results',
-      'Copy a text or link then open the app, or select any text and choose “Keepi” from the selection menu, or share content to it directly.',
   'جرّب كلمة بحث أخرى أو غيّر التصنيف.':
       'Try another search term or change the filter.',
   'رابط': 'Link',
