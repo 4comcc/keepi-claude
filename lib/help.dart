@@ -64,6 +64,9 @@ const _secs = <_Sec>[
     _Line('اقتراح الحفظ: يعرض Keepi ما نسخته حديثاً لتحفظه بضغطة.',
         'Save suggestions: Keepi shows what you just copied so you can save it in one tap.',
         Icons.lightbulb_outline_rounded),
+    _Line('قسم الوارد (اختياري من الإعدادات): يحتفظ مؤقتاً بما نسخته ولم تحفظه، لتراجعه وتضغط «احتفظ» لما تريده؛ والباقي يُحذف بعد 7 أيام.',
+        'Inbox (optional, in Settings): temporarily keeps what you copied but didn\'t save, so you can review it and tap Keep; the rest is removed after 7 days.',
+        Icons.inbox_rounded),
   ]),
   _Sec(Icons.grid_view_rounded, 'أنواع البطاقات', 'Card types', [
     _Line('نص: ما تكتبه أو تنسخه، وبالضغط يُعرض كاملاً مع النسخ والمشاركة والتعديل.',

@@ -20,6 +20,14 @@ Gambar disimpan ke galeri
 Perlu izin untuk menyimpan gambar
 Tidak dapat menyimpan gambar
 Edit gambar
+Dipindahkan ke item Anda
+Dihapus dari Kotak masuk
+Kotak masuk aktif
+Kotak masuk nonaktif
+Kotak masuk
+Kotak masuk Anda kosong
+Pertahankan
+Menyimpan sementara yang Anda salin tapi belum disimpan (7 hari)
 Perubahan disimpan
 Tidak dapat mengedit gambar
 Masuk untuk sinkronisasi
@@ -180,9 +188,11 @@ Lanjut tanpa itu
 {n} item dipulihkan
 {n} / 500 item · gambar tetap di ponsel ini
 Hasil pencarian: {n} (daftar difilter)
+Yang Anda salin tapi belum disimpan. Ketuk Pertahankan untuk memindahkannya ke item Anda; jika tidak, dihapus setelah {n} hari.
 item
 Hari ini
 Kemarin
+Dihapus dalam {n} hari
 Aktifkan di Setelan dan izinkan Keepi tampil di atas aplikasi lain. Gelembung kecil lalu mengambang di atas aplikasi apa pun.
 Salin teks atau tautan apa pun, lalu ketuk gelembung: langsung tersimpan dan gelembung berkedip sebagai konfirmasi.
 Tekan lama membuka Keepi. Jika papan klip kosong, ketukan biasa juga membuka Keepi.
@@ -196,6 +206,7 @@ Pilih teks di aplikasi mana pun dan pilih Keepi dari menu.
 Tombol kuning (ikon papan klip) di kanan bawah menempel dan menyimpan yang Anda salin dengan satu sentuhan, dengan tombol Urungkan selama beberapa detik jika tidak sengaja.
 Tombol putih + di sebelahnya untuk mengetik teks atau menambah gambar secara manual.
 Saran penyimpanan: Keepi menampilkan yang baru Anda salin agar bisa disimpan dengan satu ketukan.
+Kotak masuk (opsional, di Setelan): menyimpan sementara yang Anda salin tapi belum disimpan, agar bisa ditinjau dan diketuk Pertahankan; sisanya dihapus setelah 7 hari.
 Teks: yang Anda ketik atau salin; ketuk untuk membaca lengkap, dengan salin, bagikan, dan edit.
 Tautan: menampilkan nama situs dan URL; ketuk untuk membuka.
 Gambar: disimpan di ponsel Anda; ketuk untuk melihat ukuran penuh.

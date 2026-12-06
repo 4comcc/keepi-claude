@@ -20,6 +20,14 @@ Imagem salva na galeria
 É necessária permissão para salvar imagens
 Não foi possível salvar a imagem
 Editar imagem
+Movido para seus itens
+Removido da caixa de entrada
+Caixa de entrada ativada
+Caixa de entrada desativada
+Caixa de entrada
+Sua caixa de entrada está vazia
+Manter
+Guarda temporariamente o que você copiou e não salvou (7 dias)
 Alterações salvas
 Não foi possível editar a imagem
 Entre para sincronizar
@@ -180,9 +188,11 @@ Continuar sem ele
 {n} itens restaurados
 {n} / 500 itens · as imagens ficam neste celular
 Resultados: {n} (lista filtrada)
+O que você copiou e não salvou. Toque em Manter para mover para seus itens; senão, é removido após {n} dias.
 itens
 Hoje
 Ontem
+Removido em {n} dias
 Ative nas Configurações e permita que o Keepi apareça sobre outros apps. Uma pequena bolha passa a flutuar sobre qualquer app.
 Copie qualquer texto ou link e toque na bolha: ele é salvo na hora e a bolha pisca para confirmar.
 Um toque longo abre o Keepi. Se a área de transferência estiver vazia, um toque normal também abre o Keepi.
@@ -196,6 +206,7 @@ Selecione um texto em qualquer app e escolha o Keepi no menu.
 O botão amarelo (ícone de área de transferência), no canto inferior direito, cola e salva o que você copiou com um toque, com um botão Desfazer por alguns segundos se foi engano.
 O botão branco + ao lado permite digitar um texto ou adicionar uma imagem manualmente.
 Sugestões de salvamento: o Keepi mostra o que você acabou de copiar para salvar com um toque.
+Caixa de entrada (opcional, nas Configurações): guarda temporariamente o que você copiou e não salvou, para revisar e tocar em Manter; o resto é removido após 7 dias.
 Texto: o que você digita ou copia; toque para ler por inteiro, com copiar, compartilhar e editar.
 Link: mostra o nome do site e a URL; toque para abrir.
 Imagem: guardada no seu celular; toque para ver em tamanho cheio.

@@ -20,6 +20,14 @@ Görsel galeriye kaydedildi
 Görsel kaydetme izni gerekli
 Görsel kaydedilemedi
 Görseli düzenle
+Öğelerinize taşındı
+Gelen kutusundan kaldırıldı
+Gelen kutusu açık
+Gelen kutusu kapalı
+Gelen kutusu
+Gelen kutunuz boş
+Sakla
+Kopyalayıp kaydetmediklerinizi geçici olarak tutar (7 gün)
 Değişiklikler kaydedildi
 Görsel düzenlenemedi
 Eşitlemek için giriş yap
@@ -180,9 +188,11 @@ Onsuz devam et
 {n} öğe geri yüklendi
 {n} / 500 öğe · görseller bu telefonda kalır
 Arama sonuçları: {n} (liste filtreli)
+Kopyalayıp kaydetmedikleriniz. Öğelerinize taşımak için Sakla'ya dokunun; aksi halde {n} gün sonra silinir.
 öğe
 Bugün
 Dün
+{n} gün içinde silinecek
 Ayarlar'dan açın ve Keepi'nin diğer uygulamaların üzerinde görünmesine izin verin. Böylece küçük bir balon her uygulamanın üzerinde süzülür.
 Herhangi bir metni ya da bağlantıyı kopyalayıp balona dokunun: anında kaydedilir ve balon onay için yanıp söner.
 Uzun basmak Keepi'yi açar. Pano boşsa normal dokunuş da Keepi'yi açar.
@@ -196,6 +206,7 @@ Herhangi bir uygulamada metin seçip menüden Keepi'yi seçin.
 Sağ alttaki sarı düğme (pano simgesi) kopyaladığınızı tek dokunuşla yapıştırıp kaydeder; yanlışlıkla bastıysanız birkaç saniye Geri al düğmesi görünür.
 Yanındaki beyaz + düğmesiyle metin yazabilir ya da elle görsel ekleyebilirsiniz.
 Kaydetme önerileri: Keepi az önce kopyaladığınızı gösterir, tek dokunuşla kaydedersiniz.
+Gelen kutusu (isteğe bağlı, Ayarlar'da): kopyalayıp kaydetmediklerinizi geçici olarak tutar; gözden geçirip Sakla'ya dokunursunuz, gerisi 7 gün sonra silinir.
 Metin: yazdığınız ya da kopyaladığınız şey; tamamını okumak için dokunun, kopyalama, paylaşma ve düzenleme ile.
 Bağlantı: site adını ve URL'yi gösterir; açmak için dokunun.
 Görsel: telefonunuzda saklanır; tam boyutta görmek için dokunun.

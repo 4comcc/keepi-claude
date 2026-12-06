@@ -20,6 +20,14 @@ Image saved to gallery
 Permission to save images is required
 Could not save the image
 Edit image
+Moved to your items
+Removed from Inbox
+Inbox on
+Inbox off
+Inbox
+Your Inbox is empty
+Keep
+Temporarily keeps what you copied but didn't save (7 days)
 Changes saved
 Could not edit the image
 Sign in to sync
@@ -180,9 +188,11 @@ Continue without it
 Restored {n} items
 {n} / 500 items · images stay on this phone
 Search results: {n} (list is filtered)
+Things you copied but didn't save. Tap Keep to move them to your items; otherwise they are removed after {n} days.
 items
 Today
 Yesterday
+Removed in {n} days
 Turn it on in Settings and allow Keepi to display over other apps. A small bubble then floats above any app.
 Copy any text or link, then tap the bubble: it is saved instantly and the bubble flashes to confirm.
 A long press opens Keepi. If the clipboard is empty, a normal tap opens Keepi too.
@@ -196,6 +206,7 @@ Select text in any app and choose Keepi from the menu.
 The yellow button (clipboard icon) at the bottom right pastes and saves what you copied in one tap, with an Undo button for a few seconds if it was a mistake.
 The white + button next to it lets you type text or add an image manually.
 Save suggestions: Keepi shows what you just copied so you can save it in one tap.
+Inbox (optional, in Settings): temporarily keeps what you copied but didn't save, so you can review it and tap Keep; the rest is removed after 7 days.
 Text: what you type or copy; tap to read it in full, with copy, share and edit.
 Link: shows the site name and URL; tap to open.
 Image: stored on your phone; tap to view it full size.

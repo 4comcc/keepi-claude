@@ -20,6 +20,14 @@ Image enregistrée dans la galerie
 L'autorisation d'enregistrer des images est requise
 Impossible d'enregistrer l'image
 Modifier l'image
+Déplacé vers vos éléments
+Retiré de la boîte de réception
+Boîte de réception activée
+Boîte de réception désactivée
+Boîte de réception
+Votre boîte de réception est vide
+Garder
+Garde temporairement ce que vous avez copié sans l'enregistrer (7 jours)
 Modifications enregistrées
 Impossible de modifier l'image
 Connectez-vous pour synchroniser
@@ -180,9 +188,11 @@ Continuer sans
 {n} éléments restaurés
 {n} / 500 éléments · les images restent sur ce téléphone
 Résultats : {n} (liste filtrée)
+Ce que vous avez copié sans l'enregistrer. Touchez Garder pour le déplacer vers vos éléments ; sinon il est supprimé après {n} jours.
 éléments
 Aujourd'hui
 Hier
+Supprimé dans {n} jours
 Activez-le dans les Paramètres et autorisez Keepi à s'afficher par-dessus les autres applis. Une petite bulle flotte alors au-dessus de toutes les applis.
 Copiez un texte ou un lien, puis touchez la bulle : il est enregistré aussitôt et la bulle clignote pour confirmer.
 Un appui long ouvre Keepi. Si le presse-papiers est vide, un appui normal ouvre aussi Keepi.
@@ -196,6 +206,7 @@ Sélectionnez un texte dans n'importe quelle appli et choisissez Keepi dans le m
 Le bouton jaune (icône presse-papiers) en bas à droite colle et enregistre ce que vous avez copié d'une seule touche, avec un bouton Annuler pendant quelques secondes en cas d'erreur.
 Le bouton blanc + à côté permet de saisir un texte ou d'ajouter une image manuellement.
 Suggestions d'enregistrement : Keepi affiche ce que vous venez de copier pour l'enregistrer d'une touche.
+Boîte de réception (facultative, dans les Paramètres) : garde temporairement ce que vous avez copié sans l'enregistrer, pour le revoir et toucher Garder ; le reste est supprimé après 7 jours.
 Texte : ce que vous saisissez ou copiez ; touchez pour le lire en entier, avec copier, partager et modifier.
 Lien : affiche le nom du site et l'URL ; touchez pour l'ouvrir.
 Image : stockée sur votre téléphone ; touchez pour l'afficher en grand.

@@ -20,6 +20,14 @@ Imagen guardada en la galería
 Se necesita permiso para guardar imágenes
 No se pudo guardar la imagen
 Editar imagen
+Movido a tus elementos
+Quitado de la bandeja
+Bandeja activada
+Bandeja desactivada
+Bandeja
+Tu bandeja está vacía
+Conservar
+Guarda temporalmente lo que copiaste y no guardaste (7 días)
 Cambios guardados
 No se pudo editar la imagen
 Inicia sesión para sincronizar
@@ -180,9 +188,11 @@ Continuar sin él
 {n} elementos restaurados
 {n} / 500 elementos · las imágenes se quedan en este teléfono
 Resultados: {n} (lista filtrada)
+Lo que copiaste y no guardaste. Toca Conservar para moverlo a tus elementos; si no, se elimina tras {n} días.
 elementos
 Hoy
 Ayer
+Se elimina en {n} días
 Actívalo en Ajustes y permite que Keepi se muestre sobre otras apps. Una pequeña burbuja flotará sobre cualquier app.
 Copia cualquier texto o enlace y toca la burbuja: se guarda al instante y la burbuja parpadea para confirmarlo.
 Una pulsación larga abre Keepi. Si el portapapeles está vacío, un toque normal también abre Keepi.
@@ -196,6 +206,7 @@ Selecciona texto en cualquier app y elige Keepi en el menú.
 El botón amarillo (icono de portapapeles), abajo a la derecha, pega y guarda lo que copiaste con un toque, con un botón Deshacer durante unos segundos si fue un error.
 El botón blanco + a su lado te permite escribir texto o añadir una imagen manualmente.
 Sugerencias de guardado: Keepi muestra lo que acabas de copiar para guardarlo con un toque.
+Bandeja (opcional, en Ajustes): guarda temporalmente lo que copiaste y no guardaste, para revisarlo y tocar Conservar; lo demás se elimina tras 7 días.
 Texto: lo que escribes o copias; tócalo para leerlo completo, con copiar, compartir y editar.
 Enlace: muestra el nombre del sitio y la URL; tócalo para abrirlo.
 Imagen: guardada en tu teléfono; tócala para verla a tamaño completo.

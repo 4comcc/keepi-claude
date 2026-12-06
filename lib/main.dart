@@ -27,6 +27,7 @@ import 'l10n.dart';
 import 'models.dart';
 import 'sync.dart';
 import 'stats.dart';
+import 'inbox_logic.dart';
 import 'sync_logic.dart';
 
 /// يُستبدل أثناء البناء برقم البناء، لتتأكد أي نسخة مثبتة عندك.
@@ -242,6 +243,15 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   final List<Workspace> _workspaces = [];
   String? _wsFilter;
   bool _favOnly = false;
+
+  // ───── «الوارد»: ما نسخه المستخدم ولم يحفظه عمداً، احتياطياً لمدة محدودة ─────
+  // محلي فقط (لا يُزامَن ولا يراه الحفظ الأصلي)، ويظهر تبويبه عند تفعيل الخيار.
+  static const _inboxKey = 'inbox_v1';
+  static const _inboxOnKey = 'inbox_on';
+  static const inboxDays = 7;
+  bool _inboxOn = false;
+  bool _inboxView = false;
+  List<Item> _inbox = [];
   static const _wsKey = 'workspaces_v1';
   late Directory _imgDir;
   StreamSubscription? _shareSub;
@@ -392,6 +402,17 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     }
     final prefs = await SharedPreferences.getInstance();
     _suggest = prefs.getBool(_suggestKey) ?? true;
+    _inboxOn = prefs.getBool(_inboxOnKey) ?? false;
+    try {
+      final raw = prefs.getString(_inboxKey);
+      if (raw != null) {
+        _inbox = (jsonDecode(raw) as List)
+            .map((e) => Item.fromJson(Map<String, dynamic>.from(e)))
+            .toList();
+      }
+    } catch (_) {
+      _inbox = [];
+    }
     _nudgeDismissed = prefs.getInt(_nudgeCountKey) ?? 0;
     _nudgeUntil = prefs.getInt(_nudgeUntilKey) ?? 0;
     _lastClipHash = prefs.getString(_lastClipKey);
@@ -465,6 +486,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(
         _prefsKey, jsonEncode(_items.map((e) => e.toJson()).toList()));
+    await _saveInbox(prefs);
     if (!kIsWeb) _stats.onItems(_items.length);
     _scheduleSync();
   }
@@ -506,7 +528,9 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
 
   /// عند فتح التطبيق: إن وُجد نص جديد في الحافظة لم يُحفظ، نقترح حفظه.
   Future<void> _checkClipboard() async {
-    if (kIsWeb || !_suggest || !_ready || !mounted) return;
+    if (kIsWeb || !_ready || !mounted) return;
+    if (await _pruneInbox() && mounted) setState(() {});
+    if (!_suggest && !_inboxOn) return;
     final data = await Clipboard.getData(Clipboard.kTextPlain);
     final text = data?.text?.trim() ?? '';
     if (text.isEmpty) return;
@@ -516,7 +540,71 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(_lastClipKey, h);
     if (_items.any((e) => e.content == text)) return;
-    if (mounted) setState(() => _suggestion = text);
+    // «الوارد»: نحتفظ به احتياطياً حتى لو لم يُحفظ (ولا نكرره).
+    if (_inboxOn && !_inbox.any((e) => e.content == text)) {
+      _inbox.insert(
+          0,
+          Item(
+            id: _newId(),
+            type: _isLink(text) ? ItemType.link : ItemType.text,
+            content: text,
+            createdAt: DateTime.now(),
+          ));
+      await _saveInbox(prefs);
+    }
+    if (mounted) setState(() => _suggestion = _suggest ? text : null);
+  }
+
+  Future<void> _saveInbox([SharedPreferences? prefs]) async {
+    if (kIsWeb) return;
+    prefs ??= await SharedPreferences.getInstance();
+    await prefs.setString(
+        _inboxKey, jsonEncode(_inbox.map((e) => e.toJson()).toList()));
+  }
+
+  /// يحذف من «الوارد» ما انتهت مدته أو ما صار محفوظاً (مثلاً بالزر العائم).
+  Future<bool> _pruneInbox() async {
+    final before = _inbox.length;
+    final keep = inboxKeep(_inbox, _items, DateTime.now(), inboxDays);
+    if (keep.length == before) return false;
+    _inbox = keep;
+    await _saveInbox();
+    return true;
+  }
+
+  /// «احتفظ»: ينقل البطاقة من «الوارد» إلى المحفوظات (فتُزامَن).
+  Future<void> _keepInbox(Item it) async {
+    _inbox.removeWhere((e) => e.id == it.id);
+    it.updatedAt = DateTime.now().toUtc();
+    it.ws ??= _wsFilter;
+    _items.insert(0, it);
+    await _save();
+    if (mounted) setState(() {});
+    _fillCaptions();
+    _toast(tr('نُقل إلى محفوظاتك'));
+  }
+
+  /// حذف من «الوارد» نهائياً (لم يُحفظ أصلاً، فلا سلة ولا مزامنة)، مع «تراجع».
+  Future<void> _deleteInbox(Item it) async {
+    final idx = _inbox.indexOf(it);
+    _inbox.remove(it);
+    await _saveInbox();
+    if (mounted) setState(() {});
+    _showUndo(tr('حُذف من الوارد'), () async {
+      _inbox.insert(math.min(math.max(idx, 0), _inbox.length), it);
+      await _saveInbox();
+      if (mounted) setState(() {});
+    });
+  }
+
+  Future<void> _toggleInbox(bool v) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(_inboxOnKey, v);
+    setState(() {
+      _inboxOn = v;
+      if (!v) _inboxView = false;
+    });
+    _toast(v ? tr('قسم الوارد مفعّل') : tr('قسم الوارد متوقف'));
   }
 
   Future<void> _toggleSuggest() async {
@@ -540,6 +628,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
       ws: _wsFilter,
     );
     _items.insert(0, it);
+    _inbox.removeWhere((e) => e.content == t);
     await _save();
     if (mounted) setState(() {});
     _fillCaptions();
@@ -605,6 +694,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
 
   /// حذف مع إمكانية التراجع.
   Future<void> _deleteWithUndo(Item it) async {
+    if (_inbox.contains(it)) return _deleteInbox(it);
     final idx = _items.indexWhere((e) => e.id == it.id);
     if (idx < 0) return;
     _items.removeAt(idx);
@@ -1010,6 +1100,13 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                             tr('اقتراح حفظ ما نسخته عند فتح التطبيق'),
                             _suggest,
                             (_) => _toggleSuggest()),
+                        if (!kIsWeb)
+                        toggle(
+                            Icons.inbox_rounded,
+                            tr('قسم الوارد'),
+                            tr('يحتفظ مؤقتاً بما نسخته ولم تحفظه (7 أيام)'),
+                            _inboxOn,
+                            _toggleInbox),
                       ]),
                       if (!kIsWeb)
                       section(tr('الخصوصية'), [
@@ -2068,22 +2165,37 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.fromLTRB(14, 8, 14, 0),
         children: [
-          chip(tr('الكل'), _wsFilter == null && !_favOnly,
+          chip(tr('الكل'), _wsFilter == null && !_favOnly && !_inboxView,
               () => setState(() {
                     _wsFilter = null;
                     _favOnly = false;
+                    _inboxView = false;
                   })),
           chip(tr('المفضلة'), _favOnly,
               () => setState(() {
                     _favOnly = !_favOnly;
                     _wsFilter = null;
+                    _inboxView = false;
                   }),
               icon: Icons.star_rounded),
+          if (_inboxOn)
+            chip(
+                _inbox.isEmpty
+                    ? tr('الوارد')
+                    : '${tr('الوارد')} ${_inbox.length}',
+                _inboxView,
+                () => setState(() {
+                      _inboxView = !_inboxView;
+                      _favOnly = false;
+                      _wsFilter = null;
+                    }),
+                icon: Icons.inbox_rounded),
           for (final w in _workspaces)
-            chip(w.name, _wsFilter == w.id,
+            chip(w.name, _wsFilter == w.id && !_inboxView,
                 () => setState(() {
                       _wsFilter = _wsFilter == w.id ? null : w.id;
                       _favOnly = false;
+                      _inboxView = false;
                     }),
                 onLong: () => _wsMenu(w),
                 icon: Icons.folder_rounded),
@@ -2114,15 +2226,18 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   }
 
   List<Item> get _visible {
-    final list = _items.where((e) {
+    final src = _inboxView ? _inbox : _items;
+    final list = src.where((e) {
       if (_filter != null &&
           (_filter == ItemType.video
               ? e.videoUrl == null
               : (e.type != _filter || e.videoUrl != null))) {
         return false;
       }
-      if (_favOnly && !e.fav) return false;
-      if (_wsFilter != null && e.ws != _wsFilter) return false;
+      if (!_inboxView) {
+        if (_favOnly && !e.fav) return false;
+        if (_wsFilter != null && e.ws != _wsFilter) return false;
+      }
       if (_query.isNotEmpty) {
         final q = _query.toLowerCase().replaceFirst('#', '');
         if (e.tags.any((t) => !Item.isColorTag(t) && t.toLowerCase().contains(q))) {
@@ -2134,7 +2249,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
       return true;
     }).toList();
     list.sort((a, b) {
-      if (a.pinned != b.pinned) return a.pinned ? -1 : 1;
+      if (!_inboxView && a.pinned != b.pinned) return a.pinned ? -1 : 1;
       return b.createdAt.compareTo(a.createdAt);
     });
     return list;
@@ -2277,9 +2392,33 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                           ? _nudgeCard()
                           : const SizedBox(width: double.infinity),
             ),
+            if (_inboxView && _ready)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(18, 10, 18, 0),
+                child: Row(children: [
+                  Icon(Icons.info_outline_rounded,
+                      size: 17, color: Brand.tealMid),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                        tx('ما نسخته ولم تحفظه. اضغط «احتفظ» لنقله لمحفوظاتك، وإلا يُحذف بعد {n} أيام.',
+                                'Things you copied but didn\'t save. Tap Keep to move them to your items; otherwise they are removed after {n} days.')
+                            .replaceAll('{n}', '$inboxDays'),
+                        style: const TextStyle(fontSize: 12.5)),
+                  ),
+                ]),
+              ),
             Expanded(
               child: !_ready
                   ? const Center(child: CircularProgressIndicator())
+                  : items.isEmpty && _inboxView
+                      ? Center(
+                          child: Padding(
+                            padding: const EdgeInsets.all(32),
+                            child: Text(tr('الوارد فارغ'),
+                                style: const TextStyle(fontSize: 16)),
+                          ),
+                        )
                   : items.isEmpty
                       ? _empty()
                       : ListView.builder(
@@ -3146,6 +3285,37 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                               ],
                             ),
                           ],
+                          if (_inbox.contains(it))
+                            Padding(
+                              padding: const EdgeInsets.only(top: 10),
+                              child: Row(children: [
+                                FilledButton.icon(
+                                  style: FilledButton.styleFrom(
+                                    backgroundColor: Brand.amber,
+                                    foregroundColor: Brand.onAmber,
+                                    visualDensity: VisualDensity.compact,
+                                  ),
+                                  icon: const Icon(Icons.bookmark_add_rounded,
+                                      size: 18),
+                                  label: Text(tr('احتفظ'),
+                                      style: const TextStyle(
+                                          fontWeight: FontWeight.bold)),
+                                  onPressed: () => _keepInbox(it),
+                                ),
+                                const SizedBox(width: 10),
+                                Expanded(
+                                  child: Text(
+                                    tx('يُحذف بعد {n} يوم', 'Removed in {n} days')
+                                        .replaceAll('{n}',
+                                            '${inboxDaysLeft(it, DateTime.now(), inboxDays)}'),
+                                    style: TextStyle(
+                                        fontSize: 12,
+                                        color: cs.onSurface
+                                            .withValues(alpha: 0.55)),
+                                  ),
+                                ),
+                              ]),
+                            ),
                           const SizedBox(height: 2),
                           Row(
                             mainAxisAlignment: MainAxisAlignment.end,
