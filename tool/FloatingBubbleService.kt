@@ -33,6 +33,7 @@ import kotlin.math.abs
 class FloatingBubbleService : Service() {
     companion object {
         @Volatile var instance: FloatingBubbleService? = null
+        const val DOUBLE_TAP_MS = 250L
     }
 
     private var alertOn = false
@@ -79,6 +80,7 @@ class FloatingBubbleService : Service() {
     private fun setAlert(on: Boolean) {
         val b = bg ?: return
         main.removeCallbacks(alertOff)
+        pendingTap?.let { main.removeCallbacks(it) }
         alertOn = on
         if (on) {
             b.setColor(Color.parseColor("#FFB703"))
@@ -227,7 +229,24 @@ class FloatingBubbleService : Service() {
                         prefs.edit().putInt("bx", params.x).putInt("by", params.y).apply()
                     } else if (e.action == MotionEvent.ACTION_UP) {
                         val long = System.currentTimeMillis() - downAt > 500
-                        if (long) openApp() else saveClipboard()
+                        when {
+                            long -> openApp()
+                            // ضغطتان متتاليتان: فتح Keepi دون حفظ
+                            pendingTap != null -> {
+                                main.removeCallbacks(pendingTap!!)
+                                pendingTap = null
+                                openApp()
+                            }
+                            // ضغطة واحدة: نحفظ بعد ربع ثانية إن لم تتبعها ضغطة ثانية
+                            else -> {
+                                val r = Runnable {
+                                    pendingTap = null
+                                    saveClipboard()
+                                }
+                                pendingTap = r
+                                main.postDelayed(r, DOUBLE_TAP_MS)
+                            }
+                        }
                     }
                     true
                 }
@@ -243,6 +262,8 @@ class FloatingBubbleService : Service() {
             stopSelf()
         }
     }
+
+    private var pendingTap: Runnable? = null
 
     private fun saveClipboard() {
         // Keepi مفتوح أمامك: الضغطة تعيدك إلى التطبيق السابق
