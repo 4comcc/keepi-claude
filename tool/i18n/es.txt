@@ -1,5 +1,5 @@
 Botón flotante
-Toque: guardar el portapapeles · Pulsación larga: abrir Keepi
+Toque: guardar el portapapeles · Doble toque o pulsación larga: abrir Keepi
 Capturas de pantalla
 Sugerir guardar la última captura e iluminar el botón
 Sugerir guardar lo que copiaste al abrir la app
@@ -20,6 +20,12 @@ Imagen guardada en la galería
 Se necesita permiso para guardar imágenes
 No se pudo guardar la imagen
 Editar imagen
+¿Cómo uso Keepi?
+Una guía sencilla con ejemplos, en dos minutos
+Empieza con tu primer guardado
+Copia cualquier texto o enlace desde cualquier app
+Toca el botón amarillo abajo a la derecha
+Aparece aquí al instante, listo cuando lo necesites
 Movido a tus elementos
 Quitado de la bandeja
 Bandeja activada
@@ -60,7 +66,6 @@ Oscuro
 Sugerencias de guardado
 Datos
 Ayuda
-Ayuda y uso
 Nota
 Continuar con Google
 Guardado rápido
@@ -127,9 +132,7 @@ Imágenes
 Nuevo enlace en el portapapeles
 Nuevo texto en el portapapeles
 Descartar
-Aún no hay nada aquí
 Sin resultados
-Copia un texto o enlace y abre la app, o selecciona cualquier texto y elige «Keepi» en el menú, o comparte contenido directamente con la app.
 Prueba otra búsqueda o cambia el filtro.
 Enlace
 Imagen
@@ -165,7 +168,7 @@ El correo ya está registrado, inicia sesión
 Contraseña demasiado corta (mín. 6 caracteres)
 Confirma primero tu correo
 Error de conexión, revisa tu internet
-Keepi reúne tus textos, enlaces, imágenes y enlaces de video en un solo lugar organizado para encontrarlos rápido, todo con un toque del botón flotante.
+Guarda cualquier texto, enlace, imagen o video con un toque, y encuéntralo rápido cuando lo necesites. Esta página te lo explica todo en dos minutos.
 Preguntas frecuentes
 Un solo lugar organizado para todo lo que quieres recordar, listo cuando lo necesites.
 Enlaces de video
@@ -178,7 +181,7 @@ Toca la burbuja
 Actívalo ahora
 Toma segundos y te ahorra mucho
 Toque: guarda lo que copiaste
-Pulsación larga: abre Keepi
+Doble toque o pulsación larga: abre Keepi
 Muévela donde quieras
 Se ilumina tras una captura para guardarla
 Omitir
@@ -193,37 +196,41 @@ elementos
 Hoy
 Ayer
 Se elimina en {n} días
-Actívalo en Ajustes y permite que Keepi se muestre sobre otras apps. Una pequeña burbuja flotará sobre cualquier app.
-Copia cualquier texto o enlace y toca la burbuja: se guarda al instante y la burbuja parpadea para confirmarlo.
-Una pulsación larga abre Keepi. Si el portapapeles está vacío, un toque normal también abre Keepi.
+Keepi es como un cajón en tu teléfono: guardas en él todo lo que quieras recuperar después, como textos, enlaces, imágenes y enlaces de video.
+En lugar de perder lo importante entre chats, fotos y capturas de pantalla, lo encuentras todo en un solo lugar organizado.
+Guarda con un toque, encuéntralo en segundos.
+El número de una tienda o una dirección que te enviaron en un chat.
+Una receta, un artículo o un video al que quieres volver.
+La foto de un recibo, un papel o un documento importante.
+Una contraseña de Wi-Fi, un número de pedido o un enlace de reunión.
+El botón amarillo: copia cualquier texto o enlace, abre Keepi y toca el botón amarillo abajo a la derecha. Deshacer aparece unos segundos si fue un error.
+El botón flotante (el más rápido): actívalo en Ajustes y aparece una pequeña burbuja sobre cualquier app. Copia, tócala y se guarda sin abrir Keepi.
+Compartir: en cualquier app toca Compartir y elige Keepi (imágenes, enlaces, textos y videos).
+También: selecciona texto en cualquier app y elige Keepi en el menú, o toca el botón blanco + para escribir texto o añadir una imagen.
+Todo lo que guardas está dentro de Keepi, en la pantalla principal como tarjetas, lo más reciente arriba. No en la galería ni en los archivos.
+Las categorías de arriba muestran solo textos, enlaces, imágenes o videos.
+La búsqueda abarca textos, etiquetas y notas, y se borra sola tras 5 minutos de ausencia.
+Toca una tarjeta para abrirla: el texto completo, el enlace en el navegador, la imagen a tamaño completo, el video en su app.
+Un toque: guarda lo que copiaste y la burbuja parpadea para confirmarlo.
+Doble toque o pulsación larga: abre Keepi. Si el portapapeles está vacío, un toque también lo abre.
 Muévela donde quieras; se ajusta al borde más cercano.
 Dentro de Keepi, un toque te devuelve a la app anterior.
 Activa «Sugerir guardar capturas» en Ajustes.
 Tras una captura, la burbuja se vuelve ámbar; tócala para guardar la captura.
 Al abrir Keepi, una tarjeta «Nueva captura de pantalla» ofrece Guardar o Descartar, salvo que ya la hayas guardado con la burbuja o Compartir.
-Desde cualquier app: Compartir y elige Keepi (textos, enlaces, imágenes, enlaces de video).
-Selecciona texto en cualquier app y elige Keepi en el menú.
-El botón amarillo (icono de portapapeles), abajo a la derecha, pega y guarda lo que copiaste con un toque, con un botón Deshacer durante unos segundos si fue un error.
-El botón blanco + a su lado te permite escribir texto o añadir una imagen manualmente.
+Favoritos y fijados para lo importante: los favoritos tienen su pestaña y las tarjetas fijadas quedan arriba.
+Los espacios (Trabajo, Estudio…) organizan tus tarjetas; créalos con el botón de carpeta en la barra de espacios bajo el encabezado.
+Etiquetas #: escríbelas separadas por comas; toca una etiqueta para ver todo lo que la lleva.
+Nota: escribe tu propio comentario (en videos: editar la descripción).
 Sugerencias de guardado: Keepi muestra lo que acabas de copiar para guardarlo con un toque.
 Bandeja (opcional, en Ajustes): guarda temporalmente lo que copiaste y no guardaste, para revisarlo y tocar Conservar; lo demás se elimina tras 7 días.
-Texto: lo que escribes o copias; tócalo para leerlo completo, con copiar, compartir y editar.
-Enlace: muestra el nombre del sitio y la URL; tócalo para abrirlo.
-Imagen: guardada en tu teléfono; tócala para verla a tamaño completo.
-Video: guarda el enlace del video con su descripción (no el archivo de video) de YouTube, TikTok, Instagram y Facebook.
 Copiar el contenido al portapapeles (textos, enlaces y videos).
 Editar imagen: recortar y girar; la copia editada reemplaza a la original.
 Guardar en la galería: la imagen se guarda en la carpeta Pictures/Keepi.
-Favorito: encuéntralo luego en la pestaña Favoritos.
-Fijar: mantiene la tarjeta al principio de la lista.
-Nota: escribe tu propio comentario (en videos: editar la descripción).
 Compartir: envía el texto, el enlace o la imagen a cualquier app.
 Más: etiquetas y mover la tarjeta a un espacio.
 Eliminar: mueve la tarjeta a la papelera, con un botón Deshacer durante unos segundos.
 Deslizar una tarjeta a la izquierda o a la derecha también la elimina.
-Los espacios (Trabajo, Estudio…) organizan tus tarjetas; créalos con el botón de carpeta en la barra de espacios bajo el encabezado.
-Etiquetas #: escríbelas separadas por comas; toca una etiqueta para ver todo lo que la lleva.
-La búsqueda abarca textos, etiquetas y notas, y se borra sola tras 5 minutos de ausencia.
 Los elementos eliminados se guardan 30 días: restáuralos, elimínalos definitivamente o vacía la papelera desde Ajustes.
 Inicia sesión con Google o con tu correo para sincronizar tus elementos entre tus dispositivos y la web.
 Si no has iniciado sesión, toca «Inicia sesión para sincronizar» arriba, o «Iniciar sesión» en la tarjeta de recordatorio.
@@ -234,11 +241,13 @@ Modo oscuro, claro o automático, y el idioma de la app.
 Idiomas: árabe, inglés, francés, español, portugués, indonesio y turco.
 Copia de seguridad: copia tus datos al portapapeles, guárdalos donde quieras y restáuralos después.
 El número de versión aparece al final de Ajustes.
-Botón flotante: guarda con un toque
-Más formas de guardar
-Tipos de tarjeta
+¿Qué es Keepi?
+¿Cuándo lo necesitas?
+Tres formas de guardar
+¿Dónde encuentro lo que guardé?
+El botón flotante en detalle
+Organizar
 Iconos de la tarjeta
-Espacios, etiquetas y búsqueda
 Apariencia y datos
 ¿Guarda el video en sí?
 No. Solo guarda el enlace del video y su descripción, así que no usa el almacenamiento de tu teléfono. Toca la tarjeta para abrir el video en su app.

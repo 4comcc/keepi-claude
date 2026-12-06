@@ -1,5 +1,5 @@
 Tombol mengambang
-Ketuk: simpan papan klip · Tekan lama: buka Keepi
+Ketuk: simpan papan klip · Ketuk dua kali atau tekan lama: buka Keepi
 Tangkapan layar
 Sarankan menyimpan tangkapan layar terbaru dan nyalakan tombol
 Sarankan menyimpan yang Anda salin saat aplikasi dibuka
@@ -20,6 +20,12 @@ Gambar disimpan ke galeri
 Perlu izin untuk menyimpan gambar
 Tidak dapat menyimpan gambar
 Edit gambar
+Bagaimana cara memakai Keepi?
+Panduan sederhana dengan contoh, dalam dua menit
+Mulai dengan simpanan pertama Anda
+Salin teks atau tautan apa pun dari aplikasi mana pun
+Ketuk tombol kuning di kanan bawah
+Langsung muncul di sini, siap kapan pun Anda butuh
 Dipindahkan ke item Anda
 Dihapus dari Kotak masuk
 Kotak masuk aktif
@@ -60,7 +66,6 @@ Gelap
 Saran penyimpanan
 Data
 Bantuan
-Bantuan & cara pakai
 Catatan
 Lanjut dengan Google
 Simpan cepat
@@ -127,9 +132,7 @@ Gambar
 Tautan baru di papan klip
 Teks baru di papan klip
 Abaikan
-Belum ada apa-apa di sini
 Tidak ada hasil
-Salin teks atau tautan lalu buka aplikasi, atau pilih teks apa pun dan pilih “Keepi” dari menu, atau bagikan konten langsung ke aplikasi.
 Coba kata lain atau ubah filter.
 Tautan
 Gambar
@@ -165,7 +168,7 @@ Email sudah terdaftar, silakan masuk
 Kata sandi terlalu pendek (min. 6 karakter)
 Konfirmasikan email Anda dulu
 Koneksi gagal, periksa internet Anda
-Keepi menyimpan teks, tautan, gambar, dan tautan video Anda di satu tempat yang rapi agar cepat ditemukan, semuanya dengan satu sentuhan tombol mengambang.
+Simpan teks, tautan, gambar, atau video apa pun dengan satu sentuhan, dan temukan dengan cepat saat dibutuhkan. Halaman ini menjelaskan semuanya dalam dua menit.
 Tanya jawab
 Satu tempat rapi untuk semua yang ingin Anda ingat, siap saat dibutuhkan.
 Tautan video
@@ -178,7 +181,7 @@ Tersimpan!
 Aktifkan sekarang
 Hanya beberapa detik dan menghemat banyak waktu
 Ketuk: simpan yang Anda salin
-Tekan lama: buka Keepi
+Ketuk dua kali atau tekan lama: membuka Keepi
 Seret ke mana saja
 Menyala setelah tangkapan layar agar bisa disimpan
 Lewati
@@ -193,37 +196,41 @@ item
 Hari ini
 Kemarin
 Dihapus dalam {n} hari
-Aktifkan di Setelan dan izinkan Keepi tampil di atas aplikasi lain. Gelembung kecil lalu mengambang di atas aplikasi apa pun.
-Salin teks atau tautan apa pun, lalu ketuk gelembung: langsung tersimpan dan gelembung berkedip sebagai konfirmasi.
-Tekan lama membuka Keepi. Jika papan klip kosong, ketukan biasa juga membuka Keepi.
+Keepi seperti laci di ponsel Anda: Anda menaruh apa saja yang ingin dibuka lagi nanti, seperti teks, tautan, gambar, dan tautan video.
+Daripada hal penting hilang di antara obrolan, foto, dan tangkapan layar, Anda menemukan semuanya di satu tempat yang rapi.
+Simpan dengan satu sentuhan, temukan dalam hitungan detik.
+Nomor toko atau alamat yang dikirim seseorang di obrolan.
+Resep, artikel, atau video yang ingin Anda buka lagi.
+Foto struk, kertas, atau dokumen penting.
+Kata sandi Wi-Fi, nomor pesanan, atau tautan rapat.
+Tombol kuning: salin teks atau tautan apa pun, lalu buka Keepi dan ketuk tombol kuning di kanan bawah. Urungkan muncul beberapa detik jika tidak sengaja.
+Tombol mengambang (paling cepat): aktifkan di Setelan dan gelembung kecil muncul di atas aplikasi apa pun. Salin, lalu sentuh, dan tersimpan tanpa membuka Keepi.
+Bagikan: di aplikasi mana pun ketuk Bagikan lalu pilih Keepi (gambar, tautan, teks, dan video).
+Juga: pilih teks di aplikasi mana pun lalu pilih Keepi dari menu, atau ketuk tombol putih + untuk mengetik teks atau menambah gambar.
+Semua yang Anda simpan ada di dalam Keepi sendiri, di layar utama sebagai kartu, terbaru di atas. Bukan di galeri atau file.
+Kategori di atas hanya menampilkan teks, tautan, gambar, atau video.
+Pencarian mencakup teks, tag, dan catatan, dan terhapus sendiri setelah 5 menit ditinggal.
+Ketuk kartu untuk membukanya: teks lengkap, tautan di browser, gambar ukuran penuh, video di aplikasinya.
+Satu ketukan: menyimpan yang Anda salin, dan gelembung berkedip sebagai konfirmasi.
+Ketuk dua kali atau tekan lama: membuka Keepi. Jika papan klip kosong, satu ketukan juga membukanya.
 Seret ke mana saja; gelembung menempel ke tepi terdekat.
 Di dalam Keepi sendiri, ketukan membawa Anda kembali ke aplikasi sebelumnya.
 Aktifkan “Sarankan menyimpan tangkapan layar” di Setelan.
 Setelah tangkapan layar, gelembung berubah kuning; ketuk untuk menyimpan tangkapan layar.
 Saat Keepi dibuka, kartu “Tangkapan layar baru” menawarkan Simpan atau Abaikan, kecuali Anda sudah menyimpannya dengan gelembung atau Bagikan.
-Dari aplikasi mana pun: Bagikan, lalu pilih Keepi (teks, tautan, gambar, tautan video).
-Pilih teks di aplikasi mana pun dan pilih Keepi dari menu.
-Tombol kuning (ikon papan klip) di kanan bawah menempel dan menyimpan yang Anda salin dengan satu sentuhan, dengan tombol Urungkan selama beberapa detik jika tidak sengaja.
-Tombol putih + di sebelahnya untuk mengetik teks atau menambah gambar secara manual.
+Favorit dan sematan untuk hal penting: favorit punya tab sendiri, dan kartu yang disematkan tetap di atas.
+Ruang (Kerja, Belajar…) merapikan kartu Anda; buat dengan tombol folder di bilah ruang di bawah header.
+Tag #: ketik dipisahkan koma; ketuk tag untuk melihat semua yang memilikinya.
+Catatan: tulis komentar Anda sendiri (untuk video: edit keterangan).
 Saran penyimpanan: Keepi menampilkan yang baru Anda salin agar bisa disimpan dengan satu ketukan.
 Kotak masuk (opsional, di Setelan): menyimpan sementara yang Anda salin tapi belum disimpan, agar bisa ditinjau dan diketuk Pertahankan; sisanya dihapus setelah 7 hari.
-Teks: yang Anda ketik atau salin; ketuk untuk membaca lengkap, dengan salin, bagikan, dan edit.
-Tautan: menampilkan nama situs dan URL; ketuk untuk membuka.
-Gambar: disimpan di ponsel Anda; ketuk untuk melihat ukuran penuh.
-Video: menyimpan tautan video beserta keterangannya (bukan file videonya) dari YouTube, TikTok, Instagram, dan Facebook.
 Salin konten ke papan klip (teks, tautan, dan video).
 Edit gambar: pangkas dan putar; salinan hasil edit menggantikan aslinya.
 Simpan ke galeri: gambar disimpan di folder Pictures/Keepi.
-Favorit: temukan nanti di tab Favorit.
-Sematkan: menjaga kartu di bagian atas daftar.
-Catatan: tulis komentar Anda sendiri (untuk video: edit keterangan).
 Bagikan: kirim teks, tautan, atau gambar ke aplikasi mana pun.
 Lainnya: tag dan memindahkan kartu ke ruang.
 Hapus: memindahkan kartu ke sampah, dengan tombol Urungkan selama beberapa detik.
 Menggeser kartu ke kiri atau kanan juga menghapusnya.
-Ruang (Kerja, Belajar…) merapikan kartu Anda; buat dengan tombol folder di bilah ruang di bawah header.
-Tag #: ketik dipisahkan koma; ketuk tag untuk melihat semua yang memilikinya.
-Pencarian mencakup teks, tag, dan catatan, dan terhapus sendiri setelah 5 menit ditinggal.
 Item yang dihapus tetap ada 30 hari: pulihkan, hapus permanen, atau kosongkan sampah dari Setelan.
 Masuk dengan Google atau email untuk menyinkronkan item di perangkat Anda dan web.
 Jika belum masuk, ketuk “Masuk untuk sinkronisasi” di atas, atau “Masuk” pada kartu pengingat.
@@ -234,11 +241,13 @@ Mode gelap, terang, atau otomatis, dan bahasa aplikasi.
 Bahasa: Arab, Inggris, Prancis, Spanyol, Portugis, Indonesia, dan Turki.
 Cadangan: salin data Anda ke papan klip, simpan di mana saja, dan pulihkan nanti.
 Nomor versi ditampilkan di bagian bawah Setelan.
-Tombol mengambang: simpan dengan satu sentuhan
-Cara lain menyimpan
-Jenis kartu
+Apa itu Keepi?
+Kapan Anda membutuhkannya?
+Tiga cara menyimpan
+Di mana saya menemukan yang saya simpan?
+Tombol mengambang secara detail
+Mengatur
 Ikon kartu
-Ruang, tag & pencarian
 Tampilan & data
 Apakah videonya sendiri disimpan?
 Tidak. Hanya tautan video dan keterangannya yang disimpan, jadi tidak memakai penyimpanan ponsel. Ketuk kartu untuk membuka video di aplikasinya.

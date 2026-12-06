@@ -70,7 +70,7 @@ Iterable<String> get kEnStrings => _en.values;
 
 const _en = <String, String>{
   'الزر العائم': 'Floating button',
-  'ضغطة: حفظ الحافظة · مطوّلة: فتح Keepi': 'Tap: save clipboard · Long press: open Keepi',
+  'ضغطة: حفظ الحافظة · ضغطتان أو مطوّلة: فتح Keepi': 'Tap: save clipboard · Double-tap or long press: open Keepi',
   'لقطات الشاشة': 'Screenshots',
   'اقتراح حفظ آخر لقطة وتلوين الزر العائم': 'Suggest saving the latest screenshot and light up the button',
   'اقتراح حفظ ما نسخته عند فتح التطبيق': 'Suggest saving what you copied when the app opens',
@@ -91,6 +91,12 @@ const _en = <String, String>{
   'يلزم السماح بحفظ الصور': 'Permission to save images is required',
   'تعذّر حفظ الصورة': 'Could not save the image',
   'تعديل الصورة': 'Edit image',
+  'كيف أستخدم Keepi؟': 'How do I use Keepi?',
+  'شرح بسيط بالأمثلة في دقيقتين': 'A simple guide with examples, in two minutes',
+  'ابدأ بأول حفظ': 'Start with your first save',
+  'انسخ أي نص أو رابط من أي تطبيق': 'Copy any text or link from any app',
+  'اضغط الزر الأصفر أسفل يمين الشاشة': 'Tap the yellow button at the bottom right',
+  'يظهر هنا فوراً، وتجده متى احتجته': 'It shows up here instantly, ready whenever you need it',
   'نُقل إلى محفوظاتك': 'Moved to your items',
   'حُذف من الوارد': 'Removed from Inbox',
   'قسم الوارد مفعّل': 'Inbox on',
@@ -132,7 +138,6 @@ const _en = <String, String>{
   'اقتراح الحفظ': 'Save suggestions',
   'البيانات': 'Data',
   'المساعدة': 'Help',
-  'مساعدة وطريقة الاستخدام': 'Help & how to use',
   'ملاحظة': 'Note',
   'المتابعة بحساب جوجل': 'Continue with Google',
   'الحفظ السريع': 'Quick save',
@@ -207,9 +212,7 @@ const _en = <String, String>{
   'نص جديد في الحافظة': 'New text in clipboard',
   'تجاهل': 'Dismiss',
   'احفظ': 'Save',
-  'لا يوجد شيء هنا بعد': 'Nothing here yet',
   'لا توجد نتائج': 'No results',
-  'انسخ نصاً أو رابطاً ثم افتح التطبيق، أو حدّد أي نص واختر «Keepi» من قائمة التحديد، أو شارك محتوى إليه مباشرة.':
       'Copy a text or link then open the app, or select any text and choose “Keepi” from the selection menu, or share content to it directly.',
   'جرّب كلمة بحث أخرى أو غيّر التصنيف.':
       'Try another search term or change the filter.',
