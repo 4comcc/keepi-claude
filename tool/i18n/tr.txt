@@ -168,7 +168,7 @@ E-posta zaten kayıtlı, giriş yapın
 Şifre çok kısa (en az 6 karakter)
 Önce e-postanızı onaylayın
 Bağlantı başarısız, internetinizi kontrol edin
-Herhangi bir metni, bağlantıyı, görseli ya da videoyu tek dokunuşla kaydedin, ihtiyacınız olduğunda hızla bulun. Bu sayfa her şeyi iki dakikada anlatır.
+Telefonunuzdaki yardımcı hafızanız: herhangi bir metni, bağlantıyı, görseli ya da videoyu kullandığınız uygulamadan çıkmadan tek dokunuşla kaydedin, ihtiyacınız olduğunda hızla bulun.
 SSS
 Hatırlamak istediğiniz her şey için tek ve düzenli bir yer, ihtiyacınız olduğunda hazır.
 Video bağlantıları

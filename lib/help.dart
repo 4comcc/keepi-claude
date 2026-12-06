@@ -316,7 +316,7 @@ class HelpPage extends StatelessWidget {
                         color: Colors.white70)),
                 const SizedBox(height: 10),
                 Text(
-                    tx('احفظ أي نص أو رابط أو صورة أو فيديو بلمسة، وتجده بسرعة وقت الحاجة. هذه الصفحة تشرح لك كل شيء في دقيقتين.', 'Save any text, link, image or video with one touch, and find it fast when you need it. This page explains everything in two minutes.'),
+                    tx('ذاكرتك المساعدة داخل الهاتف: احفظ أي نص أو رابط أو صورة أو فيديو بلمسة، دون أن تغادر التطبيق الذي تستخدمه، وتجده بسرعة وقت الحاجة.', 'Your helper memory inside your phone: save any text, link, image or video with one touch, without leaving the app you are using, and find it fast when you need it.'),
                     style: const TextStyle(
                         fontSize: 14, height: 1.5, color: Colors.white)),
               ],

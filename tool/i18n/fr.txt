@@ -168,7 +168,7 @@ E-mail déjà enregistré, connectez-vous
 Mot de passe trop court (6 caractères min.)
 Confirmez d'abord votre e-mail
 Échec de connexion, vérifiez votre internet
-Enregistrez n'importe quel texte, lien, image ou vidéo d'une seule touche, et retrouvez-le vite quand vous en avez besoin. Cette page vous explique tout en deux minutes.
+Votre mémoire d'appoint dans votre téléphone : enregistrez n'importe quel texte, lien, image ou vidéo d'une seule touche, sans quitter l'appli que vous utilisez, et retrouvez-le vite quand vous en avez besoin.
 FAQ
 Un seul endroit organisé pour tout ce que vous voulez retenir, prêt quand vous en avez besoin.
 Liens vidéo
