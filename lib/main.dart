@@ -2386,7 +2386,8 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
               alignment: Alignment.topCenter,
               child: _shotId != null
                   ? _shotCard()
-                  : _suggestion != null
+                  // داخل «الوارد» النص موجود فيه أصلاً، فلا داعي لبطاقة الاقتراح.
+                  : _suggestion != null && !_inboxView
                       ? _suggestionCard(_suggestion!)
                       : _ready && _query.isEmpty && _showNudge
                           ? _nudgeCard()
