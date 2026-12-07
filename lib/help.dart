@@ -427,7 +427,7 @@ class HelpPage extends StatelessWidget {
                   child: Column(children: [
                     Row(children: [
                       const Text('Keepi',
-                          style: TextStyle(
+                          style: TextStyle(fontFamily: 'Tajawal', 
                               color: Colors.white,
                               fontSize: 11,
                               fontWeight: FontWeight.w800)),
@@ -551,7 +551,7 @@ class HelpPage extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const Text('Keepi',
-                    style: TextStyle(
+                    style: TextStyle(fontFamily: 'Tajawal', 
                         fontSize: 26,
                         fontWeight: FontWeight.w800,
                         color: Colors.white)),

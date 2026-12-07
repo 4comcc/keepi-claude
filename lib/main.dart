@@ -44,6 +44,9 @@ Future<void> main() async {
 }
 
 /// هوية كويك كيب: أخضر مائل للزمردي + كهرماني.
+/// خط الشعار (اسم Keepi فقط). بقية النصوص بخط النظام.
+const kBrandFont = 'Tajawal';
+
 class Brand {
   static const tealLight = Color(0xFF2BA58A);
   static const tealMid = Color(0xFF1E6F5C);
@@ -84,14 +87,14 @@ class QuickKeepApp extends StatelessWidget {
     );
     return ThemeData(
       useMaterial3: true,
-      fontFamily: 'Tajawal',
+      // خط النظام للواجهة والقراءة؛ Tajawal للشعار فقط (kBrandFont)
       colorScheme: scheme,
       scaffoldBackgroundColor: dark ? Brand.bgDark : Brand.bgLight,
       snackBarTheme: SnackBarThemeData(
         behavior: SnackBarBehavior.floating,
         backgroundColor: dark ? const Color(0xFF244036) : Brand.tealDarkest,
         contentTextStyle:
-            const TextStyle(fontFamily: 'Tajawal', color: Colors.white),
+            const TextStyle(color: Colors.white),
         actionTextColor: Brand.amber,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
       ),
@@ -2496,7 +2499,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                 children: [
                   Text('Keepi',
                       textDirection: TextDirection.ltr,
-                      style: TextStyle(
+                      style: TextStyle(fontFamily: kBrandFont, 
                           color: white,
                           fontSize: 21,
                           letterSpacing: 0.2,
