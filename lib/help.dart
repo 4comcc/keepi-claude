@@ -237,7 +237,10 @@ class HelpPage extends StatelessWidget {
                     const SizedBox(width: 10),
                     Expanded(
                       child: Text(tx(l.ar, l.en),
-                          style: const TextStyle(fontSize: 14, height: 1.5)),
+                          style: const TextStyle(
+                              fontFamily: 'NotoArabic',
+                              fontSize: 14,
+                              height: 1.55)),
                     ),
                   ],
                 ),
@@ -572,7 +575,10 @@ class HelpPage extends StatelessWidget {
                 Text(
                     tx('ذاكرتك المساعدة داخل الهاتف: احفظ أي نص أو رابط أو صورة أو فيديو بلمسة، دون أن تغادر التطبيق الذي تستخدمه، وتجده بسرعة وقت الحاجة.', 'Your helper memory inside your phone: save any text, link, image or video with one touch, without leaving the app you are using, and find it fast when you need it.'),
                     style: const TextStyle(
-                        fontSize: 14, height: 1.5, color: Colors.white)),
+                        fontFamily: 'NotoArabic',
+                        fontSize: 14,
+                        height: 1.55,
+                        color: Colors.white)),
               ],
             ),
           ),
@@ -610,7 +616,10 @@ class HelpPage extends StatelessWidget {
                   expandedCrossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(tx(f[2], f[3]),
-                        style: const TextStyle(fontSize: 13.5, height: 1.5)),
+                        style: const TextStyle(
+                            fontFamily: 'NotoArabic',
+                            fontSize: 13.5,
+                            height: 1.55)),
                   ],
                 ),
               ),
