@@ -160,11 +160,11 @@ E-posta zaten kayıtlı, giriş yapın
 Şifre çok kısa (en az 6 karakter)
 Önce e-postanızı onaylayın
 Bağlantı başarısız, internetinizi kontrol edin
-Tek dokunuşla, sonra dönmek istediğiniz her şeyi saklayın:
-Metinler ve önemli bilgiler.
-Faydalı bağlantılar ve siteler.
-Fotoğraflar ve ekran görüntüleri.
-Tekrar bakmaya değer bağlantılar ve videolar.
+Tek dokunuşla… sonra dönmek istediğiniz her şeyi saklayın!
+Metinler ve önemli bilgiler…
+Faydalı bağlantılar ve siteler…
+Fotoğraflar ve ekran görüntüleri…
+Gönderi bağlantıları ve videolar!
 Kullandığınız uygulamadan çıkmanıza gerek yok!
 Kaydetmek istediğinizi Keepi ile paylaşın ya da yüzen kaydet düğmesine dokunun; anında kaydedilir ve otomatik olarak uygun sekmeye ayrılır: metinler, bağlantılar, görseller ve videolar.
 Kaydettiğiniz şey… ihtiyaç duyduğunuzda elinizin altında!
@@ -186,7 +186,7 @@ Arama ve Ayarlar
 Kategoriler: metinler, bağlantılar, görseller, videolar
 Kaydettiğiniz kartlar, en yenisi önce
 Yapıştırıp kaydetmek için sarı düğme, eklemek için +
-Telefonunuz için yardımcı bir hafıza… önemli olan her şeyi saklamak için!
+Telefonunuzun içinde yardımcı bir hafıza… önemli her şeyi tek dokunuşla saklamak için!
 Daha fazla ayrıntı
 SSS
 Hatırlamak istediğiniz her şey için tek ve düzenli bir yer, ihtiyacınız olduğunda hazır.
@@ -213,13 +213,6 @@ Arama sonuçları: {n} (liste filtreli)
 öğe
 Bugün
 Dün
-Keepi telefonunuzdaki bir çekmece gibidir: sonra dönmek istediğiniz her şeyi, metinleri, bağlantıları, görselleri ve video bağlantılarını içine koyarsınız.
-Önemli şeyleri sohbetler, fotoğraflar ve ekran görüntüleri arasında kaybetmek yerine hepsini tek ve düzenli bir yerde bulursunuz.
-Tek dokunuşla kaydedin, saniyeler içinde bulun.
-Bir sohbette gönderilen bir dükkân numarası ya da adres.
-Dönmek istediğiniz bir tarif, makale ya da video.
-Bir fiş, kâğıt ya da önemli bir belgenin fotoğrafı.
-Bir Wi-Fi şifresi, sipariş numarası ya da toplantı bağlantısı.
 Sarı düğme: herhangi bir metni ya da bağlantıyı kopyalayın, Keepi'yi açıp sağ alttaki sarı düğmeye dokunun. Yanlışlıkla bastıysanız birkaç saniye Geri al görünür.
 Kayan düğme (en hızlısı): Ayarlar'dan açın, her uygulamanın üzerinde küçük bir balon belirir. Kopyalayın, balona dokunun; Keepi'yi açmadan kaydedilir.
 Paylaş: herhangi bir uygulamada Paylaş'a dokunup Keepi'yi seçin (görseller, bağlantılar, metinler ve videolar).
@@ -257,8 +250,6 @@ Koyu, açık ya da otomatik mod ve uygulama dili.
 Diller: Arapça, İngilizce, Fransızca, İspanyolca, Portekizce, Endonezce ve Türkçe.
 Yedek: verilerinizi panoya kopyalayın, istediğiniz yerde saklayın ve sonra geri yükleyin.
 Sürüm numarası Ayarlar'ın en altında görünür.
-Keepi nedir?
-Ne zaman işinize yarar?
 Kaydetmenin üç yolu
 Kaydettiklerimi nerede bulurum?
 Kayan düğme ayrıntılı

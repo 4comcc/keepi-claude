@@ -17,30 +17,6 @@ class _Sec {
 }
 
 const _secs = <_Sec>[
-  _Sec(Icons.lightbulb_rounded, 'ما هو Keepi؟', 'What is Keepi?', [
-    _Line('Keepi مثل «درج» في هاتفك: تضع فيه أي شيء تريد الرجوع إليه لاحقاً، من نصوص وروابط وصور وروابط فيديو.',
-        'Keepi is like a drawer in your phone: you put in anything you want to come back to later, such as texts, links, images and video links.',
-        Icons.inventory_2_outlined),
-    _Line('بدلاً من أن تضيع الأشياء المهمة بين المحادثات والصور ولقطات الشاشة، تجدها كلها في مكان واحد منظّم.',
-        'Instead of losing important things among chats, photos and screenshots, you find them all in one organized place.',
-        Icons.all_inbox_rounded),
-    _Line('الحفظ بلمسة واحدة، والعثور في ثوانٍ.',
-        'Save with one touch, find it in seconds.', Icons.bolt_rounded),
-  ]),
-  _Sec(Icons.tips_and_updates_outlined, 'متى تحتاجه؟', 'When do you need it?', [
-    _Line('رقم محل أو عنوان وصلك في محادثة.',
-        'A shop number or an address someone sent you in a chat.',
-        Icons.phone_outlined),
-    _Line('وصفة أو مقال أو فيديو تريد الرجوع إليه.',
-        'A recipe, an article or a video you want to come back to.',
-        Icons.menu_book_outlined),
-    _Line('صورة إيصال أو ورقة أو مستند مهم.',
-        'A photo of a receipt, a paper or an important document.',
-        Icons.receipt_long_outlined),
-    _Line('كود الواي فاي أو رقم طلب أو رابط اجتماع.',
-        'A Wi-Fi password, an order number or a meeting link.',
-        Icons.wifi_rounded),
-  ]),
   _Sec(Icons.bookmark_add_rounded, 'ثلاث طرق للحفظ', 'Three ways to save', [
     _Line('الزر الأصفر: انسخ أي نص أو رابط، ثم افتح Keepi واضغط الزر الأصفر أسفل يمين الشاشة. ويظهر «تراجع» لثوانٍ إن ضغطته بالخطأ.',
         'The yellow button: copy any text or link, then open Keepi and tap the yellow button at the bottom right. Undo appears for a few seconds if it was a mistake.',
@@ -370,15 +346,15 @@ class HelpPage extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-              tx('بلمسة واحدة، احتفظ بكل ما تريد العودة إليه لاحقًا:', 'With one touch, keep everything you want to come back to later:'),
+              tx('بلمسة واحدة.. احتفظ بكل ما تريد العودة إليه لاحقا!', 'With one touch... keep everything you want to come back to later!'),
               style: const TextStyle(
                   fontSize: 15, fontWeight: FontWeight.w800, height: 1.4)),
           const SizedBox(height: 8),
           for (final t in [
-            tx('نصوص ومعلومات مهمة.', 'Texts and important information.'),
-            tx('روابط ومواقع مفيدة.', 'Useful links and websites.'),
-            tx('صور ولقطات شاشة.', 'Photos and screenshots.'),
-            tx('روابط ومقاطع فيديو تستحق الرجوع إليها.', 'Links and videos worth coming back to.'),
+            tx('نصوص ومعلومات مهمة..', 'Texts and important information...'),
+            tx('روابط ومواقع مفيدة..', 'Useful links and websites...'),
+            tx('صور ولقطات شاشة..', 'Photos and screenshots...'),
+            tx('روابط منشورات ومقاطع فيديو!', 'Links to posts and videos!'),
           ])
             Padding(
               padding: const EdgeInsets.only(bottom: 4),
@@ -627,7 +603,7 @@ class HelpPage extends StatelessWidget {
                         color: Colors.white)),
                 const SizedBox(height: 2),
                 Text(
-                    tx('ذاكرة مساعدة لهاتفك.. لحفظ كل ما يهمك!', 'A helper memory for your phone... to keep everything that matters!'),
+                    tx('ذاكرة مساعدة داخل هاتفك.. لحفظ كل ما يهمك بلمسة واحدة!', 'A helper memory inside your phone... to keep everything that matters with one touch!'),
                     style: const TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.w700,
@@ -644,16 +620,16 @@ class HelpPage extends StatelessWidget {
           ),
           about,
           steps,
-          for (final s in _secs.take(3)) secCard(s),
+          for (final s in _secs.take(1)) secCard(s),
           map,
-          secCard(_secs[3]),
+          secCard(_secs[1]),
           Padding(
             padding: const EdgeInsets.fromLTRB(18, 6, 18, 8),
             child: Text(tx('المزيد من التفاصيل', 'More details'),
                 style: const TextStyle(
                     fontSize: 16.5, fontWeight: FontWeight.w800)),
           ),
-          for (final s in _secs.skip(4)) folded(s),
+          for (final s in _secs.skip(2)) folded(s),
           Padding(
             padding: const EdgeInsets.fromLTRB(18, 8, 18, 8),
             child: Text(tx('أسئلة شائعة', 'FAQ'),

@@ -160,11 +160,11 @@ Email already registered, sign in
 Password too short (6+ characters)
 Confirm your email first
 Connection failed, check your internet
-With one touch, keep everything you want to come back to later:
-Texts and important information.
-Useful links and websites.
-Photos and screenshots.
-Links and videos worth coming back to.
+With one touch... keep everything you want to come back to later!
+Texts and important information...
+Useful links and websites...
+Photos and screenshots...
+Links to posts and videos!
 No need to leave the app you are using!
 Share what you want to save with Keepi, or tap the floating save button, and it is saved at once and sorted automatically into the right tab: texts, links, images and video.
 What you save... you find when you need it!
@@ -186,7 +186,7 @@ Search and Settings
 Categories: texts, links, images, videos
 Your saved cards, newest first
 Yellow button to paste and save, + to add
-A helper memory for your phone... to keep everything that matters!
+A helper memory inside your phone... to keep everything that matters with one touch!
 More details
 FAQ
 One organized place for everything you want to remember, ready when you need it.
@@ -213,13 +213,6 @@ Search results: {n} (list is filtered)
 items
 Today
 Yesterday
-Keepi is like a drawer in your phone: you put in anything you want to come back to later, such as texts, links, images and video links.
-Instead of losing important things among chats, photos and screenshots, you find them all in one organized place.
-Save with one touch, find it in seconds.
-A shop number or an address someone sent you in a chat.
-A recipe, an article or a video you want to come back to.
-A photo of a receipt, a paper or an important document.
-A Wi-Fi password, an order number or a meeting link.
 The yellow button: copy any text or link, then open Keepi and tap the yellow button at the bottom right. Undo appears for a few seconds if it was a mistake.
 The floating button (fastest): turn it on in Settings and a small bubble appears over any app. Copy, then tap it, and it is saved without opening Keepi.
 Share: in any app tap Share and choose Keepi (images, links, text and videos).
@@ -257,8 +250,6 @@ Dark, light or automatic mode, and the app language.
 Languages: Arabic, English, French, Spanish, Portuguese, Indonesian and Turkish.
 Backup: copy your data to the clipboard, keep it anywhere, and restore it later.
 The version number is shown at the bottom of Settings.
-What is Keepi?
-When do you need it?
 Three ways to save
 Where do I find what I saved?
 The floating button in detail

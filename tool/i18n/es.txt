@@ -160,11 +160,11 @@ El correo ya está registrado, inicia sesión
 Contraseña demasiado corta (mín. 6 caracteres)
 Confirma primero tu correo
 Error de conexión, revisa tu internet
-Con un solo toque, guarda todo lo que quieras recuperar más tarde:
-Textos e información importante.
-Enlaces y sitios útiles.
-Fotos y capturas de pantalla.
-Enlaces y vídeos que merece la pena volver a ver.
+Con un solo toque… ¡guarda todo lo que quieras recuperar más tarde!
+Textos e información importante…
+Enlaces y sitios útiles…
+Fotos y capturas de pantalla…
+¡Enlaces de publicaciones y vídeos!
 ¡No hace falta salir de la aplicación que estás usando!
 Comparte lo que quieras guardar con Keepi, o toca el botón flotante, y se guarda al instante y se clasifica automáticamente en la pestaña adecuada: textos, enlaces, imágenes y vídeo.
 Lo que guardas… lo encuentras cuando lo necesitas.
@@ -186,7 +186,7 @@ Búsqueda y Ajustes
 Categorías: textos, enlaces, imágenes, videos
 Tus tarjetas guardadas, lo más reciente primero
 Botón amarillo para pegar y guardar, + para añadir
-Una memoria de apoyo para tu teléfono… para guardar todo lo que te importa.
+Una memoria de apoyo dentro de tu teléfono… para guardar todo lo que te importa con un solo toque.
 Más detalles
 Preguntas frecuentes
 Un solo lugar organizado para todo lo que quieres recordar, listo cuando lo necesites.
@@ -213,13 +213,6 @@ Resultados: {n} (lista filtrada)
 elementos
 Hoy
 Ayer
-Keepi es como un cajón en tu teléfono: guardas en él todo lo que quieras recuperar después, como textos, enlaces, imágenes y enlaces de video.
-En lugar de perder lo importante entre chats, fotos y capturas de pantalla, lo encuentras todo en un solo lugar organizado.
-Guarda con un toque, encuéntralo en segundos.
-El número de una tienda o una dirección que te enviaron en un chat.
-Una receta, un artículo o un video al que quieres volver.
-La foto de un recibo, un papel o un documento importante.
-Una contraseña de Wi-Fi, un número de pedido o un enlace de reunión.
 El botón amarillo: copia cualquier texto o enlace, abre Keepi y toca el botón amarillo abajo a la derecha. Deshacer aparece unos segundos si fue un error.
 El botón flotante (el más rápido): actívalo en Ajustes y aparece una pequeña burbuja sobre cualquier app. Copia, tócala y se guarda sin abrir Keepi.
 Compartir: en cualquier app toca Compartir y elige Keepi (imágenes, enlaces, textos y videos).
@@ -257,8 +250,6 @@ Modo oscuro, claro o automático, y el idioma de la app.
 Idiomas: árabe, inglés, francés, español, portugués, indonesio y turco.
 Copia de seguridad: copia tus datos al portapapeles, guárdalos donde quieras y restáuralos después.
 El número de versión aparece al final de Ajustes.
-¿Qué es Keepi?
-¿Cuándo lo necesitas?
 Tres formas de guardar
 ¿Dónde encuentro lo que guardé?
 El botón flotante en detalle

@@ -160,11 +160,11 @@ E-mail déjà enregistré, connectez-vous
 Mot de passe trop court (6 caractères min.)
 Confirmez d'abord votre e-mail
 Échec de connexion, vérifiez votre internet
-D’une seule touche, gardez tout ce que vous voulez retrouver plus tard :
-Textes et informations importantes.
-Liens et sites utiles.
-Photos et captures d’écran.
-Liens et vidéos à revoir.
+D’une seule touche… gardez tout ce que vous voulez retrouver plus tard !
+Textes et informations importantes…
+Liens et sites utiles…
+Photos et captures d’écran…
+Liens de publications et vidéos !
 Inutile de quitter l’application que vous utilisez !
 Partagez ce que vous voulez enregistrer avec Keepi, ou touchez le bouton flottant : c’est enregistré aussitôt et classé automatiquement dans le bon onglet : textes, liens, images et vidéos.
 Ce que vous enregistrez… vous le retrouvez quand vous en avez besoin !
@@ -186,7 +186,7 @@ Recherche et Paramètres
 Catégories : textes, liens, images, vidéos
 Vos cartes enregistrées, les plus récentes d'abord
 Bouton jaune pour coller et enregistrer, + pour ajouter
-Une mémoire d’appoint pour votre téléphone… pour garder tout ce qui compte !
+Une mémoire d’appoint dans votre téléphone… pour garder tout ce qui compte d’une seule touche !
 Plus de détails
 FAQ
 Un seul endroit organisé pour tout ce que vous voulez retenir, prêt quand vous en avez besoin.
@@ -213,13 +213,6 @@ Résultats : {n} (liste filtrée)
 éléments
 Aujourd'hui
 Hier
-Keepi est comme un tiroir dans votre téléphone : vous y mettez tout ce que vous voulez retrouver plus tard, textes, liens, images et liens vidéo.
-Au lieu de perdre les choses importantes entre discussions, photos et captures d'écran, vous les retrouvez toutes en un seul endroit organisé.
-Enregistrez d'une touche, retrouvez en quelques secondes.
-Le numéro d'un magasin ou une adresse reçus dans une discussion.
-Une recette, un article ou une vidéo à retrouver plus tard.
-La photo d'un reçu, d'un papier ou d'un document important.
-Un mot de passe Wi-Fi, un numéro de commande ou un lien de réunion.
 Le bouton jaune : copiez un texte ou un lien, puis ouvrez Keepi et touchez le bouton jaune en bas à droite. Annuler s'affiche quelques secondes en cas d'erreur.
 Le bouton flottant (le plus rapide) : activez-le dans les Paramètres et une petite bulle apparaît par-dessus toutes les applis. Copiez, touchez-la, et c'est enregistré sans ouvrir Keepi.
 Partager : dans n'importe quelle appli, touchez Partager et choisissez Keepi (images, liens, textes et vidéos).
@@ -257,8 +250,6 @@ Mode sombre, clair ou automatique, et la langue de l'appli.
 Langues : arabe, anglais, français, espagnol, portugais, indonésien et turc.
 Sauvegarde : copiez vos données dans le presse-papiers, gardez-les où vous voulez et restaurez-les plus tard.
 Le numéro de version s'affiche en bas des Paramètres.
-Qu'est-ce que Keepi ?
-Quand en avez-vous besoin ?
 Trois façons d'enregistrer
 Où retrouver ce que j'ai enregistré ?
 Le bouton flottant en détail

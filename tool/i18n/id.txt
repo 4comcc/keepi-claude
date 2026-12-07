@@ -160,11 +160,11 @@ Email sudah terdaftar, silakan masuk
 Kata sandi terlalu pendek (min. 6 karakter)
 Konfirmasikan email Anda dulu
 Koneksi gagal, periksa internet Anda
-Dengan satu sentuhan, simpan semua yang ingin Anda buka lagi nanti:
-Teks dan informasi penting.
-Tautan dan situs yang berguna.
-Foto dan tangkapan layar.
-Tautan dan video yang layak dilihat lagi.
+Dengan satu sentuhan… simpan semua yang ingin Anda buka lagi nanti!
+Teks dan informasi penting…
+Tautan dan situs yang berguna…
+Foto dan tangkapan layar…
+Tautan postingan dan video!
 Tak perlu keluar dari aplikasi yang sedang Anda pakai!
 Bagikan apa yang ingin disimpan ke Keepi, atau sentuh tombol simpan melayang, lalu langsung tersimpan dan otomatis dikelompokkan ke tab yang sesuai: teks, tautan, gambar, dan video.
 Yang Anda simpan… ada saat Anda membutuhkannya!
@@ -186,7 +186,7 @@ Pencarian dan Setelan
 Kategori: teks, tautan, gambar, video
 Kartu tersimpan Anda, terbaru lebih dulu
 Tombol kuning untuk tempel dan simpan, + untuk menambah
-Memori pendamping untuk ponsel Anda… untuk menyimpan semua yang penting!
+Memori pendamping di dalam ponsel Anda… untuk menyimpan semua yang penting dengan satu sentuhan!
 Detail lainnya
 Tanya jawab
 Satu tempat rapi untuk semua yang ingin Anda ingat, siap saat dibutuhkan.
@@ -213,13 +213,6 @@ Hasil pencarian: {n} (daftar difilter)
 item
 Hari ini
 Kemarin
-Keepi seperti laci di ponsel Anda: Anda menaruh apa saja yang ingin dibuka lagi nanti, seperti teks, tautan, gambar, dan tautan video.
-Daripada hal penting hilang di antara obrolan, foto, dan tangkapan layar, Anda menemukan semuanya di satu tempat yang rapi.
-Simpan dengan satu sentuhan, temukan dalam hitungan detik.
-Nomor toko atau alamat yang dikirim seseorang di obrolan.
-Resep, artikel, atau video yang ingin Anda buka lagi.
-Foto struk, kertas, atau dokumen penting.
-Kata sandi Wi-Fi, nomor pesanan, atau tautan rapat.
 Tombol kuning: salin teks atau tautan apa pun, lalu buka Keepi dan ketuk tombol kuning di kanan bawah. Urungkan muncul beberapa detik jika tidak sengaja.
 Tombol mengambang (paling cepat): aktifkan di Setelan dan gelembung kecil muncul di atas aplikasi apa pun. Salin, lalu sentuh, dan tersimpan tanpa membuka Keepi.
 Bagikan: di aplikasi mana pun ketuk Bagikan lalu pilih Keepi (gambar, tautan, teks, dan video).
@@ -257,8 +250,6 @@ Mode gelap, terang, atau otomatis, dan bahasa aplikasi.
 Bahasa: Arab, Inggris, Prancis, Spanyol, Portugis, Indonesia, dan Turki.
 Cadangan: salin data Anda ke papan klip, simpan di mana saja, dan pulihkan nanti.
 Nomor versi ditampilkan di bagian bawah Setelan.
-Apa itu Keepi?
-Kapan Anda membutuhkannya?
 Tiga cara menyimpan
 Di mana saya menemukan yang saya simpan?
 Tombol mengambang secara detail

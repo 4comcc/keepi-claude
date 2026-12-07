@@ -160,11 +160,11 @@ E-mail já cadastrado, entre
 Senha muito curta (mín. 6 caracteres)
 Confirme seu e-mail primeiro
 Falha na conexão, verifique sua internet
-Com um só toque, guarde tudo o que quiser rever mais tarde:
-Textos e informações importantes.
-Links e sites úteis.
-Fotos e capturas de tela.
-Links e vídeos que valem a pena rever.
+Com um só toque… guarde tudo o que quiser rever mais tarde!
+Textos e informações importantes…
+Links e sites úteis…
+Fotos e capturas de tela…
+Links de publicações e vídeos!
 Não é preciso sair do aplicativo que você está usando!
 Compartilhe o que quiser guardar com o Keepi, ou toque no botão flutuante, e tudo é salvo na hora e organizado automaticamente na aba certa: textos, links, imagens e vídeos.
 O que você guarda… você encontra quando precisar!
@@ -186,7 +186,7 @@ Pesquisa e Configurações
 Categorias: textos, links, imagens, vídeos
 Seus cartões salvos, os mais recentes primeiro
 Botão amarelo para colar e salvar, + para adicionar
-Uma memória de apoio para o seu celular… para guardar tudo o que importa!
+Uma memória de apoio dentro do seu celular… para guardar tudo o que importa com um só toque!
 Mais detalhes
 Perguntas frequentes
 Um só lugar organizado para tudo o que você quer lembrar, pronto quando precisar.
@@ -213,13 +213,6 @@ Resultados: {n} (lista filtrada)
 itens
 Hoje
 Ontem
-O Keepi é como uma gaveta no seu celular: você guarda nela tudo o que quer encontrar depois, como textos, links, imagens e links de vídeo.
-Em vez de perder coisas importantes entre conversas, fotos e capturas de tela, você encontra tudo em um só lugar organizado.
-Salve com um toque, encontre em segundos.
-O número de uma loja ou um endereço que mandaram numa conversa.
-Uma receita, um artigo ou um vídeo que você quer rever.
-A foto de um recibo, um papel ou um documento importante.
-Uma senha de Wi-Fi, um número de pedido ou um link de reunião.
 O botão amarelo: copie qualquer texto ou link, abra o Keepi e toque no botão amarelo no canto inferior direito. Desfazer aparece por alguns segundos se foi engano.
 O botão flutuante (o mais rápido): ative nas Configurações e uma pequena bolha aparece sobre qualquer app. Copie, toque nela e pronto, salvo sem abrir o Keepi.
 Compartilhar: em qualquer app toque em Compartilhar e escolha o Keepi (imagens, links, textos e vídeos).
@@ -257,8 +250,6 @@ Modo escuro, claro ou automático, e o idioma do app.
 Idiomas: árabe, inglês, francês, espanhol, português, indonésio e turco.
 Backup: copie seus dados para a área de transferência, guarde onde quiser e restaure depois.
 O número da versão aparece no fim das Configurações.
-O que é o Keepi?
-Quando você precisa dele?
 Três formas de salvar
 Onde encontro o que salvei?
 O botão flutuante em detalhe
