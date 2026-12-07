@@ -160,6 +160,21 @@ Email already registered, sign in
 Password too short (6+ characters)
 Confirm your email first
 Connection failed, check your internet
+With one touch, keep everything you want to come back to later:
+Texts and important information.
+Useful links and websites.
+Photos and screenshots.
+Links and videos worth coming back to.
+No need to leave the app you are using!
+Share what you want to save with Keepi, or tap the floating save button, and it is saved at once and sorted automatically into the right tab: texts, links, images and video.
+What you save... you find when you need it!
+Instant search, categories, folders, tags, favorites and pinning, so you reach what you are looking for easily and fast.
+What you save is yours!
+Keep a backup of your texts and links, and restore it whenever you like, easily!
+Your privacy comes first!
+Use Keepi without an account and without internet. Your images stay on your phone, and sync between your devices and the web version is optional.
+🌍 Available in seven languages.
+Keepi... never lose anything that matters!
 Start in 3 steps
 text or a link in any app
 Tap the button
@@ -171,7 +186,7 @@ Search and Settings
 Categories: texts, links, images, videos
 Your saved cards, newest first
 Yellow button to paste and save, + to add
-Your helper memory inside your phone: save any text, link, image or video with one touch, without leaving the app you are using, and find it fast when you need it.
+A helper memory for your phone... to keep everything that matters!
 More details
 FAQ
 One organized place for everything you want to remember, ready when you need it.

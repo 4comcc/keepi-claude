@@ -160,6 +160,21 @@ El correo ya está registrado, inicia sesión
 Contraseña demasiado corta (mín. 6 caracteres)
 Confirma primero tu correo
 Error de conexión, revisa tu internet
+Con un solo toque, guarda todo lo que quieras recuperar más tarde:
+Textos e información importante.
+Enlaces y sitios útiles.
+Fotos y capturas de pantalla.
+Enlaces y vídeos que merece la pena volver a ver.
+¡No hace falta salir de la aplicación que estás usando!
+Comparte lo que quieras guardar con Keepi, o toca el botón flotante, y se guarda al instante y se clasifica automáticamente en la pestaña adecuada: textos, enlaces, imágenes y vídeo.
+Lo que guardas… lo encuentras cuando lo necesitas.
+Búsqueda instantánea, categorías, carpetas, etiquetas, favoritos y fijado, para llegar fácilmente y rápido a lo que buscas.
+¡Lo que guardas es tuyo!
+Conserva una copia de seguridad de tus textos y enlaces, y restáurala cuando quieras, con total facilidad.
+¡Tu privacidad es lo primero!
+Usa Keepi sin cuenta y sin internet. Tus imágenes se quedan en tu teléfono, y la sincronización entre tus dispositivos y la versión web es opcional.
+🌍 Disponible en siete idiomas.
+Keepi… no pierdas nada de lo que te importa.
 Empieza en 3 pasos
 un texto o enlace en cualquier app
 Toca el botón
@@ -171,7 +186,7 @@ Búsqueda y Ajustes
 Categorías: textos, enlaces, imágenes, videos
 Tus tarjetas guardadas, lo más reciente primero
 Botón amarillo para pegar y guardar, + para añadir
-Tu memoria de apoyo en el teléfono: guarda cualquier texto, enlace, imagen o video con un toque, sin salir de la app que estás usando, y encuéntralo rápido cuando lo necesites.
+Una memoria de apoyo para tu teléfono… para guardar todo lo que te importa.
 Más detalles
 Preguntas frecuentes
 Un solo lugar organizado para todo lo que quieres recordar, listo cuando lo necesites.

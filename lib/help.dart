@@ -348,6 +348,76 @@ class HelpPage extends StatelessWidget {
               color: cs.primary.withValues(alpha: 0.6),
               textDirection: Directionality.of(context)),
         );
+    Widget aboutBlock(String title, String body) => Padding(
+          padding: const EdgeInsets.only(top: 12),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(title,
+                  style: const TextStyle(
+                      fontSize: 15, fontWeight: FontWeight.w800, height: 1.4)),
+              const SizedBox(height: 3),
+              Text(body, style: const TextStyle(fontSize: 14, height: 1.55)),
+            ],
+          ),
+        );
+    final about = Container(
+      margin: const EdgeInsets.fromLTRB(14, 0, 14, 12),
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+          color: card, borderRadius: BorderRadius.circular(20)),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+              tx('بلمسة واحدة، احتفظ بكل ما تريد العودة إليه لاحقًا:', 'With one touch, keep everything you want to come back to later:'),
+              style: const TextStyle(
+                  fontSize: 15, fontWeight: FontWeight.w800, height: 1.4)),
+          const SizedBox(height: 8),
+          for (final t in [
+            tx('نصوص ومعلومات مهمة.', 'Texts and important information.'),
+            tx('روابط ومواقع مفيدة.', 'Useful links and websites.'),
+            tx('صور ولقطات شاشة.', 'Photos and screenshots.'),
+            tx('روابط ومقاطع فيديو تستحق الرجوع إليها.', 'Links and videos worth coming back to.'),
+          ])
+            Padding(
+              padding: const EdgeInsets.only(bottom: 4),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Icon(Icons.check_circle_rounded,
+                      size: 18, color: cs.primary),
+                  const SizedBox(width: 8),
+                  Expanded(
+                      child: Text(t,
+                          style: const TextStyle(fontSize: 14, height: 1.5))),
+                ],
+              ),
+            ),
+          aboutBlock(
+              tx('لا حاجة إلى مغادرة التطبيق الذي تستخدمه!', 'No need to leave the app you are using!'),
+              tx('شارك ما تريد حفظه مع Keepi، أو المس زر الحفظ العائم، ليُحفظ فورًا ويُصنَّف تلقائيًا في تبويبه المناسب: نصوص، روابط، صور، وفيديو.', 'Share what you want to save with Keepi, or tap the floating save button, and it is saved at once and sorted automatically into the right tab: texts, links, images and video.')),
+          aboutBlock(
+              tx('ما تحفظه.. تجده وقتما تحتاج إليه!', 'What you save... you find when you need it!'),
+              tx('بحث فوري، وتصنيفات، ومجلدات، ووسوم، ومفضلة، وتثبيت؛ لتصل إلى ما تبحث عنه بسهولة وسرعة.', 'Instant search, categories, folders, tags, favorites and pinning, so you reach what you are looking for easily and fast.')),
+          aboutBlock(
+              tx('محفوظاتك ملكك!', 'What you save is yours!'),
+              tx('احتفظ بنسخة احتياطية من نصوصك وروابطك، واستعدها متى شئت بكل سهولة!', 'Keep a backup of your texts and links, and restore it whenever you like, easily!')),
+          aboutBlock(
+              tx('خصوصيتك أولًا!', 'Your privacy comes first!'),
+              tx('استخدم Keepi دون حساب ودون إنترنت. تبقى صورك على هاتفك، والمزامنة بين أجهزتك ونسخة الويب متاحتان اختياريًا.', 'Use Keepi without an account and without internet. Your images stay on your phone, and sync between your devices and the web version is optional.')),
+          const SizedBox(height: 12),
+          Text(tx('🌍 متاح بسبع لغات.', '🌍 Available in seven languages.'),
+              style: const TextStyle(fontSize: 14)),
+          const SizedBox(height: 6),
+          Text(tx('Keepi.. لا تفقد شيئًا يهمك!', 'Keepi... never lose anything that matters!'),
+              style: TextStyle(
+                  fontSize: 15,
+                  fontWeight: FontWeight.w800,
+                  color: cs.primary)),
+        ],
+      ),
+    );
     final steps = Container(
       margin: const EdgeInsets.fromLTRB(14, 0, 14, 12),
       padding: const EdgeInsets.fromLTRB(10, 16, 10, 14),
@@ -557,25 +627,22 @@ class HelpPage extends StatelessWidget {
                         color: Colors.white)),
                 const SizedBox(height: 2),
                 Text(
-                    tx('احفظ كل شيء بلمسة واحدة!', 'Save anything with one touch!'),
+                    tx('ذاكرة مساعدة لهاتفك.. لحفظ كل ما يهمك!', 'A helper memory for your phone... to keep everything that matters!'),
                     style: const TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.w700,
+                        height: 1.4,
                         color: Color(0xFFFFB703))),
-                const SizedBox(height: 2),
+                const SizedBox(height: 4),
                 const Text('Save it. Keep it. Find it.',
                     style: TextStyle(
                         fontSize: 13,
                         fontStyle: FontStyle.italic,
                         color: Colors.white70)),
-                const SizedBox(height: 10),
-                Text(
-                    tx('ذاكرتك المساعدة داخل الهاتف: احفظ أي نص أو رابط أو صورة أو فيديو بلمسة، دون أن تغادر التطبيق الذي تستخدمه، وتجده بسرعة وقت الحاجة.', 'Your helper memory inside your phone: save any text, link, image or video with one touch, without leaving the app you are using, and find it fast when you need it.'),
-                    style: const TextStyle(
-                        fontSize: 14, height: 1.5, color: Colors.white)),
               ],
             ),
           ),
+          about,
           steps,
           for (final s in _secs.take(3)) secCard(s),
           map,

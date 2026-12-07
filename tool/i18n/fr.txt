@@ -160,6 +160,21 @@ E-mail déjà enregistré, connectez-vous
 Mot de passe trop court (6 caractères min.)
 Confirmez d'abord votre e-mail
 Échec de connexion, vérifiez votre internet
+D’une seule touche, gardez tout ce que vous voulez retrouver plus tard :
+Textes et informations importantes.
+Liens et sites utiles.
+Photos et captures d’écran.
+Liens et vidéos à revoir.
+Inutile de quitter l’application que vous utilisez !
+Partagez ce que vous voulez enregistrer avec Keepi, ou touchez le bouton flottant : c’est enregistré aussitôt et classé automatiquement dans le bon onglet : textes, liens, images et vidéos.
+Ce que vous enregistrez… vous le retrouvez quand vous en avez besoin !
+Recherche instantanée, catégories, dossiers, étiquettes, favoris et épinglage, pour trouver facilement et vite ce que vous cherchez.
+Vos enregistrements vous appartiennent !
+Gardez une sauvegarde de vos textes et de vos liens, et restaurez-la quand vous voulez, en toute simplicité !
+Votre vie privée d’abord !
+Utilisez Keepi sans compte et sans internet. Vos images restent sur votre téléphone, et la synchronisation entre vos appareils et la version web est facultative.
+🌍 Disponible en sept langues.
+Keepi… ne perdez rien de ce qui compte !
 Commencez en 3 étapes
 un texte ou un lien dans n'importe quelle appli
 Touchez le bouton
@@ -171,7 +186,7 @@ Recherche et Paramètres
 Catégories : textes, liens, images, vidéos
 Vos cartes enregistrées, les plus récentes d'abord
 Bouton jaune pour coller et enregistrer, + pour ajouter
-Votre mémoire d'appoint dans votre téléphone : enregistrez n'importe quel texte, lien, image ou vidéo d'une seule touche, sans quitter l'appli que vous utilisez, et retrouvez-le vite quand vous en avez besoin.
+Une mémoire d’appoint pour votre téléphone… pour garder tout ce qui compte !
 Plus de détails
 FAQ
 Un seul endroit organisé pour tout ce que vous voulez retenir, prêt quand vous en avez besoin.

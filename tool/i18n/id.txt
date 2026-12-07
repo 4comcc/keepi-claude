@@ -160,6 +160,21 @@ Email sudah terdaftar, silakan masuk
 Kata sandi terlalu pendek (min. 6 karakter)
 Konfirmasikan email Anda dulu
 Koneksi gagal, periksa internet Anda
+Dengan satu sentuhan, simpan semua yang ingin Anda buka lagi nanti:
+Teks dan informasi penting.
+Tautan dan situs yang berguna.
+Foto dan tangkapan layar.
+Tautan dan video yang layak dilihat lagi.
+Tak perlu keluar dari aplikasi yang sedang Anda pakai!
+Bagikan apa yang ingin disimpan ke Keepi, atau sentuh tombol simpan melayang, lalu langsung tersimpan dan otomatis dikelompokkan ke tab yang sesuai: teks, tautan, gambar, dan video.
+Yang Anda simpan… ada saat Anda membutuhkannya!
+Pencarian instan, kategori, folder, tag, favorit, dan sematan, agar Anda menemukan yang dicari dengan mudah dan cepat.
+Simpanan Anda adalah milik Anda!
+Simpan cadangan teks dan tautan Anda, dan pulihkan kapan saja dengan mudah!
+Privasi Anda nomor satu!
+Gunakan Keepi tanpa akun dan tanpa internet. Gambar Anda tetap di ponsel, dan sinkronisasi antar perangkat serta versi web bersifat opsional.
+🌍 Tersedia dalam tujuh bahasa.
+Keepi… jangan kehilangan apa pun yang penting!
 Mulai dalam 3 langkah
 teks atau tautan di aplikasi mana pun
 Ketuk tombolnya
@@ -171,7 +186,7 @@ Pencarian dan Setelan
 Kategori: teks, tautan, gambar, video
 Kartu tersimpan Anda, terbaru lebih dulu
 Tombol kuning untuk tempel dan simpan, + untuk menambah
-Memori pembantu di ponsel Anda: simpan teks, tautan, gambar, atau video apa pun dengan satu sentuhan, tanpa meninggalkan aplikasi yang sedang dipakai, dan temukan dengan cepat saat dibutuhkan.
+Memori pendamping untuk ponsel Anda… untuk menyimpan semua yang penting!
 Detail lainnya
 Tanya jawab
 Satu tempat rapi untuk semua yang ingin Anda ingat, siap saat dibutuhkan.
