@@ -54,8 +54,7 @@ class TextViewPage extends StatelessWidget {
             child: SelectableText(
               text,
               textDirection: dir,
-              style: const TextStyle(
-                  fontFamily: 'NotoArabic', fontSize: 16.5, height: 1.75),
+              style: const TextStyle(fontSize: 17, height: 1.7),
             ),
           ),
         ),

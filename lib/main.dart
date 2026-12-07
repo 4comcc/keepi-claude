@@ -44,10 +44,6 @@ Future<void> main() async {
 }
 
 /// هوية كويك كيب: أخضر مائل للزمردي + كهرماني.
-/// خط القراءة للنصوص الطويلة (محتوى البطاقات، عرض النص، المساعدة).
-/// Tajawal يبقى للعناوين والأزرار والشعار.
-const kReadFont = 'NotoArabic';
-
 class Brand {
   static const tealLight = Color(0xFF2BA58A);
   static const tealMid = Color(0xFF1E6F5C);
@@ -2973,8 +2969,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
               Text(cap,
                   maxLines: 4,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                      fontFamily: kReadFont, fontSize: 15, height: 1.5)),
+                  style: const TextStyle(fontSize: 15.5, height: 1.45)),
             if (cap.isNotEmpty) const SizedBox(height: 6),
             Row(children: [
               Icon(Icons.play_circle_fill_rounded, size: 18, color: accent),
@@ -3038,8 +3033,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
           it.content,
           maxLines: 7,
           overflow: TextOverflow.ellipsis,
-          style: const TextStyle(
-              fontFamily: kReadFont, fontSize: 15, height: 1.6),
+          style: const TextStyle(fontSize: 15.5, height: 1.55),
         );
     }
 
