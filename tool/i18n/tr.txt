@@ -160,7 +160,19 @@ E-posta zaten kayıtlı, giriş yapın
 Şifre çok kısa (en az 6 karakter)
 Önce e-postanızı onaylayın
 Bağlantı başarısız, internetinizi kontrol edin
+3 adımda başlayın
+herhangi bir uygulamada metin ya da bağlantı
+Düğmeye dokunun
+sarı ya da kayan
+Burada bulun
+ana ekranda
+Ana ekran haritası
+Arama ve Ayarlar
+Kategoriler: metinler, bağlantılar, görseller, videolar
+Kaydettiğiniz kartlar, en yenisi önce
+Yapıştırıp kaydetmek için sarı düğme, eklemek için +
 Telefonunuzdaki yardımcı hafızanız: herhangi bir metni, bağlantıyı, görseli ya da videoyu kullandığınız uygulamadan çıkmadan tek dokunuşla kaydedin, ihtiyacınız olduğunda hızla bulun.
+Daha fazla ayrıntı
 SSS
 Hatırlamak istediğiniz her şey için tek ve düzenli bir yer, ihtiyacınız olduğunda hazır.
 Video bağlantıları

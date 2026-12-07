@@ -220,6 +220,59 @@ class HelpPage extends StatelessWidget {
         ? Colors.white.withValues(alpha: 0.06)
         : cs.primary.withValues(alpha: 0.06);
 
+    Widget lines(_Sec s) => Column(
+          children: [
+            for (final l in s.lines)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.only(top: 1),
+                      child: Icon(l.icon ?? Icons.circle,
+                          size: l.icon == null ? 6 : 19,
+                          color: cs.primary.withValues(alpha: 0.85)),
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text(tx(l.ar, l.en),
+                          style: const TextStyle(fontSize: 14, height: 1.5)),
+                    ),
+                  ],
+                ),
+              ),
+          ],
+        );
+
+    Widget secIcon(IconData i) => Container(
+          width: 34,
+          height: 34,
+          decoration: BoxDecoration(
+              color: cs.primary.withValues(alpha: 0.15),
+              shape: BoxShape.circle),
+          child: Icon(i, size: 19, color: cs.primary),
+        );
+
+    // الأقسام الأساسية مفتوحة، والتفاصيل مطوية حتى لا تكون الصفحة جداراً من النص.
+    Widget folded(_Sec s) => Container(
+          margin: const EdgeInsets.fromLTRB(14, 0, 14, 8),
+          decoration: BoxDecoration(
+              color: card, borderRadius: BorderRadius.circular(18)),
+          child: Theme(
+            data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
+            child: ExpansionTile(
+              shape: const RoundedRectangleBorder(),
+              leading: secIcon(s.icon),
+              title: Text(tx(s.ar, s.en),
+                  style: const TextStyle(
+                      fontSize: 15.5, fontWeight: FontWeight.w800)),
+              childrenPadding: const EdgeInsets.fromLTRB(14, 0, 14, 6),
+              children: [lines(s)],
+            ),
+          ),
+        );
+
     Widget secCard(_Sec s) => Container(
           width: double.infinity,
           margin: const EdgeInsets.fromLTRB(14, 0, 14, 10),
@@ -246,29 +299,233 @@ class HelpPage extends StatelessWidget {
                 ),
               ]),
               const SizedBox(height: 8),
-              for (final l in s.lines)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 8),
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Padding(
-                        padding: const EdgeInsets.only(top: 1),
-                        child: Icon(l.icon ?? Icons.circle,
-                            size: l.icon == null ? 6 : 19,
-                            color: cs.primary.withValues(alpha: 0.85)),
-                      ),
-                      const SizedBox(width: 10),
-                      Expanded(
-                        child: Text(tx(l.ar, l.en),
-                            style: const TextStyle(fontSize: 14, height: 1.5)),
-                      ),
-                    ],
-                  ),
-                ),
+              lines(s),
             ],
           ),
         );
+
+    // ابدأ في 3 خطوات: صورة ذهنية سريعة قبل أي شرح.
+    Widget step(String n, IconData i, Color bg, Color fg, String t, String sub) =>
+        Expanded(
+          child: Column(children: [
+            Stack(clipBehavior: Clip.none, children: [
+              Container(
+                width: 58,
+                height: 58,
+                decoration: BoxDecoration(color: bg, shape: BoxShape.circle),
+                child: Icon(i, size: 28, color: fg),
+              ),
+              PositionedDirectional(
+                top: -4,
+                start: -4,
+                child: CircleAvatar(
+                  radius: 11,
+                  backgroundColor: cs.primary,
+                  child: Text(n,
+                      style: const TextStyle(
+                          fontSize: 12,
+                          color: Colors.white,
+                          fontWeight: FontWeight.w800)),
+                ),
+              ),
+            ]),
+            const SizedBox(height: 8),
+            Text(t,
+                textAlign: TextAlign.center,
+                style:
+                    const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w800)),
+            const SizedBox(height: 2),
+            Text(sub,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                    fontSize: 12, color: cs.onSurface.withValues(alpha: 0.65))),
+          ]),
+        );
+    Widget arrow() => Padding(
+          padding: const EdgeInsets.only(top: 20),
+          child: Icon(Icons.arrow_forward_rounded,
+              size: 20,
+              color: cs.primary.withValues(alpha: 0.6),
+              textDirection: Directionality.of(context)),
+        );
+    final steps = Container(
+      margin: const EdgeInsets.fromLTRB(14, 0, 14, 12),
+      padding: const EdgeInsets.fromLTRB(10, 16, 10, 14),
+      decoration:
+          BoxDecoration(color: card, borderRadius: BorderRadius.circular(18)),
+      child: Column(children: [
+        Text(tx('ابدأ في 3 خطوات', 'Start in 3 steps'),
+            style: const TextStyle(fontSize: 16.5, fontWeight: FontWeight.w800)),
+        const SizedBox(height: 14),
+        Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          step('1', Icons.copy_rounded, cs.primary.withValues(alpha: 0.15),
+              cs.primary, tx('انسخ', 'Copy'),
+              tx('نصاً أو رابطاً من أي تطبيق', 'text or a link in any app')),
+          arrow(),
+          step('2', Icons.content_paste_go_rounded, const Color(0xFFFFB703),
+              const Color(0xFF3B2A00), tx('المس الزر', 'Tap the button'),
+              tx('الأصفر أو العائم', 'yellow or floating')),
+          arrow(),
+          step('3', Icons.check_rounded, const Color(0xFF2BA58A), Colors.white,
+              tx('تجده هنا', 'Find it here'),
+              tx('في الشاشة الرئيسية', 'on the main screen')),
+        ]),
+      ]),
+    );
+
+    // خريطة مبسطة للشاشة الرئيسية بأرقام، تجيب عن «أين أجد ما حفظته؟».
+    Widget badge(String n) => CircleAvatar(
+          radius: 10,
+          backgroundColor: const Color(0xFFFFB703),
+          child: Text(n,
+              style: const TextStyle(
+                  fontSize: 11,
+                  fontWeight: FontWeight.w800,
+                  color: Color(0xFF3B2A00))),
+        );
+    Widget mockCard() => Container(
+          height: 26,
+          margin: const EdgeInsets.only(bottom: 6),
+          decoration: BoxDecoration(
+            color: dark ? const Color(0xFF243530) : Colors.white,
+            borderRadius: BorderRadius.circular(8),
+            border: BorderDirectional(
+                start: BorderSide(color: cs.primary, width: 3)),
+          ),
+        );
+    final map = Container(
+      margin: const EdgeInsets.fromLTRB(14, 0, 14, 12),
+      padding: const EdgeInsets.all(14),
+      decoration:
+          BoxDecoration(color: card, borderRadius: BorderRadius.circular(18)),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text(tx('خريطة الشاشة الرئيسية', 'Main screen map'),
+            style: const TextStyle(fontSize: 16.5, fontWeight: FontWeight.w800)),
+        const SizedBox(height: 12),
+        Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          // الرسم المصغّر
+          Container(
+            width: 120,
+            height: 190,
+            clipBehavior: Clip.antiAlias,
+            decoration: BoxDecoration(
+              color: dark ? const Color(0xFF16201D) : const Color(0xFFF2F8F6),
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: cs.outlineVariant),
+            ),
+            child: Stack(children: [
+              Column(children: [
+                Container(
+                  height: 52,
+                  padding: const EdgeInsets.fromLTRB(8, 8, 8, 6),
+                  decoration: const BoxDecoration(
+                    gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [Color(0xFF2BA58A), Color(0xFF145A4A)]),
+                  ),
+                  child: Column(children: [
+                    Row(children: [
+                      const Text('Keepi',
+                          style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 11,
+                              fontWeight: FontWeight.w800)),
+                      const Spacer(),
+                      const Icon(Icons.search_rounded,
+                          size: 12, color: Colors.white),
+                      const SizedBox(width: 4),
+                      const Icon(Icons.settings_outlined,
+                          size: 12, color: Colors.white),
+                    ]),
+                    const SizedBox(height: 6),
+                    Row(children: [
+                      for (var i = 0; i < 4; i++)
+                        Expanded(
+                          child: Container(
+                            height: 9,
+                            margin: const EdgeInsets.symmetric(horizontal: 1.5),
+                            decoration: BoxDecoration(
+                              color: Colors.white
+                                  .withValues(alpha: i == 0 ? 1 : 0.3),
+                              borderRadius: BorderRadius.circular(5),
+                            ),
+                          ),
+                        ),
+                    ]),
+                  ]),
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(8, 8, 8, 0),
+                  child: Column(
+                      children: [mockCard(), mockCard(), mockCard()]),
+                ),
+              ]),
+              PositionedDirectional(
+                bottom: 8,
+                end: 8,
+                child: Row(children: [
+                  Container(
+                    width: 18,
+                    height: 18,
+                    decoration: BoxDecoration(
+                        color: Colors.white,
+                        shape: BoxShape.circle,
+                        border: Border.all(color: cs.outlineVariant)),
+                    child:
+                        Icon(Icons.add_rounded, size: 12, color: cs.primary),
+                  ),
+                  const SizedBox(width: 4),
+                  Container(
+                    width: 22,
+                    height: 22,
+                    decoration: const BoxDecoration(
+                        color: Color(0xFFFFB703), shape: BoxShape.circle),
+                    child: const Icon(Icons.content_paste_go_rounded,
+                        size: 13, color: Color(0xFF3B2A00)),
+                  ),
+                ]),
+              ),
+              PositionedDirectional(
+                  top: 4, start: 44, child: badge('1')),
+              PositionedDirectional(
+                  top: 40, start: 4, child: badge('2')),
+              PositionedDirectional(
+                  top: 92, start: 4, child: badge('3')),
+              PositionedDirectional(
+                  bottom: 30, end: 4, child: badge('4')),
+            ]),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(children: [
+              for (final (n, t) in [
+                ('1', tx('البحث والإعدادات', 'Search and Settings')),
+                ('2', tx('التصنيفات: نصوص، روابط، صور، فيديو',
+                    'Categories: texts, links, images, videos')),
+                ('3', tx('بطاقاتك المحفوظة، الأحدث أولاً',
+                    'Your saved cards, newest first')),
+                ('4', tx('الزر الأصفر للصق والحفظ، والزر + للإضافة',
+                    'Yellow button to paste and save, + to add')),
+              ])
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 10),
+                  child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        badge(n),
+                        const SizedBox(width: 8),
+                        Expanded(
+                            child: Text(t,
+                                style: const TextStyle(
+                                    fontSize: 13.5, height: 1.4))),
+                      ]),
+                ),
+            ]),
+          ),
+        ]),
+      ]),
+    );
 
     return Scaffold(
       appBar: AppBar(
@@ -319,7 +576,17 @@ class HelpPage extends StatelessWidget {
               ],
             ),
           ),
-          for (final s in _secs) secCard(s),
+          steps,
+          for (final s in _secs.take(3)) secCard(s),
+          map,
+          secCard(_secs[3]),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(18, 6, 18, 8),
+            child: Text(tx('المزيد من التفاصيل', 'More details'),
+                style: const TextStyle(
+                    fontSize: 16.5, fontWeight: FontWeight.w800)),
+          ),
+          for (final s in _secs.skip(4)) folded(s),
           Padding(
             padding: const EdgeInsets.fromLTRB(18, 8, 18, 8),
             child: Text(tx('أسئلة شائعة', 'FAQ'),
@@ -328,21 +595,24 @@ class HelpPage extends StatelessWidget {
           ),
           for (final f in _faq)
             Container(
-              width: double.infinity,
               margin: const EdgeInsets.fromLTRB(14, 0, 14, 8),
-              padding: const EdgeInsets.all(14),
               decoration: BoxDecoration(
                   color: card, borderRadius: BorderRadius.circular(16)),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(tx(f[0], f[1]),
+              child: Theme(
+                data: Theme.of(context)
+                    .copyWith(dividerColor: Colors.transparent),
+                child: ExpansionTile(
+                  shape: const RoundedRectangleBorder(),
+                  title: Text(tx(f[0], f[1]),
                       style: const TextStyle(
                           fontSize: 14.5, fontWeight: FontWeight.w700)),
-                  const SizedBox(height: 4),
-                  Text(tx(f[2], f[3]),
-                      style: const TextStyle(fontSize: 13.5, height: 1.5)),
-                ],
+                  childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+                  expandedCrossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(tx(f[2], f[3]),
+                        style: const TextStyle(fontSize: 13.5, height: 1.5)),
+                  ],
+                ),
               ),
             ),
         ],

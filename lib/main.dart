@@ -457,6 +457,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     WidgetsBinding.instance.removeObserver(this);
     _shareSub?.cancel();
     _undoTimer?.cancel();
+    _pasteOkTimer?.cancel();
     _search.dispose();
     super.dispose();
   }
@@ -596,7 +597,16 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     }
     setState(() => _suggestion = null);
     await _addTextWithUndo(text, tr('تم اللصق والحفظ'));
+    // تأكيد بصري: أيقونة الزر تصبح ✓ لثانية، مثل الزر العائم.
+    _pasteOkTimer?.cancel();
+    if (mounted) setState(() => _pasteOk = true);
+    _pasteOkTimer = Timer(const Duration(seconds: 1), () {
+      if (mounted) setState(() => _pasteOk = false);
+    });
   }
+
+  bool _pasteOk = false;
+  Timer? _pasteOkTimer;
 
   Future<void> _pickImage(ImageSource src) async {
     final x = await ImagePicker().pickImage(source: src, imageQuality: 85);
@@ -2362,20 +2372,33 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
               Tooltip(
                 message: tr('لصق'),
                 child: Material(
-                  color: Brand.amber,
+                  color: _pasteOk ? Brand.tealMid : Brand.amber,
                   elevation: 4,
                   shape: const CircleBorder(),
+                  animationDuration: const Duration(milliseconds: 200),
                   child: InkWell(
                     customBorder: const CircleBorder(),
                     onTap: () {
                       _hideUndo();
                       _pasteAndSave();
                     },
-                    child: const SizedBox(
+                    child: SizedBox(
                       width: 52,
                       height: 52,
-                      child: Icon(Icons.content_paste_go_rounded,
-                          size: 24, color: Brand.onAmber),
+                      child: AnimatedSwitcher(
+                        duration: const Duration(milliseconds: 200),
+                        transitionBuilder: (c, a) =>
+                            ScaleTransition(scale: a, child: c),
+                        child: _pasteOk
+                            ? const Icon(Icons.check_rounded,
+                                key: ValueKey('ok'),
+                                size: 28,
+                                color: Colors.white)
+                            : const Icon(Icons.content_paste_go_rounded,
+                                key: ValueKey('paste'),
+                                size: 24,
+                                color: Brand.onAmber),
+                      ),
                     ),
                   ),
                 ),

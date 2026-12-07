@@ -160,7 +160,19 @@ E-mail déjà enregistré, connectez-vous
 Mot de passe trop court (6 caractères min.)
 Confirmez d'abord votre e-mail
 Échec de connexion, vérifiez votre internet
+Commencez en 3 étapes
+un texte ou un lien dans n'importe quelle appli
+Touchez le bouton
+jaune ou flottant
+Retrouvez-le ici
+sur l'écran principal
+Plan de l'écran principal
+Recherche et Paramètres
+Catégories : textes, liens, images, vidéos
+Vos cartes enregistrées, les plus récentes d'abord
+Bouton jaune pour coller et enregistrer, + pour ajouter
 Votre mémoire d'appoint dans votre téléphone : enregistrez n'importe quel texte, lien, image ou vidéo d'une seule touche, sans quitter l'appli que vous utilisez, et retrouvez-le vite quand vous en avez besoin.
+Plus de détails
 FAQ
 Un seul endroit organisé pour tout ce que vous voulez retenir, prêt quand vous en avez besoin.
 Liens vidéo
