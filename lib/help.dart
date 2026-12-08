@@ -17,17 +17,40 @@ class _Sec {
 }
 
 const _secs = <_Sec>[
-  _Sec(Icons.bubble_chart_rounded, 'الزر العائم: احفظ بلمسة واحدة',
-      'Floating button: save with one touch', [
-    _Line(
-        'فعّله من الإعدادات ثم اسمح لـ Keepi بالظهور فوق التطبيقات، فتظهر دائرة صغيرة فوق أي تطبيق.',
-        'Turn it on in Settings and allow Keepi to display over other apps. A small bubble then floats above any app.',
-        Icons.toggle_on_rounded),
-    _Line('انسخ أي نص أو رابط ثم اضغط الدائرة: يُحفظ فوراً وتومض الدائرة للتأكيد.',
-        'Copy any text or link, then tap the bubble: it is saved instantly and the bubble flashes to confirm.',
+  _Sec(Icons.bookmark_add_rounded, 'ثلاث طرق للحفظ', 'Three ways to save', [
+    _Line('الزر الأصفر: انسخ أي نص أو رابط، ثم افتح Keepi واضغط الزر الأصفر أسفل يمين الشاشة. ويظهر «تراجع» لثوانٍ إن ضغطته بالخطأ.',
+        'The yellow button: copy any text or link, then open Keepi and tap the yellow button at the bottom right. Undo appears for a few seconds if it was a mistake.',
+        Icons.content_paste_go_rounded),
+    _Line('الزر العائم (الأسرع): فعّله من الإعدادات فتظهر دائرة صغيرة فوق أي تطبيق. انسخ ثم المسها، فيُحفظ دون أن تفتح Keepi.',
+        'The floating button (fastest): turn it on in Settings and a small bubble appears over any app. Copy, then tap it, and it is saved without opening Keepi.',
+        Icons.bubble_chart_rounded),
+    _Line('المشاركة: من أي تطبيق اضغط «مشاركة» واختر Keepi (صور وروابط ونصوص وفيديو).',
+        'Share: in any app tap Share and choose Keepi (images, links, text and videos).',
+        Icons.share_rounded),
+    _Line('وأيضاً: حدّد نصاً في أي تطبيق واختر Keepi من القائمة، أو اضغط الزر الأبيض + لتكتب نصاً أو تضيف صورة.',
+        'Also: select text in any app and choose Keepi from the menu, or tap the white + button to type text or add an image.',
+        Icons.add_rounded),
+  ]),
+  _Sec(Icons.manage_search_rounded, 'أين أجد ما حفظته؟', 'Where do I find what I saved?', [
+    _Line('كل ما تحفظه تجده داخل Keepi نفسه، في الشاشة الرئيسية على شكل بطاقات، والأحدث في الأعلى. ليس في المعرض ولا في الملفات.',
+        'Everything you save is inside Keepi itself, on the main screen as cards, newest first. Not in your gallery or files.',
+        Icons.view_agenda_outlined),
+    _Line('التصنيفات أعلى الشاشة تعرض النصوص أو الروابط أو الصور أو الفيديو وحدها.',
+        'The categories at the top show only texts, links, images or videos.',
+        Icons.filter_list_rounded),
+    _Line('البحث يشمل النصوص والوسوم والملاحظات. ويُمسح تلقائياً بعد غيابك 5 دقائق.',
+        'Search covers text, tags and notes, and clears itself after 5 minutes away.',
+        Icons.search_rounded),
+    _Line('لمس البطاقة يفتحها: النص كاملاً، والرابط في المتصفح، والصورة بحجمها الكامل، والفيديو في تطبيقه.',
+        'Tap a card to open it: the full text, the link in your browser, the image full size, the video in its app.',
         Icons.touch_app_rounded),
-    _Line('ضغطة مطوّلة تفتح Keepi، وإن كانت الحافظة فارغة تفتح الضغطة العادية Keepi أيضاً.',
-        'A long press opens Keepi. If the clipboard is empty, a normal tap opens Keepi too.',
+  ]),
+  _Sec(Icons.bubble_chart_rounded, 'الزر العائم بالتفصيل', 'The floating button in detail', [
+    _Line('ضغطة واحدة: تحفظ ما نسخته، وتومض الدائرة للتأكيد.',
+        'One tap: saves what you copied, and the bubble flashes to confirm.',
+        Icons.touch_app_rounded),
+    _Line('ضغطتان متتاليتان أو ضغطة مطوّلة: تفتح Keepi. وإن كانت الحافظة فارغة تفتحه الضغطة الواحدة أيضاً.',
+        'Double-tap or long press: opens Keepi. If the clipboard is empty, a single tap opens it too.',
         Icons.open_in_new_rounded),
     _Line('اسحبها إلى المكان الذي يريحك، وتلتصق بأقرب حافة.',
         'Drag it anywhere you like; it snaps to the nearest edge.',
@@ -48,35 +71,22 @@ const _secs = <_Sec>[
         'When you open Keepi, a “New screenshot” card offers Save or Dismiss, unless you already saved it with the bubble or Share.',
         Icons.bookmark_add_rounded),
   ]),
-  _Sec(Icons.ios_share_rounded, 'طرق الحفظ الأخرى', 'More ways to save', [
-    _Line('من أي تطبيق: مشاركة ثم اختر Keepi (نصوص وروابط وصور وروابط فيديو).',
-        'From any app: Share, then choose Keepi (text, links, images, video links).',
-        Icons.share_rounded),
-    _Line('حدّد نصاً في أي تطبيق واختر Keepi من القائمة.',
-        'Select text in any app and choose Keepi from the menu.',
-        Icons.text_fields_rounded),
-    _Line('الزر الأصفر (أيقونة الحافظة) أسفل يمين الشاشة يلصق ما نسخته ويحفظه بلمسة، مع زر «تراجع» لثوانٍ إن ضغطته بالخطأ.',
-        'The yellow button (clipboard icon) at the bottom right pastes and saves what you copied in one tap, with an Undo button for a few seconds if it was a mistake.',
-        Icons.content_paste_go_rounded),
-    _Line('الزر الأبيض + بجانبه لكتابة نص أو إضافة صورة يدوياً.',
-        'The white + button next to it lets you type text or add an image manually.',
-        Icons.add_rounded),
+  _Sec(Icons.folder_open_rounded, 'التنظيم', 'Organizing', [
+    _Line('المفضلة والتثبيت للأشياء المهمة: المفضلة تجدها في تبويبها، والمثبَّت يبقى أعلى القائمة.',
+        'Favorites and pins for important things: favorites have their own tab, and pinned cards stay at the top.',
+        Icons.star_outline_rounded),
+    _Line('المساحات (عمل، دراسة…) تنظّم بطاقاتك؛ أنشئها من زر المجلد في شريط المساحات تحت الرأس.',
+        'Workspaces (Work, Study…) organize your cards; create them with the folder button in the workspace bar below the header.',
+        Icons.create_new_folder_outlined),
+    _Line('الوسوم #: اكتبها مفصولة بفاصلة، وبالضغط على وسم ترى كل ما يحمله.',
+        'Tags #: type them separated by commas; tap a tag to see everything with it.',
+        Icons.sell_outlined),
+    _Line('ملاحظة: اكتب تعليقك الخاص (وللفيديو: تعديل الكابشن).',
+        'Note: write your own comment (for videos: edit the caption).',
+        Icons.edit_note_rounded),
     _Line('اقتراح الحفظ: يعرض Keepi ما نسخته حديثاً لتحفظه بضغطة.',
         'Save suggestions: Keepi shows what you just copied so you can save it in one tap.',
         Icons.lightbulb_outline_rounded),
-  ]),
-  _Sec(Icons.grid_view_rounded, 'أنواع البطاقات', 'Card types', [
-    _Line('نص: ما تكتبه أو تنسخه، وبالضغط يُعرض كاملاً مع النسخ والمشاركة والتعديل.',
-        'Text: what you type or copy; tap to read it in full, with copy, share and edit.',
-        Icons.notes_rounded),
-    _Line('رابط: يعرض اسم الموقع والرابط، وبالضغط يفتح.',
-        'Link: shows the site name and URL; tap to open.', Icons.link_rounded),
-    _Line('صورة: محفوظة على هاتفك، وبالضغط تُعرض كاملة.',
-        'Image: stored on your phone; tap to view it full size.',
-        Icons.image_outlined),
-    _Line('فيديو: يحفظ رابط الفيديو مع كابشنه (وليس ملف الفيديو نفسه) من يوتيوب وتيك توك وإنستجرام وفيسبوك.',
-        'Video: saves the video link with its caption (not the video file itself) from YouTube, TikTok, Instagram and Facebook.',
-        Icons.play_circle_outline_rounded),
   ]),
   _Sec(Icons.touch_app_rounded, 'أيقونات البطاقة', 'Card icons', [
     _Line('نسخ المحتوى إلى الحافظة (للنصوص والروابط والفيديو).',
@@ -88,13 +98,6 @@ const _secs = <_Sec>[
     _Line('حفظ في المعرض: تُحفظ الصورة في مجلد Pictures/Keepi.',
         'Save to gallery: the image is saved to the Pictures/Keepi folder.',
         Icons.download_rounded),
-    _Line('مفضلة: تجدها لاحقاً من تبويب المفضلة.',
-        'Favorite: find it later in the Favorites tab.', Icons.star_outline_rounded),
-    _Line('تثبيت: تبقى البطاقة في أعلى القائمة.',
-        'Pin: keeps the card at the top of the list.', Icons.push_pin_outlined),
-    _Line('ملاحظة: اكتب تعليقك الخاص (وللفيديو: تعديل الكابشن).',
-        'Note: write your own comment (for videos: edit the caption).',
-        Icons.edit_note_rounded),
     _Line('مشاركة: أرسل النص أو الرابط أو الصورة إلى أي تطبيق.',
         'Share: send the text, link or image to any app.', Icons.share_rounded),
     _Line('المزيد: الوسوم 🏷️ ونقل البطاقة إلى مساحة 📁.',
@@ -104,18 +107,6 @@ const _secs = <_Sec>[
         Icons.delete_outline_rounded),
     _Line('السحب يميناً أو يساراً على البطاقة يحذفها أيضاً.',
         'Swiping a card left or right deletes it too.', Icons.swipe_rounded),
-  ]),
-  _Sec(Icons.folder_open_rounded, 'المساحات والوسوم والبحث',
-      'Workspaces, tags & search', [
-    _Line('المساحات (عمل، دراسة…) تنظّم بطاقاتك؛ أنشئها من زر المجلد في شريط المساحات تحت الرأس.',
-        'Workspaces (Work, Study…) organize your cards; create them with the folder button in the workspace bar below the header.',
-        Icons.create_new_folder_outlined),
-    _Line('الوسوم #: اكتبها مفصولة بفاصلة، وبالضغط على وسم ترى كل ما يحمله.',
-        'Tags #: type them separated by commas; tap a tag to see everything with it.',
-        Icons.sell_outlined),
-    _Line('البحث يشمل النصوص والوسوم والملاحظات. ويُمسح تلقائياً بعد غيابك 5 دقائق.',
-        'Search covers text, tags and notes, and clears itself after 5 minutes away.',
-        Icons.search_rounded),
   ]),
   _Sec(Icons.delete_outline_rounded, 'سلة المهملات', 'Trash', [
     _Line('المحذوفات تبقى 30 يوماً: استعدها أو احذفها نهائياً أو أفرغ السلة من الإعدادات.',
@@ -205,6 +196,59 @@ class HelpPage extends StatelessWidget {
         ? Colors.white.withValues(alpha: 0.06)
         : cs.primary.withValues(alpha: 0.06);
 
+    Widget lines(_Sec s) => Column(
+          children: [
+            for (final l in s.lines)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.only(top: 1),
+                      child: Icon(l.icon ?? Icons.circle,
+                          size: l.icon == null ? 6 : 19,
+                          color: cs.primary.withValues(alpha: 0.85)),
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text(tx(l.ar, l.en),
+                          style: const TextStyle(fontSize: 14, height: 1.5)),
+                    ),
+                  ],
+                ),
+              ),
+          ],
+        );
+
+    Widget secIcon(IconData i) => Container(
+          width: 34,
+          height: 34,
+          decoration: BoxDecoration(
+              color: cs.primary.withValues(alpha: 0.15),
+              shape: BoxShape.circle),
+          child: Icon(i, size: 19, color: cs.primary),
+        );
+
+    // الأقسام الأساسية مفتوحة، والتفاصيل مطوية حتى لا تكون الصفحة جداراً من النص.
+    Widget folded(_Sec s) => Container(
+          margin: const EdgeInsets.fromLTRB(14, 0, 14, 8),
+          decoration: BoxDecoration(
+              color: card, borderRadius: BorderRadius.circular(18)),
+          child: Theme(
+            data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
+            child: ExpansionTile(
+              shape: const RoundedRectangleBorder(),
+              leading: secIcon(s.icon),
+              title: Text(tx(s.ar, s.en),
+                  style: const TextStyle(
+                      fontSize: 15.5, fontWeight: FontWeight.w800)),
+              childrenPadding: const EdgeInsets.fromLTRB(14, 0, 14, 6),
+              children: [lines(s)],
+            ),
+          ),
+        );
+
     Widget secCard(_Sec s) => Container(
           width: double.infinity,
           margin: const EdgeInsets.fromLTRB(14, 0, 14, 10),
@@ -231,29 +275,303 @@ class HelpPage extends StatelessWidget {
                 ),
               ]),
               const SizedBox(height: 8),
-              for (final l in s.lines)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 8),
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Padding(
-                        padding: const EdgeInsets.only(top: 1),
-                        child: Icon(l.icon ?? Icons.circle,
-                            size: l.icon == null ? 6 : 19,
-                            color: cs.primary.withValues(alpha: 0.85)),
-                      ),
-                      const SizedBox(width: 10),
-                      Expanded(
-                        child: Text(tx(l.ar, l.en),
-                            style: const TextStyle(fontSize: 14, height: 1.5)),
-                      ),
-                    ],
-                  ),
-                ),
+              lines(s),
             ],
           ),
         );
+
+    // ابدأ في 3 خطوات: صورة ذهنية سريعة قبل أي شرح.
+    Widget step(String n, IconData i, Color bg, Color fg, String t, String sub) =>
+        Expanded(
+          child: Column(children: [
+            Stack(clipBehavior: Clip.none, children: [
+              Container(
+                width: 58,
+                height: 58,
+                decoration: BoxDecoration(color: bg, shape: BoxShape.circle),
+                child: Icon(i, size: 28, color: fg),
+              ),
+              PositionedDirectional(
+                top: -4,
+                start: -4,
+                child: CircleAvatar(
+                  radius: 11,
+                  backgroundColor: cs.primary,
+                  child: Text(n,
+                      style: const TextStyle(
+                          fontSize: 12,
+                          color: Colors.white,
+                          fontWeight: FontWeight.w800)),
+                ),
+              ),
+            ]),
+            const SizedBox(height: 8),
+            Text(t,
+                textAlign: TextAlign.center,
+                style:
+                    const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w800)),
+            const SizedBox(height: 2),
+            Text(sub,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                    fontSize: 12, color: cs.onSurface.withValues(alpha: 0.65))),
+          ]),
+        );
+    Widget arrow() => Padding(
+          padding: const EdgeInsets.only(top: 20),
+          child: Icon(Icons.arrow_forward_rounded,
+              size: 20,
+              color: cs.primary.withValues(alpha: 0.6),
+              textDirection: Directionality.of(context)),
+        );
+    Widget aboutBlock(String title, String body) => Padding(
+          padding: const EdgeInsets.only(top: 12),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(title,
+                  style: const TextStyle(
+                      fontSize: 15, fontWeight: FontWeight.w800, height: 1.4)),
+              const SizedBox(height: 3),
+              Text(body, style: const TextStyle(fontSize: 14, height: 1.55)),
+            ],
+          ),
+        );
+    final about = Container(
+      margin: const EdgeInsets.fromLTRB(14, 0, 14, 12),
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+          color: card, borderRadius: BorderRadius.circular(20)),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+              tx('بلمسة واحدة.. احتفظ بكل ما تريد العودة إليه لاحقا!', 'With one touch... keep everything you want to come back to later!'),
+              style: const TextStyle(
+                  fontSize: 15, fontWeight: FontWeight.w800, height: 1.4)),
+          const SizedBox(height: 8),
+          for (final t in [
+            tx('نصوص ومعلومات مهمة..', 'Texts and important information...'),
+            tx('روابط ومواقع مفيدة..', 'Useful links and websites...'),
+            tx('صور ولقطات شاشة..', 'Photos and screenshots...'),
+            tx('روابط منشورات ومقاطع فيديو!', 'Links to posts and videos!'),
+          ])
+            Padding(
+              padding: const EdgeInsets.only(bottom: 4),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Icon(Icons.check_circle_rounded,
+                      size: 18, color: cs.primary),
+                  const SizedBox(width: 8),
+                  Expanded(
+                      child: Text(t,
+                          style: const TextStyle(fontSize: 14, height: 1.5))),
+                ],
+              ),
+            ),
+          aboutBlock(
+              tx('لا حاجة إلى مغادرة التطبيق الذي تستخدمه!', 'No need to leave the app you are using!'),
+              tx('شارك ما تريد حفظه مع Keepi، أو المس زر الحفظ العائم، ليُحفظ فورًا ويُصنَّف تلقائيًا في تبويبه المناسب: نصوص، روابط، صور، وفيديو.', 'Share what you want to save with Keepi, or tap the floating save button, and it is saved at once and sorted automatically into the right tab: texts, links, images and video.')),
+          aboutBlock(
+              tx('ما تحفظه.. تجده وقتما تحتاج إليه!', 'What you save... you find when you need it!'),
+              tx('بحث فوري، وتصنيفات، ومجلدات، ووسوم، ومفضلة، وتثبيت؛ لتصل إلى ما تبحث عنه بسهولة وسرعة.', 'Instant search, categories, folders, tags, favorites and pinning, so you reach what you are looking for easily and fast.')),
+          aboutBlock(
+              tx('محفوظاتك ملكك!', 'What you save is yours!'),
+              tx('احتفظ بنسخة احتياطية من نصوصك وروابطك، واستعدها متى شئت بكل سهولة!', 'Keep a backup of your texts and links, and restore it whenever you like, easily!')),
+          aboutBlock(
+              tx('خصوصيتك أولًا!', 'Your privacy comes first!'),
+              tx('استخدم Keepi دون حساب ودون إنترنت. تبقى صورك على هاتفك، والمزامنة بين أجهزتك ونسخة الويب متاحتان اختياريًا.', 'Use Keepi without an account and without internet. Your images stay on your phone, and sync between your devices and the web version is optional.')),
+          const SizedBox(height: 12),
+          Text(tx('🌍 متاح بسبع لغات.', '🌍 Available in seven languages.'),
+              style: const TextStyle(fontSize: 14)),
+          const SizedBox(height: 6),
+          Text(tx('Keepi.. لا تفقد شيئًا يهمك!', 'Keepi... never lose anything that matters!'),
+              style: TextStyle(
+                  fontSize: 15,
+                  fontWeight: FontWeight.w800,
+                  color: cs.primary)),
+        ],
+      ),
+    );
+    final steps = Container(
+      margin: const EdgeInsets.fromLTRB(14, 0, 14, 12),
+      padding: const EdgeInsets.fromLTRB(10, 16, 10, 14),
+      decoration:
+          BoxDecoration(color: card, borderRadius: BorderRadius.circular(18)),
+      child: Column(children: [
+        Text(tx('ابدأ في 3 خطوات', 'Start in 3 steps'),
+            style: const TextStyle(fontSize: 16.5, fontWeight: FontWeight.w800)),
+        const SizedBox(height: 14),
+        Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          step('1', Icons.copy_rounded, cs.primary.withValues(alpha: 0.15),
+              cs.primary, tx('انسخ', 'Copy'),
+              tx('نصاً أو رابطاً من أي تطبيق', 'text or a link in any app')),
+          arrow(),
+          step('2', Icons.content_paste_go_rounded, const Color(0xFFFFB703),
+              const Color(0xFF3B2A00), tx('المس الزر', 'Tap the button'),
+              tx('الأصفر أو العائم', 'yellow or floating')),
+          arrow(),
+          step('3', Icons.check_rounded, const Color(0xFF2BA58A), Colors.white,
+              tx('تجده هنا', 'Find it here'),
+              tx('في الشاشة الرئيسية', 'on the main screen')),
+        ]),
+      ]),
+    );
+
+    // خريطة مبسطة للشاشة الرئيسية بأرقام، تجيب عن «أين أجد ما حفظته؟».
+    Widget badge(String n) => CircleAvatar(
+          radius: 10,
+          backgroundColor: const Color(0xFFFFB703),
+          child: Text(n,
+              style: const TextStyle(
+                  fontSize: 11,
+                  fontWeight: FontWeight.w800,
+                  color: Color(0xFF3B2A00))),
+        );
+    Widget mockCard() => Container(
+          height: 26,
+          margin: const EdgeInsets.only(bottom: 6),
+          decoration: BoxDecoration(
+            color: dark ? const Color(0xFF243530) : Colors.white,
+            borderRadius: BorderRadius.circular(8),
+            border: BorderDirectional(
+                start: BorderSide(color: cs.primary, width: 3)),
+          ),
+        );
+    final map = Container(
+      margin: const EdgeInsets.fromLTRB(14, 0, 14, 12),
+      padding: const EdgeInsets.all(14),
+      decoration:
+          BoxDecoration(color: card, borderRadius: BorderRadius.circular(18)),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text(tx('خريطة الشاشة الرئيسية', 'Main screen map'),
+            style: const TextStyle(fontSize: 16.5, fontWeight: FontWeight.w800)),
+        const SizedBox(height: 12),
+        Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          // الرسم المصغّر
+          Container(
+            width: 120,
+            height: 190,
+            clipBehavior: Clip.antiAlias,
+            decoration: BoxDecoration(
+              color: dark ? const Color(0xFF16201D) : const Color(0xFFF2F8F6),
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: cs.outlineVariant),
+            ),
+            child: Stack(children: [
+              Column(children: [
+                Container(
+                  height: 52,
+                  padding: const EdgeInsets.fromLTRB(8, 8, 8, 6),
+                  decoration: const BoxDecoration(
+                    gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [Color(0xFF2BA58A), Color(0xFF145A4A)]),
+                  ),
+                  child: Column(children: [
+                    Row(children: [
+                      const Text('Keepi',
+                          style: TextStyle(fontFamily: 'Tajawal', 
+                              color: Colors.white,
+                              fontSize: 11,
+                              fontWeight: FontWeight.w800)),
+                      const Spacer(),
+                      const Icon(Icons.search_rounded,
+                          size: 12, color: Colors.white),
+                      const SizedBox(width: 4),
+                      const Icon(Icons.settings_outlined,
+                          size: 12, color: Colors.white),
+                    ]),
+                    const SizedBox(height: 6),
+                    Row(children: [
+                      for (var i = 0; i < 4; i++)
+                        Expanded(
+                          child: Container(
+                            height: 9,
+                            margin: const EdgeInsets.symmetric(horizontal: 1.5),
+                            decoration: BoxDecoration(
+                              color: Colors.white
+                                  .withValues(alpha: i == 0 ? 1 : 0.3),
+                              borderRadius: BorderRadius.circular(5),
+                            ),
+                          ),
+                        ),
+                    ]),
+                  ]),
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(8, 8, 8, 0),
+                  child: Column(
+                      children: [mockCard(), mockCard(), mockCard()]),
+                ),
+              ]),
+              PositionedDirectional(
+                bottom: 8,
+                end: 8,
+                child: Row(children: [
+                  Container(
+                    width: 18,
+                    height: 18,
+                    decoration: BoxDecoration(
+                        color: Colors.white,
+                        shape: BoxShape.circle,
+                        border: Border.all(color: cs.outlineVariant)),
+                    child:
+                        Icon(Icons.add_rounded, size: 12, color: cs.primary),
+                  ),
+                  const SizedBox(width: 4),
+                  Container(
+                    width: 22,
+                    height: 22,
+                    decoration: const BoxDecoration(
+                        color: Color(0xFFFFB703), shape: BoxShape.circle),
+                    child: const Icon(Icons.content_paste_go_rounded,
+                        size: 13, color: Color(0xFF3B2A00)),
+                  ),
+                ]),
+              ),
+              PositionedDirectional(
+                  top: 4, start: 44, child: badge('1')),
+              PositionedDirectional(
+                  top: 40, start: 4, child: badge('2')),
+              PositionedDirectional(
+                  top: 92, start: 4, child: badge('3')),
+              PositionedDirectional(
+                  bottom: 30, end: 4, child: badge('4')),
+            ]),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(children: [
+              for (final (n, t) in [
+                ('1', tx('البحث والإعدادات', 'Search and Settings')),
+                ('2', tx('التصنيفات: نصوص، روابط، صور، فيديو',
+                    'Categories: texts, links, images, videos')),
+                ('3', tx('بطاقاتك المحفوظة، الأحدث أولاً',
+                    'Your saved cards, newest first')),
+                ('4', tx('الزر الأصفر للصق والحفظ، والزر + للإضافة',
+                    'Yellow button to paste and save, + to add')),
+              ])
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 10),
+                  child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        badge(n),
+                        const SizedBox(width: 8),
+                        Expanded(
+                            child: Text(t,
+                                style: const TextStyle(
+                                    fontSize: 13.5, height: 1.4))),
+                      ]),
+                ),
+            ]),
+          ),
+        ]),
+      ]),
+    );
 
     return Scaffold(
       appBar: AppBar(
@@ -279,32 +597,39 @@ class HelpPage extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const Text('Keepi',
-                    style: TextStyle(
+                    style: TextStyle(fontFamily: 'Tajawal', 
                         fontSize: 26,
                         fontWeight: FontWeight.w800,
                         color: Colors.white)),
                 const SizedBox(height: 2),
                 Text(
-                    tx('احفظ كل شيء بلمسة واحدة!', 'Save anything with one touch!'),
+                    tx('ذاكرة مساعدة داخل هاتفك.. لحفظ كل ما يهمك بلمسة واحدة!', 'A helper memory inside your phone... to keep everything that matters with one touch!'),
                     style: const TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.w700,
+                        height: 1.4,
                         color: Color(0xFFFFB703))),
-                const SizedBox(height: 2),
+                const SizedBox(height: 4),
                 const Text('Save it. Keep it. Find it.',
                     style: TextStyle(
                         fontSize: 13,
                         fontStyle: FontStyle.italic,
                         color: Colors.white70)),
-                const SizedBox(height: 10),
-                Text(
-                    tx('Keepi يحفظ نصوصك وروابطك وصورك وروابط فيديوهاتك في مكان واحد منظّم، ويتيح لك العثور عليها بسرعة، وكل ذلك بلمسة واحدة من الزر العائم.', 'Keepi keeps your texts, links, images and video links in one organized place so you can find them fast, all with one touch of the floating button.'),
-                    style: const TextStyle(
-                        fontSize: 14, height: 1.5, color: Colors.white)),
               ],
             ),
           ),
-          for (final s in _secs) secCard(s),
+          about,
+          steps,
+          for (final s in _secs.take(1)) secCard(s),
+          map,
+          secCard(_secs[1]),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(18, 6, 18, 8),
+            child: Text(tx('المزيد من التفاصيل', 'More details'),
+                style: const TextStyle(
+                    fontSize: 16.5, fontWeight: FontWeight.w800)),
+          ),
+          for (final s in _secs.skip(2)) folded(s),
           Padding(
             padding: const EdgeInsets.fromLTRB(18, 8, 18, 8),
             child: Text(tx('أسئلة شائعة', 'FAQ'),
@@ -313,21 +638,24 @@ class HelpPage extends StatelessWidget {
           ),
           for (final f in _faq)
             Container(
-              width: double.infinity,
               margin: const EdgeInsets.fromLTRB(14, 0, 14, 8),
-              padding: const EdgeInsets.all(14),
               decoration: BoxDecoration(
                   color: card, borderRadius: BorderRadius.circular(16)),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(tx(f[0], f[1]),
+              child: Theme(
+                data: Theme.of(context)
+                    .copyWith(dividerColor: Colors.transparent),
+                child: ExpansionTile(
+                  shape: const RoundedRectangleBorder(),
+                  title: Text(tx(f[0], f[1]),
                       style: const TextStyle(
                           fontSize: 14.5, fontWeight: FontWeight.w700)),
-                  const SizedBox(height: 4),
-                  Text(tx(f[2], f[3]),
-                      style: const TextStyle(fontSize: 13.5, height: 1.5)),
-                ],
+                  childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+                  expandedCrossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(tx(f[2], f[3]),
+                        style: const TextStyle(fontSize: 13.5, height: 1.5)),
+                  ],
+                ),
               ),
             ),
         ],

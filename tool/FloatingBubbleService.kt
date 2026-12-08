@@ -33,6 +33,7 @@ import kotlin.math.abs
 class FloatingBubbleService : Service() {
     companion object {
         @Volatile var instance: FloatingBubbleService? = null
+        const val DOUBLE_TAP_MS = 250L
     }
 
     private var alertOn = false
@@ -43,19 +44,28 @@ class FloatingBubbleService : Service() {
     }
 
     /** ومضة قصيرة تؤكد نجاح الحفظ. */
+    /** تأكيد الحفظ: تتحول الأيقونة لثانية إلى علامة ✓ خضراء ثم تعود. */
     fun flash() {
         main.post {
             val v = bubble ?: return@post
+            main.removeCallbacks(flashOff)
             v.animate().cancel()
-            v.animate().scaleX(1.45f).scaleY(1.45f).setDuration(140).withEndAction {
+            v.animate().scaleX(1.3f).scaleY(1.3f).setDuration(140).withEndAction {
                 v.animate().scaleX(1f).scaleY(1f).setDuration(240).start()
             }.start()
-            if (!alertOn) {
-                bg?.setColor(Color.parseColor("#2BD9A0"))
-                main.postDelayed({
-                    if (!alertOn) bg?.setColor(Color.parseColor("#1E6F5C"))
-                }, 450)
-            }
+            icon?.clearColorFilter()
+            icon?.setImageResource(R.drawable.ic_keepi_check)
+            bg?.setColor(Color.parseColor("#2BA58A"))
+            main.postDelayed(flashOff, 1000)
+        }
+    }
+    private val flashOff = Runnable {
+        icon?.setImageResource(R.drawable.ic_keepi_tile)
+        if (alertOn) {
+            bg?.setColor(Color.parseColor("#FFB703"))
+            icon?.setColorFilter(Color.parseColor("#3B2A00"))
+        } else {
+            bg?.setColor(Color.parseColor("#1E6F5C"))
         }
     }
     private var wm: WindowManager? = null
@@ -227,7 +237,24 @@ class FloatingBubbleService : Service() {
                         prefs.edit().putInt("bx", params.x).putInt("by", params.y).apply()
                     } else if (e.action == MotionEvent.ACTION_UP) {
                         val long = System.currentTimeMillis() - downAt > 500
-                        if (long) openApp() else saveClipboard()
+                        when {
+                            long -> openApp()
+                            // ضغطتان متتاليتان: فتح Keepi دون حفظ
+                            pendingTap != null -> {
+                                main.removeCallbacks(pendingTap!!)
+                                pendingTap = null
+                                openApp()
+                            }
+                            // ضغطة واحدة: نحفظ بعد ربع ثانية إن لم تتبعها ضغطة ثانية
+                            else -> {
+                                val r = Runnable {
+                                    pendingTap = null
+                                    saveClipboard()
+                                }
+                                pendingTap = r
+                                main.postDelayed(r, DOUBLE_TAP_MS)
+                            }
+                        }
                     }
                     true
                 }
@@ -243,6 +270,8 @@ class FloatingBubbleService : Service() {
             stopSelf()
         }
     }
+
+    private var pendingTap: Runnable? = null
 
     private fun saveClipboard() {
         // Keepi مفتوح أمامك: الضغطة تعيدك إلى التطبيق السابق
@@ -282,6 +311,8 @@ class FloatingBubbleService : Service() {
         observer?.let { contentResolver.unregisterContentObserver(it) }
         observer = null
         main.removeCallbacks(alertOff)
+        main.removeCallbacks(flashOff)
+        pendingTap?.let { main.removeCallbacks(it) }
         try { bubble?.let { wm?.removeView(it) } } catch (_: Exception) {}
         bubble = null
         super.onDestroy()

@@ -1,5 +1,5 @@
 Floating button
-Tap: save clipboard · Long press: open Keepi
+Tap: save clipboard · Double-tap or long press: open Keepi
 Screenshots
 Suggest saving the latest screenshot and light up the button
 Suggest saving what you copied when the app opens
@@ -20,6 +20,12 @@ Image saved to gallery
 Permission to save images is required
 Could not save the image
 Edit image
+How do I use Keepi?
+A simple guide with examples, in two minutes
+Start with your first save
+Copy any text or link from any app
+Tap the yellow button at the bottom right
+It shows up here instantly, ready whenever you need it
 Changes saved
 Could not edit the image
 Sign in to sync
@@ -52,7 +58,6 @@ Dark
 Save suggestions
 Data
 Help
-Help & how to use
 Note
 Continue with Google
 Quick save
@@ -119,9 +124,7 @@ Images
 New link in clipboard
 New text in clipboard
 Dismiss
-Nothing here yet
 No results
-Copy a text or link then open the app, or select any text and choose “Keepi” from the selection menu, or share content to it directly.
 Try another search term or change the filter.
 Link
 Image
@@ -157,7 +160,34 @@ Email already registered, sign in
 Password too short (6+ characters)
 Confirm your email first
 Connection failed, check your internet
-Keepi keeps your texts, links, images and video links in one organized place so you can find them fast, all with one touch of the floating button.
+With one touch... keep everything you want to come back to later!
+Texts and important information...
+Useful links and websites...
+Photos and screenshots...
+Links to posts and videos!
+No need to leave the app you are using!
+Share what you want to save with Keepi, or tap the floating save button, and it is saved at once and sorted automatically into the right tab: texts, links, images and video.
+What you save... you find when you need it!
+Instant search, categories, folders, tags, favorites and pinning, so you reach what you are looking for easily and fast.
+What you save is yours!
+Keep a backup of your texts and links, and restore it whenever you like, easily!
+Your privacy comes first!
+Use Keepi without an account and without internet. Your images stay on your phone, and sync between your devices and the web version is optional.
+🌍 Available in seven languages.
+Keepi... never lose anything that matters!
+Start in 3 steps
+text or a link in any app
+Tap the button
+yellow or floating
+Find it here
+on the main screen
+Main screen map
+Search and Settings
+Categories: texts, links, images, videos
+Your saved cards, newest first
+Yellow button to paste and save, + to add
+A helper memory inside your phone... to keep everything that matters with one touch!
+More details
 FAQ
 One organized place for everything you want to remember, ready when you need it.
 Video links
@@ -170,7 +200,7 @@ Saved!
 Turn it on now
 It takes seconds and saves you a lot
 Tap: saves what you copied
-Long press: opens Keepi
+Double-tap or long press: opens Keepi
 Drag it anywhere
 Lights up after a screenshot to save it
 Skip
@@ -183,36 +213,33 @@ Search results: {n} (list is filtered)
 items
 Today
 Yesterday
-Turn it on in Settings and allow Keepi to display over other apps. A small bubble then floats above any app.
-Copy any text or link, then tap the bubble: it is saved instantly and the bubble flashes to confirm.
-A long press opens Keepi. If the clipboard is empty, a normal tap opens Keepi too.
+The yellow button: copy any text or link, then open Keepi and tap the yellow button at the bottom right. Undo appears for a few seconds if it was a mistake.
+The floating button (fastest): turn it on in Settings and a small bubble appears over any app. Copy, then tap it, and it is saved without opening Keepi.
+Share: in any app tap Share and choose Keepi (images, links, text and videos).
+Also: select text in any app and choose Keepi from the menu, or tap the white + button to type text or add an image.
+Everything you save is inside Keepi itself, on the main screen as cards, newest first. Not in your gallery or files.
+The categories at the top show only texts, links, images or videos.
+Search covers text, tags and notes, and clears itself after 5 minutes away.
+Tap a card to open it: the full text, the link in your browser, the image full size, the video in its app.
+One tap: saves what you copied, and the bubble flashes to confirm.
+Double-tap or long press: opens Keepi. If the clipboard is empty, a single tap opens it too.
 Drag it anywhere you like; it snaps to the nearest edge.
 Inside Keepi itself, a tap takes you back to your previous app.
 Turn on “Suggest saving screenshots” in Settings.
 After a screenshot the bubble turns amber; tap it to save the screenshot.
 When you open Keepi, a “New screenshot” card offers Save or Dismiss, unless you already saved it with the bubble or Share.
-From any app: Share, then choose Keepi (text, links, images, video links).
-Select text in any app and choose Keepi from the menu.
-The yellow button (clipboard icon) at the bottom right pastes and saves what you copied in one tap, with an Undo button for a few seconds if it was a mistake.
-The white + button next to it lets you type text or add an image manually.
+Favorites and pins for important things: favorites have their own tab, and pinned cards stay at the top.
+Workspaces (Work, Study…) organize your cards; create them with the folder button in the workspace bar below the header.
+Tags #: type them separated by commas; tap a tag to see everything with it.
+Note: write your own comment (for videos: edit the caption).
 Save suggestions: Keepi shows what you just copied so you can save it in one tap.
-Text: what you type or copy; tap to read it in full, with copy, share and edit.
-Link: shows the site name and URL; tap to open.
-Image: stored on your phone; tap to view it full size.
-Video: saves the video link with its caption (not the video file itself) from YouTube, TikTok, Instagram and Facebook.
 Copy the content to the clipboard (text, links and videos).
 Edit image: crop and rotate; the edited copy replaces the original.
 Save to gallery: the image is saved to the Pictures/Keepi folder.
-Favorite: find it later in the Favorites tab.
-Pin: keeps the card at the top of the list.
-Note: write your own comment (for videos: edit the caption).
 Share: send the text, link or image to any app.
 More: tags and moving the card to a workspace.
 Delete: moves the card to Trash, with an Undo button for a few seconds.
 Swiping a card left or right deletes it too.
-Workspaces (Work, Study…) organize your cards; create them with the folder button in the workspace bar below the header.
-Tags #: type them separated by commas; tap a tag to see everything with it.
-Search covers text, tags and notes, and clears itself after 5 minutes away.
 Deleted items stay for 30 days: restore them, delete forever, or empty the trash from Settings.
 Sign in with Google or email to sync your items across your devices and the web.
 If you are not signed in, tap “Sign in to sync” at the top, or “Sign in” on the reminder card.
@@ -223,11 +250,11 @@ Dark, light or automatic mode, and the app language.
 Languages: Arabic, English, French, Spanish, Portuguese, Indonesian and Turkish.
 Backup: copy your data to the clipboard, keep it anywhere, and restore it later.
 The version number is shown at the bottom of Settings.
-Floating button: save with one touch
-More ways to save
-Card types
+Three ways to save
+Where do I find what I saved?
+The floating button in detail
+Organizing
 Card icons
-Workspaces, tags & search
 Appearance & data
 Does it save the video itself?
 No. It saves the video link and its caption only, so it does not use your phone storage. Tap the card to open the video in its app.
