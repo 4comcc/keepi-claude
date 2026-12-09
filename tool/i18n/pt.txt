@@ -207,16 +207,26 @@ Pular
 Ativar o botão flutuante
 Próximo
 Continuar sem ele
+Alguns itens foram salvos e outros falharam
+Imagem salva
+{n} imagens salvas
+{n} de {m} salvas; o restante falhou
+Não foi possível abrir as fotos
+Duas formas de adicionar fotos
+1) Daqui: escolha uma ou mais fotos da sua galeria.
+2) De qualquer app: abra uma foto ou captura, toque em “Compartilhar” e escolha Keepi.
+Entendi
 {n} itens restaurados
 {n} / 500 itens · as imagens ficam neste celular
 Resultados: {n} (lista filtrada)
 itens
 Hoje
 Ontem
+Adicionar foto
 O botão amarelo: copie qualquer texto ou link, abra o Keepi e toque no botão amarelo no canto inferior direito. Desfazer aparece por alguns segundos se foi engano.
 O botão flutuante (o mais rápido): ative nas Configurações e uma pequena bolha aparece sobre qualquer app. Copie, toque nela e pronto, salvo sem abrir o Keepi.
 Compartilhar: em qualquer app toque em Compartilhar e escolha o Keepi (imagens, links, textos e vídeos).
-Também: selecione um texto em qualquer app e escolha o Keepi no menu, ou toque no botão branco + para digitar um texto ou adicionar uma imagem.
+Também: selecione texto em qualquer app e escolha Keepi no menu, ou toque no botão branco + para digitar texto ou escolher uma ou mais fotos da galeria (sem precisar de permissão).
 Tudo o que você salva fica dentro do próprio Keepi, na tela principal em cartões, os mais recentes no topo. Não na galeria nem nos arquivos.
 As categorias no topo mostram só textos, links, imagens ou vídeos.
 A pesquisa abrange textos, tags e notas, e se limpa sozinha após 5 minutos fora.

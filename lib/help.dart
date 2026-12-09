@@ -27,8 +27,8 @@ const _secs = <_Sec>[
     _Line('المشاركة: من أي تطبيق اضغط «مشاركة» واختر Keepi (صور وروابط ونصوص وفيديو).',
         'Share: in any app tap Share and choose Keepi (images, links, text and videos).',
         Icons.share_rounded),
-    _Line('وأيضاً: حدّد نصاً في أي تطبيق واختر Keepi من القائمة، أو اضغط الزر الأبيض + لتكتب نصاً أو تضيف صورة.',
-        'Also: select text in any app and choose Keepi from the menu, or tap the white + button to type text or add an image.',
+    _Line('وأيضاً: حدّد نصاً في أي تطبيق واختر Keepi من القائمة، أو اضغط الزر الأبيض + لتكتب نصاً أو تختار صورة أو عدة صور من معرضك (دون أي إذن).',
+        'Also: select text in any app and choose Keepi from the menu, or tap the white + button to type text or pick one or more photos from your gallery (no permission needed).',
         Icons.add_rounded),
   ]),
   _Sec(Icons.manage_search_rounded, 'أين أجد ما حفظته؟', 'Where do I find what I saved?', [

@@ -27,6 +27,8 @@ object KStr {
         "تم الحفظ في Keepi" to listOf("Saved to Keepi", "Enregistré dans Keepi", "Guardado en Keepi", "Salvo no Keepi", "Disimpan ke Keepi", "Keepi'ye kaydedildi"),
         "لا توجد صورة" to listOf("No image", "Aucune image", "No hay imagen", "Nenhuma imagem", "Tidak ada gambar", "Görsel yok"),
         "تم حفظ الصورة في Keepi" to listOf("Image saved to Keepi", "Image enregistrée dans Keepi", "Imagen guardada en Keepi", "Imagem salva no Keepi", "Gambar disimpan ke Keepi", "Görsel Keepi'ye kaydedildi"),
+        "تم حفظ الصور في Keepi" to listOf("Images saved to Keepi", "Images enregistrées dans Keepi", "Imágenes guardadas en Keepi", "Imagens salvas no Keepi", "Gambar disimpan ke Keepi", "Görseller Keepi'ye kaydedildi"),
+        "تم حفظ بعض الصور وتعذّر الباقي" to listOf("Some images were saved, others failed", "Certaines images ont été enregistrées, d'autres ont échoué", "Se guardaron algunas imágenes y otras fallaron", "Algumas imagens foram salvas e outras falharam", "Sebagian gambar disimpan, sebagian gagal", "Bazı görseller kaydedildi, bazıları kaydedilemedi"),
         "تعذّر حفظ الصورة" to listOf("Could not save the image", "Impossible d'enregistrer l'image", "No se pudo guardar la imagen", "Não foi possível salvar a imagem", "Tidak dapat menyimpan gambar", "Görsel kaydedilemedi"),
     )
 

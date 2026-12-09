@@ -207,16 +207,26 @@ Atla
 Kayan düğmeyi aç
 İleri
 Onsuz devam et
+Bazı öğeler kaydedildi, bazıları kaydedilemedi
+Görsel kaydedildi
+{n} görsel kaydedildi
+{m} görselden {n} tanesi kaydedildi; kalanı başarısız oldu
+Fotoğraflar açılamadı
+Fotoğraf eklemenin iki yolu
+1) Buradan: galerinizden bir veya daha fazla fotoğraf seçin.
+2) Herhangi bir uygulamadan: bir fotoğraf veya ekran görüntüsü açın, “Paylaş”a dokunun, sonra Keepi'yi seçin.
+Anladım
 {n} öğe geri yüklendi
 {n} / 500 öğe · görseller bu telefonda kalır
 Arama sonuçları: {n} (liste filtreli)
 öğe
 Bugün
 Dün
+Fotoğraf ekle
 Sarı düğme: herhangi bir metni ya da bağlantıyı kopyalayın, Keepi'yi açıp sağ alttaki sarı düğmeye dokunun. Yanlışlıkla bastıysanız birkaç saniye Geri al görünür.
 Kayan düğme (en hızlısı): Ayarlar'dan açın, her uygulamanın üzerinde küçük bir balon belirir. Kopyalayın, balona dokunun; Keepi'yi açmadan kaydedilir.
 Paylaş: herhangi bir uygulamada Paylaş'a dokunup Keepi'yi seçin (görseller, bağlantılar, metinler ve videolar).
-Ayrıca: herhangi bir uygulamada metin seçip menüden Keepi'yi seçin ya da metin yazmak veya görsel eklemek için beyaz + düğmesine dokunun.
+Ayrıca: herhangi bir uygulamada metni seçip menüden Keepi'yi seçin veya beyaz + düğmesine dokunup metin yazın ya da galerinizden bir veya daha fazla fotoğraf seçin (izin gerekmez).
 Kaydettiğiniz her şey Keepi'nin içindedir; ana ekranda kartlar halinde, en yenisi üstte. Galeride ya da dosyalarda değil.
 Üstteki kategoriler yalnızca metinleri, bağlantıları, görselleri ya da videoları gösterir.
 Arama metinleri, etiketleri ve notları kapsar; 5 dakika uzak kaldıktan sonra kendiliğinden temizlenir.

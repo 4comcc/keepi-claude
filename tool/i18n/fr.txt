@@ -207,16 +207,26 @@ Passer
 Activer le bouton flottant
 Suivant
 Continuer sans
+Certains éléments ont été enregistrés, d'autres ont échoué
+Image enregistrée
+{n} images enregistrées
+{n} sur {m} enregistrées ; les autres ont échoué
+Impossible d'ouvrir les photos
+Deux façons d'ajouter des photos
+1) Ici : choisissez une ou plusieurs photos dans votre galerie.
+2) Depuis n'importe quelle appli : ouvrez une photo ou une capture, touchez « Partager », puis choisissez Keepi.
+Compris
 {n} éléments restaurés
 {n} / 500 éléments · les images restent sur ce téléphone
 Résultats : {n} (liste filtrée)
 éléments
 Aujourd'hui
 Hier
+Ajouter une photo
 Le bouton jaune : copiez un texte ou un lien, puis ouvrez Keepi et touchez le bouton jaune en bas à droite. Annuler s'affiche quelques secondes en cas d'erreur.
 Le bouton flottant (le plus rapide) : activez-le dans les Paramètres et une petite bulle apparaît par-dessus toutes les applis. Copiez, touchez-la, et c'est enregistré sans ouvrir Keepi.
 Partager : dans n'importe quelle appli, touchez Partager et choisissez Keepi (images, liens, textes et vidéos).
-Aussi : sélectionnez un texte dans n'importe quelle appli et choisissez Keepi dans le menu, ou touchez le bouton blanc + pour saisir un texte ou ajouter une image.
+Aussi : sélectionnez du texte dans n'importe quelle appli et choisissez Keepi dans le menu, ou touchez le bouton blanc + pour saisir du texte ou choisir une ou plusieurs photos dans votre galerie (aucune autorisation requise).
 Tout ce que vous enregistrez se trouve dans Keepi même, sur l'écran principal sous forme de cartes, les plus récentes en haut. Ni dans la galerie ni dans les fichiers.
 Les catégories en haut affichent seulement les textes, les liens, les images ou les vidéos.
 La recherche couvre les textes, les tags et les notes, et s'efface après 5 minutes d'absence.

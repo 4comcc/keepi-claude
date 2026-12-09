@@ -207,16 +207,26 @@ Lewati
 Aktifkan tombol mengambang
 Berikutnya
 Lanjut tanpa itu
+Sebagian item disimpan, sebagian gagal
+Gambar disimpan
+{n} gambar disimpan
+{n} dari {m} disimpan; sisanya gagal
+Tidak dapat membuka foto
+Dua cara menambahkan foto
+1) Dari sini: pilih satu atau beberapa foto dari galeri Anda.
+2) Dari aplikasi mana pun: buka foto atau tangkapan layar, ketuk “Bagikan”, lalu pilih Keepi.
+Mengerti
 {n} item dipulihkan
 {n} / 500 item · gambar tetap di ponsel ini
 Hasil pencarian: {n} (daftar difilter)
 item
 Hari ini
 Kemarin
+Tambah foto
 Tombol kuning: salin teks atau tautan apa pun, lalu buka Keepi dan ketuk tombol kuning di kanan bawah. Urungkan muncul beberapa detik jika tidak sengaja.
 Tombol mengambang (paling cepat): aktifkan di Setelan dan gelembung kecil muncul di atas aplikasi apa pun. Salin, lalu sentuh, dan tersimpan tanpa membuka Keepi.
 Bagikan: di aplikasi mana pun ketuk Bagikan lalu pilih Keepi (gambar, tautan, teks, dan video).
-Juga: pilih teks di aplikasi mana pun lalu pilih Keepi dari menu, atau ketuk tombol putih + untuk mengetik teks atau menambah gambar.
+Juga: pilih teks di aplikasi mana pun lalu pilih Keepi dari menu, atau ketuk tombol putih + untuk mengetik teks atau memilih satu atau beberapa foto dari galeri (tanpa izin).
 Semua yang Anda simpan ada di dalam Keepi sendiri, di layar utama sebagai kartu, terbaru di atas. Bukan di galeri atau file.
 Kategori di atas hanya menampilkan teks, tautan, gambar, atau video.
 Pencarian mencakup teks, tag, dan catatan, dan terhapus sendiri setelah 5 menit ditinggal.

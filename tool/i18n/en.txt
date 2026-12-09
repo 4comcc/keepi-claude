@@ -207,16 +207,26 @@ Skip
 Turn on the floating button
 Next
 Continue without it
+Some items were saved, others failed
+Image saved
+{n} images saved
+Saved {n} of {m}; the rest failed
+Could not open photos
+Two ways to add photos
+1) From here: pick one or more photos from your gallery.
+2) From any app: open a photo or screenshot, tap “Share”, then choose Keepi.
+Got it
 Restored {n} items
 {n} / 500 items · images stay on this phone
 Search results: {n} (list is filtered)
 items
 Today
 Yesterday
+Add photo
 The yellow button: copy any text or link, then open Keepi and tap the yellow button at the bottom right. Undo appears for a few seconds if it was a mistake.
 The floating button (fastest): turn it on in Settings and a small bubble appears over any app. Copy, then tap it, and it is saved without opening Keepi.
 Share: in any app tap Share and choose Keepi (images, links, text and videos).
-Also: select text in any app and choose Keepi from the menu, or tap the white + button to type text or add an image.
+Also: select text in any app and choose Keepi from the menu, or tap the white + button to type text or pick one or more photos from your gallery (no permission needed).
 Everything you save is inside Keepi itself, on the main screen as cards, newest first. Not in your gallery or files.
 The categories at the top show only texts, links, images or videos.
 Search covers text, tags and notes, and clears itself after 5 minutes away.

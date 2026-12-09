@@ -207,16 +207,26 @@ Omitir
 Activar el botón flotante
 Siguiente
 Continuar sin él
+Se guardaron algunos elementos y otros fallaron
+Imagen guardada
+{n} imágenes guardadas
+Se guardaron {n} de {m}; el resto falló
+No se pudieron abrir las fotos
+Dos formas de añadir fotos
+1) Desde aquí: elige una o más fotos de tu galería.
+2) Desde cualquier app: abre una foto o captura, toca «Compartir» y elige Keepi.
+Entendido
 {n} elementos restaurados
 {n} / 500 elementos · las imágenes se quedan en este teléfono
 Resultados: {n} (lista filtrada)
 elementos
 Hoy
 Ayer
+Añadir foto
 El botón amarillo: copia cualquier texto o enlace, abre Keepi y toca el botón amarillo abajo a la derecha. Deshacer aparece unos segundos si fue un error.
 El botón flotante (el más rápido): actívalo en Ajustes y aparece una pequeña burbuja sobre cualquier app. Copia, tócala y se guarda sin abrir Keepi.
 Compartir: en cualquier app toca Compartir y elige Keepi (imágenes, enlaces, textos y videos).
-También: selecciona texto en cualquier app y elige Keepi en el menú, o toca el botón blanco + para escribir texto o añadir una imagen.
+También: selecciona texto en cualquier app y elige Keepi en el menú, o toca el botón blanco + para escribir texto o elegir una o más fotos de tu galería (sin permisos).
 Todo lo que guardas está dentro de Keepi, en la pantalla principal como tarjetas, lo más reciente arriba. No en la galería ni en los archivos.
 Las categorías de arriba muestran solo textos, enlaces, imágenes o videos.
 La búsqueda abarca textos, etiquetas y notas, y se borra sola tras 5 minutos de ausencia.
