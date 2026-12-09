@@ -1,5 +1,5 @@
 Kayan düğme
-Dokun: panoyu kaydet · Çift dokun ya da uzun bas: Keepi'yi aç
+Dokun: panoyu kaydet · Uzun bas: Keepi'yi aç
 Ekran görüntüleri
 Son ekran görüntüsünü kaydetmeyi öner ve düğmeyi yak
 Uygulama açıldığında kopyaladığını kaydetmeyi öner
@@ -20,12 +20,6 @@ Görsel galeriye kaydedildi
 Görsel kaydetme izni gerekli
 Görsel kaydedilemedi
 Görseli düzenle
-Keepi'yi nasıl kullanırım?
-Örneklerle basit bir rehber, iki dakikada
-İlk kaydınızla başlayın
-Herhangi bir uygulamadan bir metin ya da bağlantı kopyalayın
-Sağ alttaki sarı düğmeye dokunun
-Hemen burada görünür, ihtiyacınız olduğunda hazır
 Değişiklikler kaydedildi
 Görsel düzenlenemedi
 Eşitlemek için giriş yap
@@ -58,6 +52,7 @@ Koyu
 Kaydetme önerileri
 Veriler
 Yardım
+Yardım ve kullanım
 Not
 Google ile devam et
 Hızlı kaydet
@@ -124,7 +119,9 @@ Görseller
 Panoda yeni bağlantı
 Panoda yeni metin
 Kapat
+Henüz burada bir şey yok
 Sonuç yok
+Bir metin ya da bağlantı kopyalayıp uygulamayı açın, ya da herhangi bir metni seçip menüden “Keepi”yi seçin, ya da içeriği doğrudan uygulamaya paylaşın.
 Başka bir kelime deneyin ya da filtreyi değiştirin.
 Bağlantı
 Görsel
@@ -160,34 +157,7 @@ E-posta zaten kayıtlı, giriş yapın
 Şifre çok kısa (en az 6 karakter)
 Önce e-postanızı onaylayın
 Bağlantı başarısız, internetinizi kontrol edin
-Tek dokunuşla… sonra dönmek istediğiniz her şeyi saklayın!
-Metinler ve önemli bilgiler…
-Faydalı bağlantılar ve siteler…
-Fotoğraflar ve ekran görüntüleri…
-Gönderi bağlantıları ve videolar!
-Kullandığınız uygulamadan çıkmanıza gerek yok!
-Kaydetmek istediğinizi Keepi ile paylaşın ya da yüzen kaydet düğmesine dokunun; anında kaydedilir ve otomatik olarak uygun sekmeye ayrılır: metinler, bağlantılar, görseller ve videolar.
-Kaydettiğiniz şey… ihtiyaç duyduğunuzda elinizin altında!
-Anlık arama, kategoriler, klasörler, etiketler, favoriler ve sabitleme; aradığınıza kolay ve hızlı ulaşın.
-Kaydettikleriniz size ait!
-Metinlerinizin ve bağlantılarınızın yedeğini alın, istediğiniz zaman kolayca geri yükleyin!
-Gizliliğiniz önce gelir!
-Keepi’yi hesapsız ve internetsiz kullanın. Görselleriniz telefonunuzda kalır; cihazlarınız ve web sürümü arasındaki senkronizasyon isteğe bağlıdır.
-🌍 Yedi dilde mevcut.
-Keepi… önemli hiçbir şeyi kaybetmeyin!
-3 adımda başlayın
-herhangi bir uygulamada metin ya da bağlantı
-Düğmeye dokunun
-sarı ya da kayan
-Burada bulun
-ana ekranda
-Ana ekran haritası
-Arama ve Ayarlar
-Kategoriler: metinler, bağlantılar, görseller, videolar
-Kaydettiğiniz kartlar, en yenisi önce
-Yapıştırıp kaydetmek için sarı düğme, eklemek için +
-Telefonunuzun içinde yardımcı bir hafıza… önemli her şeyi tek dokunuşla saklamak için!
-Daha fazla ayrıntı
+Keepi metinlerinizi, bağlantılarınızı, görsellerinizi ve video bağlantılarınızı tek ve düzenli bir yerde tutar; hepsini hızla bulursunuz, üstelik kayan düğmeye tek dokunuşla.
 SSS
 Hatırlamak istediğiniz her şey için tek ve düzenli bir yer, ihtiyacınız olduğunda hazır.
 Video bağlantıları
@@ -200,7 +170,7 @@ Kaydedildi!
 Hemen açın
 Birkaç saniye sürer ve size çok zaman kazandırır
 Dokun: kopyaladığını kaydeder
-Çift dokun ya da uzun bas: Keepi'yi açar
+Uzun bas: Keepi'yi açar
 İstediğin yere sürükle
 Ekran görüntüsünden sonra kaydetmen için yanar
 Atla
@@ -213,33 +183,36 @@ Arama sonuçları: {n} (liste filtreli)
 öğe
 Bugün
 Dün
-Sarı düğme: herhangi bir metni ya da bağlantıyı kopyalayın, Keepi'yi açıp sağ alttaki sarı düğmeye dokunun. Yanlışlıkla bastıysanız birkaç saniye Geri al görünür.
-Kayan düğme (en hızlısı): Ayarlar'dan açın, her uygulamanın üzerinde küçük bir balon belirir. Kopyalayın, balona dokunun; Keepi'yi açmadan kaydedilir.
-Paylaş: herhangi bir uygulamada Paylaş'a dokunup Keepi'yi seçin (görseller, bağlantılar, metinler ve videolar).
-Ayrıca: herhangi bir uygulamada metin seçip menüden Keepi'yi seçin ya da metin yazmak veya görsel eklemek için beyaz + düğmesine dokunun.
-Kaydettiğiniz her şey Keepi'nin içindedir; ana ekranda kartlar halinde, en yenisi üstte. Galeride ya da dosyalarda değil.
-Üstteki kategoriler yalnızca metinleri, bağlantıları, görselleri ya da videoları gösterir.
-Arama metinleri, etiketleri ve notları kapsar; 5 dakika uzak kaldıktan sonra kendiliğinden temizlenir.
-Açmak için bir karta dokunun: metnin tamamı, tarayıcıda bağlantı, tam boyutta görsel, kendi uygulamasında video.
-Tek dokunuş: kopyaladığınızı kaydeder, balon onay için yanıp söner.
-Çift dokun ya da uzun bas: Keepi'yi açar. Pano boşsa tek dokunuş da açar.
+Ayarlar'dan açın ve Keepi'nin diğer uygulamaların üzerinde görünmesine izin verin. Böylece küçük bir balon her uygulamanın üzerinde süzülür.
+Herhangi bir metni ya da bağlantıyı kopyalayıp balona dokunun: anında kaydedilir ve balon onay için yanıp söner.
+Uzun basmak Keepi'yi açar. Pano boşsa normal dokunuş da Keepi'yi açar.
 İstediğiniz yere sürükleyin; en yakın kenara yapışır.
 Keepi'nin içindeyken bir dokunuş sizi önceki uygulamaya döndürür.
 Ayarlar'dan “Ekran görüntüsünü kaydetmeyi öner”i açın.
 Ekran görüntüsünden sonra balon kehribar rengine döner; görüntüyü kaydetmek için dokunun.
 Keepi'yi açtığınızda “Yeni ekran görüntüsü” kartı Kaydet ya da Kapat seçeneği sunar; balon ya da Paylaş ile zaten kaydettiyseniz görünmez.
-Önemli şeyler için favoriler ve sabitleme: favorilerin kendi sekmesi var, sabitlenen kartlar üstte kalır.
-Alanlar (İş, Ders…) kartlarınızı düzenler; başlığın altındaki alan çubuğundaki klasör düğmesiyle oluşturun.
-Etiketler #: virgülle ayırarak yazın; bir etikete dokunarak onu taşıyan her şeyi görün.
-Not: kendi yorumunuzu yazın (videolarda: açıklamayı düzenleyin).
+Herhangi bir uygulamadan: Paylaş'a dokunup Keepi'yi seçin (metinler, bağlantılar, görseller, video bağlantıları).
+Herhangi bir uygulamada metin seçip menüden Keepi'yi seçin.
+Sağ alttaki sarı düğme (pano simgesi) kopyaladığınızı tek dokunuşla yapıştırıp kaydeder; yanlışlıkla bastıysanız birkaç saniye Geri al düğmesi görünür.
+Yanındaki beyaz + düğmesiyle metin yazabilir ya da elle görsel ekleyebilirsiniz.
 Kaydetme önerileri: Keepi az önce kopyaladığınızı gösterir, tek dokunuşla kaydedersiniz.
+Metin: yazdığınız ya da kopyaladığınız şey; tamamını okumak için dokunun, kopyalama, paylaşma ve düzenleme ile.
+Bağlantı: site adını ve URL'yi gösterir; açmak için dokunun.
+Görsel: telefonunuzda saklanır; tam boyutta görmek için dokunun.
+Video: YouTube, TikTok, Instagram ve Facebook'tan video bağlantısını açıklamasıyla kaydeder (video dosyasının kendisini değil).
 İçeriği panoya kopyala (metinler, bağlantılar ve videolar).
 Görseli düzenle: kırp ve döndür; düzenlenen kopya orijinalin yerini alır.
 Galeriye kaydet: görsel Pictures/Keepi klasörüne kaydedilir.
+Favori: sonra Favoriler sekmesinde bulun.
+Sabitle: kartı listenin en üstünde tutar.
+Not: kendi yorumunuzu yazın (videolarda: açıklamayı düzenleyin).
 Paylaş: metni, bağlantıyı ya da görseli herhangi bir uygulamaya gönderin.
 Diğer: etiketler ve kartı bir alana taşıma.
 Sil: kartı çöp kutusuna taşır, birkaç saniye Geri al düğmesi görünür.
 Kartı sola ya da sağa kaydırmak da onu siler.
+Alanlar (İş, Ders…) kartlarınızı düzenler; başlığın altındaki alan çubuğundaki klasör düğmesiyle oluşturun.
+Etiketler #: virgülle ayırarak yazın; bir etikete dokunarak onu taşıyan her şeyi görün.
+Arama metinleri, etiketleri ve notları kapsar; 5 dakika uzak kaldıktan sonra kendiliğinden temizlenir.
 Silinen öğeler 30 gün kalır: geri yükleyin, kalıcı olarak silin ya da Ayarlar'dan çöp kutusunu boşaltın.
 Öğelerinizi cihazlarınız ve web arasında eşitlemek için Google ya da e-postayla giriş yapın.
 Giriş yapmadıysanız üstteki “Eşitlemek için giriş yap”a ya da hatırlatma kartındaki “Giriş yap”a dokunun.
@@ -250,11 +223,11 @@ Koyu, açık ya da otomatik mod ve uygulama dili.
 Diller: Arapça, İngilizce, Fransızca, İspanyolca, Portekizce, Endonezce ve Türkçe.
 Yedek: verilerinizi panoya kopyalayın, istediğiniz yerde saklayın ve sonra geri yükleyin.
 Sürüm numarası Ayarlar'ın en altında görünür.
-Kaydetmenin üç yolu
-Kaydettiklerimi nerede bulurum?
-Kayan düğme ayrıntılı
-Düzenleme
+Kayan düğme: tek dokunuşla kaydet
+Kaydetmenin diğer yolları
+Kart türleri
 Kart simgeleri
+Alanlar, etiketler ve arama
 Görünüm ve veriler
 Videonun kendisini kaydeder mi?
 Hayır. Yalnızca video bağlantısını ve açıklamasını kaydeder, bu yüzden telefon depolamanızı kullanmaz. Videoyu kendi uygulamasında açmak için karta dokunun.

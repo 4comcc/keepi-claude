@@ -131,7 +131,7 @@ class _AuthViewState extends State<AuthView> {
                     ),
                     const SizedBox(height: 8),
                     const Text('Keepi',
-                        style: TextStyle(fontFamily: 'Tajawal', 
+                        style: TextStyle(
                             color: Colors.white,
                             fontSize: 26,
                             height: 1.1,

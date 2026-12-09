@@ -1,5 +1,5 @@
 Botão flutuante
-Toque: salvar a área de transferência · Toque duplo ou longo: abrir o Keepi
+Toque: salvar a área de transferência · Toque longo: abrir o Keepi
 Capturas de tela
 Sugerir salvar a última captura e acender o botão
 Sugerir salvar o que você copiou ao abrir o app
@@ -20,12 +20,6 @@ Imagem salva na galeria
 É necessária permissão para salvar imagens
 Não foi possível salvar a imagem
 Editar imagem
-Como uso o Keepi?
-Um guia simples com exemplos, em dois minutos
-Comece com seu primeiro salvamento
-Copie qualquer texto ou link de qualquer app
-Toque no botão amarelo no canto inferior direito
-Aparece aqui na hora, pronto quando você precisar
 Alterações salvas
 Não foi possível editar a imagem
 Entre para sincronizar
@@ -58,6 +52,7 @@ Escuro
 Sugestões de salvamento
 Dados
 Ajuda
+Ajuda e como usar
 Nota
 Continuar com o Google
 Salvamento rápido
@@ -124,7 +119,9 @@ Imagens
 Novo link na área de transferência
 Novo texto na área de transferência
 Dispensar
+Nada aqui ainda
 Nenhum resultado
+Copie um texto ou link e abra o app, ou selecione qualquer texto e escolha “Keepi” no menu, ou compartilhe conteúdo direto com o app.
 Tente outro termo ou mude o filtro.
 Link
 Imagem
@@ -160,34 +157,7 @@ E-mail já cadastrado, entre
 Senha muito curta (mín. 6 caracteres)
 Confirme seu e-mail primeiro
 Falha na conexão, verifique sua internet
-Com um só toque… guarde tudo o que quiser rever mais tarde!
-Textos e informações importantes…
-Links e sites úteis…
-Fotos e capturas de tela…
-Links de publicações e vídeos!
-Não é preciso sair do aplicativo que você está usando!
-Compartilhe o que quiser guardar com o Keepi, ou toque no botão flutuante, e tudo é salvo na hora e organizado automaticamente na aba certa: textos, links, imagens e vídeos.
-O que você guarda… você encontra quando precisar!
-Busca instantânea, categorias, pastas, etiquetas, favoritos e fixação, para chegar ao que procura com facilidade e rapidez.
-O que você guarda é seu!
-Mantenha uma cópia de segurança dos seus textos e links, e restaure quando quiser, com facilidade!
-Sua privacidade em primeiro lugar!
-Use o Keepi sem conta e sem internet. Suas imagens ficam no seu celular, e a sincronização entre seus dispositivos e a versão web é opcional.
-🌍 Disponível em sete idiomas.
-Keepi… não perca nada do que importa!
-Comece em 3 passos
-um texto ou link em qualquer app
-Toque no botão
-amarelo ou flutuante
-Encontre aqui
-na tela principal
-Mapa da tela principal
-Pesquisa e Configurações
-Categorias: textos, links, imagens, vídeos
-Seus cartões salvos, os mais recentes primeiro
-Botão amarelo para colar e salvar, + para adicionar
-Uma memória de apoio dentro do seu celular… para guardar tudo o que importa com um só toque!
-Mais detalhes
+O Keepi guarda seus textos, links, imagens e links de vídeo em um só lugar organizado para você encontrá-los rápido, tudo com um toque do botão flutuante.
 Perguntas frequentes
 Um só lugar organizado para tudo o que você quer lembrar, pronto quando precisar.
 Links de vídeo
@@ -200,7 +170,7 @@ Salvo!
 Ative agora
 Leva segundos e economiza muito
 Toque: salva o que você copiou
-Toque duplo ou longo: abre o Keepi
+Toque longo: abre o Keepi
 Arraste para onde quiser
 Acende após uma captura de tela para salvá-la
 Pular
@@ -213,33 +183,36 @@ Resultados: {n} (lista filtrada)
 itens
 Hoje
 Ontem
-O botão amarelo: copie qualquer texto ou link, abra o Keepi e toque no botão amarelo no canto inferior direito. Desfazer aparece por alguns segundos se foi engano.
-O botão flutuante (o mais rápido): ative nas Configurações e uma pequena bolha aparece sobre qualquer app. Copie, toque nela e pronto, salvo sem abrir o Keepi.
-Compartilhar: em qualquer app toque em Compartilhar e escolha o Keepi (imagens, links, textos e vídeos).
-Também: selecione um texto em qualquer app e escolha o Keepi no menu, ou toque no botão branco + para digitar um texto ou adicionar uma imagem.
-Tudo o que você salva fica dentro do próprio Keepi, na tela principal em cartões, os mais recentes no topo. Não na galeria nem nos arquivos.
-As categorias no topo mostram só textos, links, imagens ou vídeos.
-A pesquisa abrange textos, tags e notas, e se limpa sozinha após 5 minutos fora.
-Toque num cartão para abrir: o texto inteiro, o link no navegador, a imagem em tamanho cheio, o vídeo no app dele.
-Um toque: salva o que você copiou, e a bolha pisca para confirmar.
-Toque duplo ou longo: abre o Keepi. Se a área de transferência estiver vazia, um toque também abre.
+Ative nas Configurações e permita que o Keepi apareça sobre outros apps. Uma pequena bolha passa a flutuar sobre qualquer app.
+Copie qualquer texto ou link e toque na bolha: ele é salvo na hora e a bolha pisca para confirmar.
+Um toque longo abre o Keepi. Se a área de transferência estiver vazia, um toque normal também abre o Keepi.
 Arraste para onde quiser; ela se encaixa na borda mais próxima.
 Dentro do próprio Keepi, um toque leva você de volta ao app anterior.
 Ative “Sugerir salvar capturas de tela” nas Configurações.
 Após uma captura, a bolha fica âmbar; toque nela para salvar a captura.
 Ao abrir o Keepi, um cartão “Nova captura de tela” oferece Salvar ou Dispensar, a menos que você já a tenha salvo com a bolha ou Compartilhar.
-Favoritos e fixados para o que importa: os favoritos têm sua aba, e os cartões fixados ficam no topo.
-Os espaços (Trabalho, Estudos…) organizam seus cartões; crie-os com o botão de pasta na barra de espaços abaixo do cabeçalho.
-Tags #: digite-as separadas por vírgulas; toque em uma tag para ver tudo o que a tem.
-Nota: escreva seu próprio comentário (em vídeos: editar a legenda).
+De qualquer app: Compartilhar e escolha o Keepi (textos, links, imagens, links de vídeo).
+Selecione um texto em qualquer app e escolha o Keepi no menu.
+O botão amarelo (ícone de área de transferência), no canto inferior direito, cola e salva o que você copiou com um toque, com um botão Desfazer por alguns segundos se foi engano.
+O botão branco + ao lado permite digitar um texto ou adicionar uma imagem manualmente.
 Sugestões de salvamento: o Keepi mostra o que você acabou de copiar para salvar com um toque.
+Texto: o que você digita ou copia; toque para ler por inteiro, com copiar, compartilhar e editar.
+Link: mostra o nome do site e a URL; toque para abrir.
+Imagem: guardada no seu celular; toque para ver em tamanho cheio.
+Vídeo: salva o link do vídeo com a legenda (não o arquivo de vídeo) do YouTube, TikTok, Instagram e Facebook.
 Copiar o conteúdo para a área de transferência (textos, links e vídeos).
 Editar imagem: cortar e girar; a cópia editada substitui a original.
 Salvar na galeria: a imagem é salva na pasta Pictures/Keepi.
+Favoritar: encontre depois na aba Favoritos.
+Fixar: mantém o cartão no topo da lista.
+Nota: escreva seu próprio comentário (em vídeos: editar a legenda).
 Compartilhar: envie o texto, o link ou a imagem para qualquer app.
 Mais: tags e mover o cartão para um espaço.
 Excluir: move o cartão para a lixeira, com um botão Desfazer por alguns segundos.
 Deslizar um cartão para a esquerda ou para a direita também o exclui.
+Os espaços (Trabalho, Estudos…) organizam seus cartões; crie-os com o botão de pasta na barra de espaços abaixo do cabeçalho.
+Tags #: digite-as separadas por vírgulas; toque em uma tag para ver tudo o que a tem.
+A pesquisa abrange textos, tags e notas, e se limpa sozinha após 5 minutos fora.
 Os itens excluídos ficam 30 dias: restaure-os, exclua para sempre ou esvazie a lixeira nas Configurações.
 Entre com o Google ou com e-mail para sincronizar seus itens entre seus dispositivos e a web.
 Se você não entrou, toque em “Entre para sincronizar” no topo, ou em “Entrar” no cartão de lembrete.
@@ -250,11 +223,11 @@ Modo escuro, claro ou automático, e o idioma do app.
 Idiomas: árabe, inglês, francês, espanhol, português, indonésio e turco.
 Backup: copie seus dados para a área de transferência, guarde onde quiser e restaure depois.
 O número da versão aparece no fim das Configurações.
-Três formas de salvar
-Onde encontro o que salvei?
-O botão flutuante em detalhe
-Organizar
+Botão flutuante: salve com um toque
+Mais formas de salvar
+Tipos de cartão
 Ícones do cartão
+Espaços, tags e pesquisa
 Aparência e dados
 Ele salva o vídeo em si?
 Não. Ele salva só o link do vídeo e a legenda, então não usa o armazenamento do celular. Toque no cartão para abrir o vídeo no app dele.

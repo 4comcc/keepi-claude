@@ -44,9 +44,6 @@ Future<void> main() async {
 }
 
 /// هوية كويك كيب: أخضر مائل للزمردي + كهرماني.
-/// خط الشعار (اسم Keepi فقط). بقية النصوص بخط النظام.
-const kBrandFont = 'Tajawal';
-
 class Brand {
   static const tealLight = Color(0xFF2BA58A);
   static const tealMid = Color(0xFF1E6F5C);
@@ -87,14 +84,14 @@ class QuickKeepApp extends StatelessWidget {
     );
     return ThemeData(
       useMaterial3: true,
-      // خط النظام للواجهة والقراءة؛ Tajawal للشعار فقط (kBrandFont)
+      fontFamily: 'Tajawal',
       colorScheme: scheme,
       scaffoldBackgroundColor: dark ? Brand.bgDark : Brand.bgLight,
       snackBarTheme: SnackBarThemeData(
         behavior: SnackBarBehavior.floating,
         backgroundColor: dark ? const Color(0xFF244036) : Brand.tealDarkest,
         contentTextStyle:
-            const TextStyle(color: Colors.white),
+            const TextStyle(fontFamily: 'Tajawal', color: Colors.white),
         actionTextColor: Brand.amber,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
       ),
@@ -460,7 +457,6 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     WidgetsBinding.instance.removeObserver(this);
     _shareSub?.cancel();
     _undoTimer?.cancel();
-    _pasteOkTimer?.cancel();
     _search.dispose();
     super.dispose();
   }
@@ -600,16 +596,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     }
     setState(() => _suggestion = null);
     await _addTextWithUndo(text, tr('تم اللصق والحفظ'));
-    // تأكيد بصري: أيقونة الزر تصبح ✓ لثانية، مثل الزر العائم.
-    _pasteOkTimer?.cancel();
-    if (mounted) setState(() => _pasteOk = true);
-    _pasteOkTimer = Timer(const Duration(seconds: 1), () {
-      if (mounted) setState(() => _pasteOk = false);
-    });
   }
-
-  bool _pasteOk = false;
-  Timer? _pasteOkTimer;
 
   Future<void> _pickImage(ImageSource src) async {
     final x = await ImagePicker().pickImage(source: src, imageQuality: 85);
@@ -995,44 +982,6 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                     shrinkWrap: true,
                     padding: const EdgeInsets.only(bottom: 14),
                     children: [
-                      // المساعدة أول شيء في الإعدادات: أكثر ما يحتاجه المستخدم الجديد.
-                      Padding(
-                        padding: const EdgeInsets.fromLTRB(16, 4, 16, 2),
-                        child: Material(
-                          color: Brand.amber.withValues(alpha: 0.16),
-                          borderRadius: BorderRadius.circular(16),
-                          child: InkWell(
-                            borderRadius: BorderRadius.circular(16),
-                            onTap: _helpSheet,
-                            child: Padding(
-                              padding: const EdgeInsets.all(14),
-                              child: Row(children: [
-                                const Icon(Icons.lightbulb_rounded,
-                                    color: Brand.amber, size: 28),
-                                const SizedBox(width: 12),
-                                Expanded(
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      Text(tr('كيف أستخدم Keepi؟'),
-                                          style: const TextStyle(
-                                              fontSize: 16,
-                                              fontWeight: FontWeight.w800)),
-                                      Text(tr('شرح بسيط بالأمثلة في دقيقتين'),
-                                          style: TextStyle(
-                                              fontSize: 12.5, color: muted)),
-                                    ],
-                                  ),
-                                ),
-                                Icon(Icons.chevron_right_rounded,
-                                    color: muted,
-                                    textDirection: Directionality.of(ctx)),
-                              ]),
-                            ),
-                          ),
-                        ),
-                      ),
                       section(tr('الحساب'), [
                         tile(Icons.cloud_sync_outlined,
                             tr('الحساب والمزامنة'), _accountSheet,
@@ -1044,7 +993,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                         toggle(
                             Icons.bubble_chart_rounded,
                             tr('الزر العائم'),
-                            tr('ضغطة: حفظ الحافظة · ضغطتان أو مطوّلة: فتح Keepi'),
+                            tr('ضغطة: حفظ الحافظة · مطوّلة: فتح Keepi'),
                             _bubbleOn,
                             _toggleBubble),
                         if (!kIsWeb && !kStore)
@@ -1121,6 +1070,10 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                             _exportBackup),
                         tile(Icons.download_rounded,
                             tr('استعادة من الحافظة'), _importBackup),
+                      ]),
+                      section(tr('المساعدة'), [
+                        tile(Icons.help_outline_rounded,
+                            tr('مساعدة وطريقة الاستخدام'), _helpSheet),
                       ]),
                       Padding(
                         padding: const EdgeInsets.only(top: 14),
@@ -2375,33 +2328,20 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
               Tooltip(
                 message: tr('لصق'),
                 child: Material(
-                  color: _pasteOk ? Brand.tealMid : Brand.amber,
+                  color: Brand.amber,
                   elevation: 4,
                   shape: const CircleBorder(),
-                  animationDuration: const Duration(milliseconds: 200),
                   child: InkWell(
                     customBorder: const CircleBorder(),
                     onTap: () {
                       _hideUndo();
                       _pasteAndSave();
                     },
-                    child: SizedBox(
+                    child: const SizedBox(
                       width: 52,
                       height: 52,
-                      child: AnimatedSwitcher(
-                        duration: const Duration(milliseconds: 200),
-                        transitionBuilder: (c, a) =>
-                            ScaleTransition(scale: a, child: c),
-                        child: _pasteOk
-                            ? const Icon(Icons.check_rounded,
-                                key: ValueKey('ok'),
-                                size: 28,
-                                color: Colors.white)
-                            : const Icon(Icons.content_paste_go_rounded,
-                                key: ValueKey('paste'),
-                                size: 24,
-                                color: Brand.onAmber),
-                      ),
+                      child: Icon(Icons.content_paste_go_rounded,
+                          size: 24, color: Brand.onAmber),
                     ),
                   ),
                 ),
@@ -2499,7 +2439,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                 children: [
                   Text('Keepi',
                       textDirection: TextDirection.ltr,
-                      style: TextStyle(fontFamily: kBrandFont, 
+                      style: TextStyle(
                           color: white,
                           fontSize: 21,
                           letterSpacing: 0.2,
@@ -2808,56 +2748,24 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
             ),
             const SizedBox(height: 22),
             Text(
-              noItems ? tr('ابدأ بأول حفظ') : tr('لا توجد نتائج'),
+              noItems ? tr('لا يوجد شيء هنا بعد') : tr('لا توجد نتائج'),
               style:
                   const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
             ),
-            const SizedBox(height: 12),
-            if (noItems) ...[
-              // إرشاد المستخدم الجديد: ثلاث خطوات بدل شاشة فارغة.
-              for (final (n, t) in [
-                ('1', tr('انسخ أي نص أو رابط من أي تطبيق')),
-                ('2', tr('اضغط الزر الأصفر أسفل يمين الشاشة')),
-                ('3', tr('يظهر هنا فوراً، وتجده متى احتجته')),
-              ])
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 10),
-                  child: Row(children: [
-                    Container(
-                      width: 28,
-                      height: 28,
-                      alignment: Alignment.center,
-                      decoration: const BoxDecoration(
-                          color: Brand.amber, shape: BoxShape.circle),
-                      child: Text(n,
-                          style: const TextStyle(
-                              fontWeight: FontWeight.w800,
-                              color: Brand.onAmber)),
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                        child: Text(t, style: const TextStyle(fontSize: 15))),
-                  ]),
-                ),
-              const SizedBox(height: 4),
-              TextButton.icon(
-                onPressed: _helpSheet,
-                icon: const Icon(Icons.lightbulb_outline_rounded, size: 20),
-                label: Text(tr('كيف أستخدم Keepi؟'),
-                    style: const TextStyle(fontWeight: FontWeight.w700)),
+            const SizedBox(height: 8),
+            Text(
+              noItems
+                  ? tr('انسخ نصاً أو رابطاً ثم افتح التطبيق، أو حدّد أي نص واختر «Keepi» من قائمة التحديد، أو شارك محتوى إليه مباشرة.')
+                  : tr('جرّب كلمة بحث أخرى أو غيّر التصنيف.'),
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                height: 1.6,
+                color: Theme.of(context)
+                    .colorScheme
+                    .onSurface
+                    .withValues(alpha: 0.65),
               ),
-            ] else
-              Text(
-                tr('جرّب كلمة بحث أخرى أو غيّر التصنيف.'),
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  height: 1.6,
-                  color: Theme.of(context)
-                      .colorScheme
-                      .onSurface
-                      .withValues(alpha: 0.65),
-                ),
-              ),
+            ),
           ],
         ),
       ),
