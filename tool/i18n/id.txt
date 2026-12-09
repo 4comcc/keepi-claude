@@ -204,6 +204,7 @@ Ketuk dua kali atau tekan lama: membuka Keepi
 Ketuk dua kali: menangkap layar dan menyimpannya
 Tekan lama: membuka Keepi
 Seret ke mana saja
+Pilih teks, lalu ⋮ lalu Keepi: tersimpan tanpa menyalin
 Menyala setelah tangkapan layar agar bisa disimpan
 Lewati
 Aktifkan tombol mengambang
@@ -229,6 +230,7 @@ Tambah foto
 Tombol kuning: salin teks atau tautan apa pun, lalu buka Keepi dan ketuk tombol kuning di kanan bawah. Urungkan muncul beberapa detik jika tidak sengaja.
 Tombol mengambang (paling cepat): aktifkan di Setelan dan gelembung kecil muncul di atas aplikasi apa pun. Salin, lalu sentuh, dan tersimpan tanpa membuka Keepi.
 Bagikan: di aplikasi mana pun ketuk Bagikan lalu pilih Keepi (gambar, tautan, teks, dan video).
+Pilih teks di aplikasi mana pun, ketuk ⋮ (tiga titik) di bilah pilihan lalu pilih Keepi: teks langsung tersimpan tanpa menyalin.
 Juga: pilih teks di aplikasi mana pun lalu pilih Keepi dari menu, atau ketuk tombol putih + untuk mengetik teks atau memilih satu atau beberapa foto dari galeri (tanpa izin).
 Semua yang Anda simpan ada di dalam Keepi sendiri, di layar utama sebagai kartu, terbaru di atas. Bukan di galeri atau file.
 Kategori di atas hanya menampilkan teks, tautan, gambar, atau video.

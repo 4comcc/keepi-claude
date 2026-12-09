@@ -204,6 +204,7 @@ Double appui ou appui long : ouvre Keepi
 Double appui : capture l'écran et l'enregistre
 Appui long : ouvre Keepi
 Déplacez-la où vous voulez
+Sélectionnez du texte, puis ⋮ puis Keepi : enregistré sans copier
 S'allume après une capture d'écran pour l'enregistrer
 Passer
 Activer le bouton flottant
@@ -229,6 +230,7 @@ Ajouter une photo
 Le bouton jaune : copiez un texte ou un lien, puis ouvrez Keepi et touchez le bouton jaune en bas à droite. Annuler s'affiche quelques secondes en cas d'erreur.
 Le bouton flottant (le plus rapide) : activez-le dans les Paramètres et une petite bulle apparaît par-dessus toutes les applis. Copiez, touchez-la, et c'est enregistré sans ouvrir Keepi.
 Partager : dans n'importe quelle appli, touchez Partager et choisissez Keepi (images, liens, textes et vidéos).
+Sélectionnez du texte dans n'importe quelle appli, touchez ⋮ (les trois points) dans la barre de sélection et choisissez Keepi : le texte est enregistré aussitôt, sans copier.
 Aussi : sélectionnez du texte dans n'importe quelle appli et choisissez Keepi dans le menu, ou touchez le bouton blanc + pour saisir du texte ou choisir une ou plusieurs photos dans votre galerie (aucune autorisation requise).
 Tout ce que vous enregistrez se trouve dans Keepi même, sur l'écran principal sous forme de cartes, les plus récentes en haut. Ni dans la galerie ni dans les fichiers.
 Les catégories en haut affichent seulement les textes, les liens, les images ou les vidéos.

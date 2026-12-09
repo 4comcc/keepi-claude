@@ -204,6 +204,7 @@ Double-tap or long press: opens Keepi
 Double-tap: captures the screen and saves it
 Long press: opens Keepi
 Drag it anywhere
+Select text, then ⋮ then Keepi: saved without copying
 Lights up after a screenshot to save it
 Skip
 Turn on the floating button
@@ -229,6 +230,7 @@ Add photo
 The yellow button: copy any text or link, then open Keepi and tap the yellow button at the bottom right. Undo appears for a few seconds if it was a mistake.
 The floating button (fastest): turn it on in Settings and a small bubble appears over any app. Copy, then tap it, and it is saved without opening Keepi.
 Share: in any app tap Share and choose Keepi (images, links, text and videos).
+Select text in any app, then tap ⋮ (the three dots) in the selection bar and choose Keepi: the text is saved right away, no copying needed.
 Also: select text in any app and choose Keepi from the menu, or tap the white + button to type text or pick one or more photos from your gallery (no permission needed).
 Everything you save is inside Keepi itself, on the main screen as cards, newest first. Not in your gallery or files.
 The categories at the top show only texts, links, images or videos.

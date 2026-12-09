@@ -175,6 +175,7 @@ class _IntroViewState extends State<IntroView> {
           row(Icons.open_in_new_rounded, tx('ضغطة مطوّلة: تفتح Keepi', 'Long press: opens Keepi')),
           ],
           row(Icons.open_with_rounded, tx('اسحبها حيث تريد', 'Drag it anywhere')),
+          row(Icons.text_fields_rounded, tx('حدّد نصاً ثم ⋮ ثم Keepi: يُحفظ دون نسخ', 'Select text, then ⋮ then Keepi: saved without copying')),
           if (!kStore)
           row(Icons.screenshot_rounded, tx('تلوّن عند لقطة الشاشة لتحفظها', 'Lights up after a screenshot to save it')),
         ]),

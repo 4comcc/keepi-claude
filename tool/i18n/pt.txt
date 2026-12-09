@@ -204,6 +204,7 @@ Toque duplo ou longo: abre o Keepi
 Toque duplo: captura a tela e salva
 Toque longo: abre o Keepi
 Arraste para onde quiser
+Selecione o texto, depois ⋮ e Keepi: salvo sem copiar
 Acende após uma captura de tela para salvá-la
 Pular
 Ativar o botão flutuante
@@ -229,6 +230,7 @@ Adicionar foto
 O botão amarelo: copie qualquer texto ou link, abra o Keepi e toque no botão amarelo no canto inferior direito. Desfazer aparece por alguns segundos se foi engano.
 O botão flutuante (o mais rápido): ative nas Configurações e uma pequena bolha aparece sobre qualquer app. Copie, toque nela e pronto, salvo sem abrir o Keepi.
 Compartilhar: em qualquer app toque em Compartilhar e escolha o Keepi (imagens, links, textos e vídeos).
+Selecione texto em qualquer app, toque em ⋮ (os três pontos) na barra de seleção e escolha Keepi: o texto é salvo na hora, sem copiar.
 Também: selecione texto em qualquer app e escolha Keepi no menu, ou toque no botão branco + para digitar texto ou escolher uma ou mais fotos da galeria (sem precisar de permissão).
 Tudo o que você salva fica dentro do próprio Keepi, na tela principal em cartões, os mais recentes no topo. Não na galeria nem nos arquivos.
 As categorias no topo mostram só textos, links, imagens ou vídeos.
