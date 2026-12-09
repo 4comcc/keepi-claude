@@ -201,6 +201,8 @@ Hemen açın
 Birkaç saniye sürer ve size çok zaman kazandırır
 Dokun: kopyaladığını kaydeder
 Çift dokun ya da uzun bas: Keepi'yi açar
+Çift dokunuş: ekranı yakalar ve kaydeder
+Uzun basış: Keepi'yi açar
 İstediğin yere sürükle
 Ekran görüntüsünden sonra kaydetmen için yanar
 Atla
@@ -216,6 +218,7 @@ Fotoğraf eklemenin iki yolu
 1) Buradan: galerinizden bir veya daha fazla fotoğraf seçin.
 2) Herhangi bir uygulamadan: bir fotoğraf veya ekran görüntüsü açın, “Paylaş”a dokunun, sonra Keepi'yi seçin.
 Anladım
+Dokunuş: panoyu kaydet · Çift dokunuş: ekranı yakala · Uzun basış: Keepi'yi aç
 {n} öğe geri yüklendi
 {n} / 500 öğe · görseller bu telefonda kalır
 Arama sonuçları: {n} (liste filtreli)
@@ -233,6 +236,7 @@ Arama metinleri, etiketleri ve notları kapsar; 5 dakika uzak kaldıktan sonra k
 Açmak için bir karta dokunun: metnin tamamı, tarayıcıda bağlantı, tam boyutta görsel, kendi uygulamasında video.
 Tek dokunuş: kopyaladığınızı kaydeder, balon onay için yanıp söner.
 Çift dokun ya da uzun bas: Keepi'yi açar. Pano boşsa tek dokunuş da açar.
+Çift dokunuş: mevcut ekranı yakalar ve kaydeder (sistem ilk seferde izin ister). Uzun basış: Keepi'yi açar. Pano boşsa tek dokunuş da açar.
 İstediğiniz yere sürükleyin; en yakın kenara yapışır.
 Keepi'nin içindeyken bir dokunuş sizi önceki uygulamaya döndürür.
 Ayarlar'dan “Ekran görüntüsünü kaydetmeyi öner”i açın.

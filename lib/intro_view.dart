@@ -168,7 +168,12 @@ class _IntroViewState extends State<IntroView> {
         ),
         child: Column(children: [
           row(Icons.touch_app_rounded, tx('ضغطة: تحفظ ما نسخته', 'Tap: saves what you copied')),
-          row(Icons.open_in_new_rounded, tx('ضغطتان أو ضغطة مطوّلة: تفتح Keepi', 'Double-tap or long press: opens Keepi')),
+          if (kStore)
+          row(Icons.open_in_new_rounded, tx('ضغطتان أو ضغطة مطوّلة: تفتح Keepi', 'Double-tap or long press: opens Keepi'))
+          else ...[
+          row(Icons.screenshot_monitor_rounded, tx('ضغطتان: تلتقط الشاشة وتحفظها', 'Double-tap: captures the screen and saves it')),
+          row(Icons.open_in_new_rounded, tx('ضغطة مطوّلة: تفتح Keepi', 'Long press: opens Keepi')),
+          ],
           row(Icons.open_with_rounded, tx('اسحبها حيث تريد', 'Drag it anywhere')),
           if (!kStore)
           row(Icons.screenshot_rounded, tx('تلوّن عند لقطة الشاشة لتحفظها', 'Lights up after a screenshot to save it')),

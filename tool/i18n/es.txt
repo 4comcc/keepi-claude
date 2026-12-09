@@ -201,6 +201,8 @@ Actívalo ahora
 Toma segundos y te ahorra mucho
 Toque: guarda lo que copiaste
 Doble toque o pulsación larga: abre Keepi
+Doble toque: captura la pantalla y la guarda
+Pulsación larga: abre Keepi
 Muévela donde quieras
 Se ilumina tras una captura para guardarla
 Omitir
@@ -216,6 +218,7 @@ Dos formas de añadir fotos
 1) Desde aquí: elige una o más fotos de tu galería.
 2) Desde cualquier app: abre una foto o captura, toca «Compartir» y elige Keepi.
 Entendido
+Toque: guardar el portapapeles · Doble toque: capturar pantalla · Pulsación larga: abrir Keepi
 {n} elementos restaurados
 {n} / 500 elementos · las imágenes se quedan en este teléfono
 Resultados: {n} (lista filtrada)
@@ -233,6 +236,7 @@ La búsqueda abarca textos, etiquetas y notas, y se borra sola tras 5 minutos de
 Toca una tarjeta para abrirla: el texto completo, el enlace en el navegador, la imagen a tamaño completo, el video en su app.
 Un toque: guarda lo que copiaste y la burbuja parpadea para confirmarlo.
 Doble toque o pulsación larga: abre Keepi. Si el portapapeles está vacío, un toque también lo abre.
+Doble toque: captura la pantalla actual y la guarda (el sistema pide permiso la primera vez). Pulsación larga: abre Keepi. Si el portapapeles está vacío, un toque también lo abre.
 Muévela donde quieras; se ajusta al borde más cercano.
 Dentro de Keepi, un toque te devuelve a la app anterior.
 Activa «Sugerir guardar capturas» en Ajustes.

@@ -201,6 +201,8 @@ Turn it on now
 It takes seconds and saves you a lot
 Tap: saves what you copied
 Double-tap or long press: opens Keepi
+Double-tap: captures the screen and saves it
+Long press: opens Keepi
 Drag it anywhere
 Lights up after a screenshot to save it
 Skip
@@ -216,6 +218,7 @@ Two ways to add photos
 1) From here: pick one or more photos from your gallery.
 2) From any app: open a photo or screenshot, tap “Share”, then choose Keepi.
 Got it
+Tap: save clipboard · Double-tap: capture screen · Long press: open Keepi
 Restored {n} items
 {n} / 500 items · images stay on this phone
 Search results: {n} (list is filtered)
@@ -233,6 +236,7 @@ Search covers text, tags and notes, and clears itself after 5 minutes away.
 Tap a card to open it: the full text, the link in your browser, the image full size, the video in its app.
 One tap: saves what you copied, and the bubble flashes to confirm.
 Double-tap or long press: opens Keepi. If the clipboard is empty, a single tap opens it too.
+Double-tap: captures the current screen and saves it (the system asks for permission the first time). Long press: opens Keepi. If the clipboard is empty, a single tap opens it too.
 Drag it anywhere you like; it snaps to the nearest edge.
 Inside Keepi itself, a tap takes you back to your previous app.
 Turn on “Suggest saving screenshots” in Settings.

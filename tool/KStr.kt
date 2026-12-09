@@ -29,6 +29,8 @@ object KStr {
         "تم حفظ الصورة في Keepi" to listOf("Image saved to Keepi", "Image enregistrée dans Keepi", "Imagen guardada en Keepi", "Imagem salva no Keepi", "Gambar disimpan ke Keepi", "Görsel Keepi'ye kaydedildi"),
         "تم حفظ الصور في Keepi" to listOf("Images saved to Keepi", "Images enregistrées dans Keepi", "Imágenes guardadas en Keepi", "Imagens salvas no Keepi", "Gambar disimpan ke Keepi", "Görseller Keepi'ye kaydedildi"),
         "تم حفظ بعض الصور وتعذّر الباقي" to listOf("Some images were saved, others failed", "Certaines images ont été enregistrées, d'autres ont échoué", "Se guardaron algunas imágenes y otras fallaron", "Algumas imagens foram salvas e outras falharam", "Sebagian gambar disimpan, sebagian gagal", "Bazı görseller kaydedildi, bazıları kaydedilemedi"),
+        "التقاط الشاشة جاهز: المس النقطة مرتين" to listOf("Screen capture ready: double-tap the bubble", "Capture d'écran prête : touchez la bulle deux fois", "Captura lista: toca la burbuja dos veces", "Captura pronta: toque duas vezes na bolha", "Tangkapan layar siap: ketuk gelembung dua kali", "Ekran görüntüsü hazır: balona iki kez dokunun"),
+        "تم إلغاء التقاط الشاشة" to listOf("Screen capture cancelled", "Capture d'écran annulée", "Captura de pantalla cancelada", "Captura de tela cancelada", "Tangkapan layar dibatalkan", "Ekran görüntüsü iptal edildi"),
         "تعذّر حفظ الصورة" to listOf("Could not save the image", "Impossible d'enregistrer l'image", "No se pudo guardar la imagen", "Não foi possível salvar a imagem", "Tidak dapat menyimpan gambar", "Görsel kaydedilemedi"),
     )
 

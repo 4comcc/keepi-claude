@@ -201,6 +201,8 @@ Activez-le maintenant
 Ça prend quelques secondes et vous fait gagner beaucoup de temps
 Appui : enregistre ce que vous avez copié
 Double appui ou appui long : ouvre Keepi
+Double appui : capture l'écran et l'enregistre
+Appui long : ouvre Keepi
 Déplacez-la où vous voulez
 S'allume après une capture d'écran pour l'enregistrer
 Passer
@@ -216,6 +218,7 @@ Deux façons d'ajouter des photos
 1) Ici : choisissez une ou plusieurs photos dans votre galerie.
 2) Depuis n'importe quelle appli : ouvrez une photo ou une capture, touchez « Partager », puis choisissez Keepi.
 Compris
+Appui : enregistrer le presse-papiers · Double appui : capturer l'écran · Appui long : ouvrir Keepi
 {n} éléments restaurés
 {n} / 500 éléments · les images restent sur ce téléphone
 Résultats : {n} (liste filtrée)
@@ -233,6 +236,7 @@ La recherche couvre les textes, les tags et les notes, et s'efface après 5 minu
 Touchez une carte pour l'ouvrir : le texte entier, le lien dans le navigateur, l'image en grand, la vidéo dans son appli.
 Un appui : enregistre ce que vous avez copié, et la bulle clignote pour confirmer.
 Double appui ou appui long : ouvre Keepi. Si le presse-papiers est vide, un simple appui l'ouvre aussi.
+Double appui : capture l'écran actuel et l'enregistre (le système demande une autorisation la première fois). Appui long : ouvre Keepi. Si le presse-papiers est vide, un simple appui l'ouvre aussi.
 Déplacez-la où vous voulez ; elle se colle au bord le plus proche.
 Dans Keepi même, un appui vous ramène à l'appli précédente.
 Activez « Proposer d'enregistrer les captures » dans les Paramètres.

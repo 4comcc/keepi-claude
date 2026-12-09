@@ -201,6 +201,8 @@ Ative agora
 Leva segundos e economiza muito
 Toque: salva o que você copiou
 Toque duplo ou longo: abre o Keepi
+Toque duplo: captura a tela e salva
+Toque longo: abre o Keepi
 Arraste para onde quiser
 Acende após uma captura de tela para salvá-la
 Pular
@@ -216,6 +218,7 @@ Duas formas de adicionar fotos
 1) Daqui: escolha uma ou mais fotos da sua galeria.
 2) De qualquer app: abra uma foto ou captura, toque em “Compartilhar” e escolha Keepi.
 Entendi
+Toque: salvar a área de transferência · Toque duplo: capturar a tela · Toque longo: abrir o Keepi
 {n} itens restaurados
 {n} / 500 itens · as imagens ficam neste celular
 Resultados: {n} (lista filtrada)
@@ -233,6 +236,7 @@ A pesquisa abrange textos, tags e notas, e se limpa sozinha após 5 minutos fora
 Toque num cartão para abrir: o texto inteiro, o link no navegador, a imagem em tamanho cheio, o vídeo no app dele.
 Um toque: salva o que você copiou, e a bolha pisca para confirmar.
 Toque duplo ou longo: abre o Keepi. Se a área de transferência estiver vazia, um toque também abre.
+Toque duplo: captura a tela atual e salva (o sistema pede permissão na primeira vez). Toque longo: abre o Keepi. Se a área de transferência estiver vazia, um toque também abre.
 Arraste para onde quiser; ela se encaixa na borda mais próxima.
 Dentro do próprio Keepi, um toque leva você de volta ao app anterior.
 Ative “Sugerir salvar capturas de tela” nas Configurações.

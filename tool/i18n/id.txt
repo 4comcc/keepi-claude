@@ -201,6 +201,8 @@ Aktifkan sekarang
 Hanya beberapa detik dan menghemat banyak waktu
 Ketuk: simpan yang Anda salin
 Ketuk dua kali atau tekan lama: membuka Keepi
+Ketuk dua kali: menangkap layar dan menyimpannya
+Tekan lama: membuka Keepi
 Seret ke mana saja
 Menyala setelah tangkapan layar agar bisa disimpan
 Lewati
@@ -216,6 +218,7 @@ Dua cara menambahkan foto
 1) Dari sini: pilih satu atau beberapa foto dari galeri Anda.
 2) Dari aplikasi mana pun: buka foto atau tangkapan layar, ketuk “Bagikan”, lalu pilih Keepi.
 Mengerti
+Ketuk: simpan papan klip · Ketuk dua kali: tangkap layar · Tekan lama: buka Keepi
 {n} item dipulihkan
 {n} / 500 item · gambar tetap di ponsel ini
 Hasil pencarian: {n} (daftar difilter)
@@ -233,6 +236,7 @@ Pencarian mencakup teks, tag, dan catatan, dan terhapus sendiri setelah 5 menit 
 Ketuk kartu untuk membukanya: teks lengkap, tautan di browser, gambar ukuran penuh, video di aplikasinya.
 Satu ketukan: menyimpan yang Anda salin, dan gelembung berkedip sebagai konfirmasi.
 Ketuk dua kali atau tekan lama: membuka Keepi. Jika papan klip kosong, satu ketukan juga membukanya.
+Ketuk dua kali: menangkap layar saat ini dan menyimpannya (sistem meminta izin pertama kali). Tekan lama: membuka Keepi. Jika papan klip kosong, satu ketukan juga membukanya.
 Seret ke mana saja; gelembung menempel ke tepi terdekat.
 Di dalam Keepi sendiri, ketukan membawa Anda kembali ke aplikasi sebelumnya.
 Aktifkan “Sarankan menyimpan tangkapan layar” di Setelan.

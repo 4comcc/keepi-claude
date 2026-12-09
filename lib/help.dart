@@ -49,9 +49,14 @@ const _secs = <_Sec>[
     _Line('ضغطة واحدة: تحفظ ما نسخته، وتومض الدائرة للتأكيد.',
         'One tap: saves what you copied, and the bubble flashes to confirm.',
         Icons.touch_app_rounded),
+    if (kStore)
     _Line('ضغطتان متتاليتان أو ضغطة مطوّلة: تفتح Keepi. وإن كانت الحافظة فارغة تفتحه الضغطة الواحدة أيضاً.',
         'Double-tap or long press: opens Keepi. If the clipboard is empty, a single tap opens it too.',
-        Icons.open_in_new_rounded),
+        Icons.open_in_new_rounded)
+    else
+    _Line('ضغطتان متتاليتان: تلتقطان الشاشة الحالية وتحفظانها (يطلب النظام إذناً أول مرة). ضغطة مطوّلة: تفتح Keepi. وإن كانت الحافظة فارغة تفتحه الضغطة الواحدة أيضاً.',
+        'Double-tap: captures the current screen and saves it (the system asks for permission the first time). Long press: opens Keepi. If the clipboard is empty, a single tap opens it too.',
+        Icons.screenshot_monitor_rounded),
     _Line('اسحبها إلى المكان الذي يريحك، وتلتصق بأقرب حافة.',
         'Drag it anywhere you like; it snaps to the nearest edge.',
         Icons.open_with_rounded),

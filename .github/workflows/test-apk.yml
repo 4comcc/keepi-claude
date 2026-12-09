@@ -90,7 +90,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           TAG="test-${GITHUB_REF_NAME//\//-}-${{ github.run_number }}"
-          gh release create "$TAG" Keepi-store-test.apk --draft --prerelease \
+          gh release create "$TAG" Keepi-store-test.apk Keepi-test.apk --draft --prerelease \
             --title "Test store APK ${{ github.run_number }}" --notes "draft test build, not public" \
             --target "$GITHUB_SHA"
 
