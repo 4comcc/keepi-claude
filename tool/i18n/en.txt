@@ -199,10 +199,10 @@ Touch the bubble
 Saved!
 Turn it on now
 It takes seconds and saves you a lot
-Tap: saves what you copied
-Double-tap or long press: opens Keepi
-Double-tap: captures the screen and saves it
-Long press: opens Keepi
+1) One tap: saves the copied text
+2) Double tap or long press: opens Keepi
+2) Double tap: saves the current screen
+3) Long press: opens Keepi
 Drag it anywhere
 Select text, then ⋮ then Keepi: saved without copying
 Lights up after a screenshot to save it
@@ -236,9 +236,10 @@ Everything you save is inside Keepi itself, on the main screen as cards, newest 
 The categories at the top show only texts, links, images or videos.
 Search covers text, tags and notes, and clears itself after 5 minutes away.
 Tap a card to open it: the full text, the link in your browser, the image full size, the video in its app.
-One tap: saves what you copied, and the bubble flashes to confirm.
-Double-tap or long press: opens Keepi. If the clipboard is empty, a single tap opens it too.
-Double-tap: captures the current screen and saves it (the system asks for permission the first time). Long press: opens Keepi. If the clipboard is empty, a single tap opens it too.
+1) One tap: saves the copied text and the bubble flashes to confirm; if the clipboard is empty, it opens Keepi.
+2) Double tap or long press: opens Keepi.
+2) Double tap: saves a screenshot of the current screen (the system asks for permission the first time).
+3) Long press: opens Keepi.
 Drag it anywhere you like; it snaps to the nearest edge.
 Inside Keepi itself, a tap takes you back to your previous app.
 Turn on “Suggest saving screenshots” in Settings.

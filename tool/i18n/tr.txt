@@ -199,10 +199,10 @@ Balona dokunun
 Kaydedildi!
 Hemen açın
 Birkaç saniye sürer ve size çok zaman kazandırır
-Dokun: kopyaladığını kaydeder
-Çift dokun ya da uzun bas: Keepi'yi açar
-Çift dokunuş: ekranı yakalar ve kaydeder
-Uzun basış: Keepi'yi açar
+1) Tek dokunuş: kopyalanan metni kaydeder
+2) Çift dokunuş veya uzun basış: Keepi'yi açar
+2) Çift dokunuş: mevcut ekranı kaydeder
+3) Uzun basış: Keepi'yi açar
 İstediğin yere sürükle
 Metni seçin, sonra ⋮ ve Keepi: kopyalamadan kaydedilir
 Ekran görüntüsünden sonra kaydetmen için yanar
@@ -236,9 +236,10 @@ Kaydettiğiniz her şey Keepi'nin içindedir; ana ekranda kartlar halinde, en ye
 Üstteki kategoriler yalnızca metinleri, bağlantıları, görselleri ya da videoları gösterir.
 Arama metinleri, etiketleri ve notları kapsar; 5 dakika uzak kaldıktan sonra kendiliğinden temizlenir.
 Açmak için bir karta dokunun: metnin tamamı, tarayıcıda bağlantı, tam boyutta görsel, kendi uygulamasında video.
-Tek dokunuş: kopyaladığınızı kaydeder, balon onay için yanıp söner.
-Çift dokun ya da uzun bas: Keepi'yi açar. Pano boşsa tek dokunuş da açar.
-Çift dokunuş: mevcut ekranı yakalar ve kaydeder (sistem ilk seferde izin ister). Uzun basış: Keepi'yi açar. Pano boşsa tek dokunuş da açar.
+1) Tek dokunuş: kopyalanan metni kaydeder ve onay için balon yanıp söner; pano boşsa Keepi'yi açar.
+2) Çift dokunuş veya uzun basış: Keepi'yi açar.
+2) Çift dokunuş: mevcut ekranın görüntüsünü kaydeder (sistem ilk seferde izin ister).
+3) Uzun basış: Keepi'yi açar.
 İstediğiniz yere sürükleyin; en yakın kenara yapışır.
 Keepi'nin içindeyken bir dokunuş sizi önceki uygulamaya döndürür.
 Ayarlar'dan “Ekran görüntüsünü kaydetmeyi öner”i açın.

@@ -49,17 +49,21 @@ const _secs = <_Sec>[
         Icons.touch_app_rounded),
   ]),
   _Sec(Icons.bubble_chart_rounded, 'الزر العائم بالتفصيل', 'The floating button in detail', [
-    _Line('ضغطة واحدة: تحفظ ما نسخته، وتومض الدائرة للتأكيد.',
-        'One tap: saves what you copied, and the bubble flashes to confirm.',
+    _Line('١) لمسة واحدة: تحفظ النص المنسوخ وتومض الدائرة للتأكيد؛ وإن كانت الحافظة فارغة تفتح Keepi.',
+        '1) One tap: saves the copied text and the bubble flashes to confirm; if the clipboard is empty, it opens Keepi.',
         Icons.touch_app_rounded),
     if (kStore)
-    _Line('ضغطتان متتاليتان أو ضغطة مطوّلة: تفتح Keepi. وإن كانت الحافظة فارغة تفتحه الضغطة الواحدة أيضاً.',
-        'Double-tap or long press: opens Keepi. If the clipboard is empty, a single tap opens it too.',
+    _Line('٢) لمستان متتاليتان أو لمسة طويلة: تفتح Keepi.',
+        '2) Double tap or long press: opens Keepi.',
         Icons.open_in_new_rounded)
-    else
-    _Line('ضغطتان متتاليتان: تلتقطان الشاشة الحالية وتحفظانها (يطلب النظام إذناً أول مرة). ضغطة مطوّلة: تفتح Keepi. وإن كانت الحافظة فارغة تفتحه الضغطة الواحدة أيضاً.',
-        'Double-tap: captures the current screen and saves it (the system asks for permission the first time). Long press: opens Keepi. If the clipboard is empty, a single tap opens it too.',
+    else ...[
+    _Line('٢) لمستان متتاليتان: تحفظان لقطة الشاشة الحالية (يطلب النظام إذناً أول مرة).',
+        '2) Double tap: saves a screenshot of the current screen (the system asks for permission the first time).',
         Icons.screenshot_monitor_rounded),
+    _Line('٣) لمسة طويلة: تفتح Keepi.',
+        '3) Long press: opens Keepi.',
+        Icons.open_in_new_rounded),
+    ],
     _Line('اسحبها إلى المكان الذي يريحك، وتلتصق بأقرب حافة.',
         'Drag it anywhere you like; it snaps to the nearest edge.',
         Icons.open_with_rounded),

@@ -199,10 +199,10 @@ Sentuh gelembungnya
 Tersimpan!
 Aktifkan sekarang
 Hanya beberapa detik dan menghemat banyak waktu
-Ketuk: simpan yang Anda salin
-Ketuk dua kali atau tekan lama: membuka Keepi
-Ketuk dua kali: menangkap layar dan menyimpannya
-Tekan lama: membuka Keepi
+1) Satu ketukan: menyimpan teks yang disalin
+2) Ketuk dua kali atau tekan lama: membuka Keepi
+2) Ketuk dua kali: menyimpan layar saat ini
+3) Tekan lama: membuka Keepi
 Seret ke mana saja
 Pilih teks, lalu ⋮ lalu Keepi: tersimpan tanpa menyalin
 Menyala setelah tangkapan layar agar bisa disimpan
@@ -236,9 +236,10 @@ Semua yang Anda simpan ada di dalam Keepi sendiri, di layar utama sebagai kartu,
 Kategori di atas hanya menampilkan teks, tautan, gambar, atau video.
 Pencarian mencakup teks, tag, dan catatan, dan terhapus sendiri setelah 5 menit ditinggal.
 Ketuk kartu untuk membukanya: teks lengkap, tautan di browser, gambar ukuran penuh, video di aplikasinya.
-Satu ketukan: menyimpan yang Anda salin, dan gelembung berkedip sebagai konfirmasi.
-Ketuk dua kali atau tekan lama: membuka Keepi. Jika papan klip kosong, satu ketukan juga membukanya.
-Ketuk dua kali: menangkap layar saat ini dan menyimpannya (sistem meminta izin pertama kali). Tekan lama: membuka Keepi. Jika papan klip kosong, satu ketukan juga membukanya.
+1) Satu ketukan: menyimpan teks yang disalin dan gelembung berkedip sebagai konfirmasi; jika papan klip kosong, Keepi dibuka.
+2) Ketuk dua kali atau tekan lama: membuka Keepi.
+2) Ketuk dua kali: menyimpan tangkapan layar saat ini (sistem meminta izin pertama kali).
+3) Tekan lama: membuka Keepi.
 Seret ke mana saja; gelembung menempel ke tepi terdekat.
 Di dalam Keepi sendiri, ketukan membawa Anda kembali ke aplikasi sebelumnya.
 Aktifkan “Sarankan menyimpan tangkapan layar” di Setelan.

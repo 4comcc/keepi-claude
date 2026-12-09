@@ -199,10 +199,10 @@ Touchez la bulle
 Enregistré !
 Activez-le maintenant
 Ça prend quelques secondes et vous fait gagner beaucoup de temps
-Appui : enregistre ce que vous avez copié
-Double appui ou appui long : ouvre Keepi
-Double appui : capture l'écran et l'enregistre
-Appui long : ouvre Keepi
+1) Un appui : enregistre le texte copié
+2) Double appui ou appui long : ouvre Keepi
+2) Double appui : enregistre l'écran actuel
+3) Appui long : ouvre Keepi
 Déplacez-la où vous voulez
 Sélectionnez du texte, puis ⋮ puis Keepi : enregistré sans copier
 S'allume après une capture d'écran pour l'enregistrer
@@ -236,9 +236,10 @@ Tout ce que vous enregistrez se trouve dans Keepi même, sur l'écran principal 
 Les catégories en haut affichent seulement les textes, les liens, les images ou les vidéos.
 La recherche couvre les textes, les tags et les notes, et s'efface après 5 minutes d'absence.
 Touchez une carte pour l'ouvrir : le texte entier, le lien dans le navigateur, l'image en grand, la vidéo dans son appli.
-Un appui : enregistre ce que vous avez copié, et la bulle clignote pour confirmer.
-Double appui ou appui long : ouvre Keepi. Si le presse-papiers est vide, un simple appui l'ouvre aussi.
-Double appui : capture l'écran actuel et l'enregistre (le système demande une autorisation la première fois). Appui long : ouvre Keepi. Si le presse-papiers est vide, un simple appui l'ouvre aussi.
+1) Un appui : enregistre le texte copié et la bulle clignote pour confirmer ; si le presse-papiers est vide, il ouvre Keepi.
+2) Double appui ou appui long : ouvre Keepi.
+2) Double appui : enregistre une capture de l'écran actuel (le système demande une autorisation la première fois).
+3) Appui long : ouvre Keepi.
 Déplacez-la où vous voulez ; elle se colle au bord le plus proche.
 Dans Keepi même, un appui vous ramène à l'appli précédente.
 Activez « Proposer d'enregistrer les captures » dans les Paramètres.

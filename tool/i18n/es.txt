@@ -199,10 +199,10 @@ Toca la burbuja
 ¡Guardado!
 Actívalo ahora
 Toma segundos y te ahorra mucho
-Toque: guarda lo que copiaste
-Doble toque o pulsación larga: abre Keepi
-Doble toque: captura la pantalla y la guarda
-Pulsación larga: abre Keepi
+1) Un toque: guarda el texto copiado
+2) Doble toque o pulsación larga: abre Keepi
+2) Doble toque: guarda la pantalla actual
+3) Pulsación larga: abre Keepi
 Muévela donde quieras
 Selecciona texto, luego ⋮ y Keepi: se guarda sin copiar
 Se ilumina tras una captura para guardarla
@@ -236,9 +236,10 @@ Todo lo que guardas está dentro de Keepi, en la pantalla principal como tarjeta
 Las categorías de arriba muestran solo textos, enlaces, imágenes o videos.
 La búsqueda abarca textos, etiquetas y notas, y se borra sola tras 5 minutos de ausencia.
 Toca una tarjeta para abrirla: el texto completo, el enlace en el navegador, la imagen a tamaño completo, el video en su app.
-Un toque: guarda lo que copiaste y la burbuja parpadea para confirmarlo.
-Doble toque o pulsación larga: abre Keepi. Si el portapapeles está vacío, un toque también lo abre.
-Doble toque: captura la pantalla actual y la guarda (el sistema pide permiso la primera vez). Pulsación larga: abre Keepi. Si el portapapeles está vacío, un toque también lo abre.
+1) Un toque: guarda el texto copiado y la burbuja parpadea para confirmar; si el portapapeles está vacío, abre Keepi.
+2) Doble toque o pulsación larga: abre Keepi.
+2) Doble toque: guarda una captura de la pantalla actual (el sistema pide permiso la primera vez).
+3) Pulsación larga: abre Keepi.
 Muévela donde quieras; se ajusta al borde más cercano.
 Dentro de Keepi, un toque te devuelve a la app anterior.
 Activa «Sugerir guardar capturas» en Ajustes.
