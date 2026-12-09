@@ -49,8 +49,8 @@ const _secs = <_Sec>[
         Icons.touch_app_rounded),
   ]),
   _Sec(Icons.bubble_chart_rounded, 'الزر العائم بالتفصيل', 'The floating button in detail', [
-    _Line('١) لمسة واحدة: تحفظ النص المنسوخ وتومض الدائرة للتأكيد؛ وإن كانت الحافظة فارغة تفتح Keepi.',
-        '1) One tap: saves the copied text and the bubble flashes to confirm; if the clipboard is empty, it opens Keepi.',
+    _Line('١) لمسة واحدة: تحفظ النص أو الصورة المنسوخة وتومض الدائرة للتأكيد؛ وإن كانت الحافظة فارغة تفتح Keepi.',
+        '1) One tap: saves the copied text or image and the bubble flashes to confirm; if the clipboard is empty, it opens Keepi.',
         Icons.touch_app_rounded),
     if (kStore)
     _Line('٢) لمستان متتاليتان أو لمسة طويلة: تفتح Keepi.',

@@ -199,7 +199,7 @@ Touch the bubble
 Saved!
 Turn it on now
 It takes seconds and saves you a lot
-1) One tap: saves the copied text
+1) One tap: saves the copied text or image
 2) Double tap or long press: opens Keepi
 2) Double tap: saves the current screen
 3) Long press: opens Keepi
@@ -236,7 +236,7 @@ Everything you save is inside Keepi itself, on the main screen as cards, newest 
 The categories at the top show only texts, links, images or videos.
 Search covers text, tags and notes, and clears itself after 5 minutes away.
 Tap a card to open it: the full text, the link in your browser, the image full size, the video in its app.
-1) One tap: saves the copied text and the bubble flashes to confirm; if the clipboard is empty, it opens Keepi.
+1) One tap: saves the copied text or image and the bubble flashes to confirm; if the clipboard is empty, it opens Keepi.
 2) Double tap or long press: opens Keepi.
 2) Double tap: saves a screenshot of the current screen (the system asks for permission the first time).
 3) Long press: opens Keepi.

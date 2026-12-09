@@ -199,7 +199,7 @@ Touchez la bulle
 Enregistré !
 Activez-le maintenant
 Ça prend quelques secondes et vous fait gagner beaucoup de temps
-1) Un appui : enregistre le texte copié
+1) Un appui : enregistre le texte ou l'image copié(e)
 2) Double appui ou appui long : ouvre Keepi
 2) Double appui : enregistre l'écran actuel
 3) Appui long : ouvre Keepi
@@ -236,7 +236,7 @@ Tout ce que vous enregistrez se trouve dans Keepi même, sur l'écran principal 
 Les catégories en haut affichent seulement les textes, les liens, les images ou les vidéos.
 La recherche couvre les textes, les tags et les notes, et s'efface après 5 minutes d'absence.
 Touchez une carte pour l'ouvrir : le texte entier, le lien dans le navigateur, l'image en grand, la vidéo dans son appli.
-1) Un appui : enregistre le texte copié et la bulle clignote pour confirmer ; si le presse-papiers est vide, il ouvre Keepi.
+1) Un appui : enregistre le texte ou l'image copié(e) et la bulle clignote pour confirmer ; si le presse-papiers est vide, il ouvre Keepi.
 2) Double appui ou appui long : ouvre Keepi.
 2) Double appui : enregistre une capture de l'écran actuel (le système demande une autorisation la première fois).
 3) Appui long : ouvre Keepi.

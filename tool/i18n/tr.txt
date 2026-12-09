@@ -199,7 +199,7 @@ Balona dokunun
 Kaydedildi!
 Hemen açın
 Birkaç saniye sürer ve size çok zaman kazandırır
-1) Tek dokunuş: kopyalanan metni kaydeder
+1) Tek dokunuş: kopyalanan metni veya görseli kaydeder
 2) Çift dokunuş veya uzun basış: Keepi'yi açar
 2) Çift dokunuş: mevcut ekranı kaydeder
 3) Uzun basış: Keepi'yi açar
@@ -236,7 +236,7 @@ Kaydettiğiniz her şey Keepi'nin içindedir; ana ekranda kartlar halinde, en ye
 Üstteki kategoriler yalnızca metinleri, bağlantıları, görselleri ya da videoları gösterir.
 Arama metinleri, etiketleri ve notları kapsar; 5 dakika uzak kaldıktan sonra kendiliğinden temizlenir.
 Açmak için bir karta dokunun: metnin tamamı, tarayıcıda bağlantı, tam boyutta görsel, kendi uygulamasında video.
-1) Tek dokunuş: kopyalanan metni kaydeder ve onay için balon yanıp söner; pano boşsa Keepi'yi açar.
+1) Tek dokunuş: kopyalanan metni veya görseli kaydeder ve onay için balon yanıp söner; pano boşsa Keepi'yi açar.
 2) Çift dokunuş veya uzun basış: Keepi'yi açar.
 2) Çift dokunuş: mevcut ekranın görüntüsünü kaydeder (sistem ilk seferde izin ister).
 3) Uzun basış: Keepi'yi açar.

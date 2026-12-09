@@ -199,7 +199,7 @@ Toque na bolha
 Salvo!
 Ative agora
 Leva segundos e economiza muito
-1) Um toque: salva o texto copiado
+1) Um toque: salva o texto ou a imagem copiados
 2) Toque duplo ou toque longo: abre o Keepi
 2) Toque duplo: salva a tela atual
 3) Toque longo: abre o Keepi
@@ -236,7 +236,7 @@ Tudo o que você salva fica dentro do próprio Keepi, na tela principal em cart�
 As categorias no topo mostram só textos, links, imagens ou vídeos.
 A pesquisa abrange textos, tags e notas, e se limpa sozinha após 5 minutos fora.
 Toque num cartão para abrir: o texto inteiro, o link no navegador, a imagem em tamanho cheio, o vídeo no app dele.
-1) Um toque: salva o texto copiado e a bolha pisca para confirmar; se a área de transferência estiver vazia, abre o Keepi.
+1) Um toque: salva o texto ou a imagem copiados e a bolha pisca para confirmar; se a área de transferência estiver vazia, abre o Keepi.
 2) Toque duplo ou toque longo: abre o Keepi.
 2) Toque duplo: salva uma captura da tela atual (o sistema pede permissão na primeira vez).
 3) Toque longo: abre o Keepi.
