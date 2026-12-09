@@ -1,5 +1,5 @@
 Bouton flottant
-Appui : enregistrer le presse-papiers · Appui long : ouvrir Keepi
+Appui : enregistrer le presse-papiers · Double appui ou appui long : ouvrir Keepi
 Captures d'écran
 Proposer d'enregistrer la dernière capture et allumer le bouton
 Proposer d'enregistrer ce que vous avez copié à l'ouverture
@@ -20,6 +20,12 @@ Image enregistrée dans la galerie
 L'autorisation d'enregistrer des images est requise
 Impossible d'enregistrer l'image
 Modifier l'image
+Comment utiliser Keepi ?
+Un guide simple avec des exemples, en deux minutes
+Commencez par votre premier enregistrement
+Copiez un texte ou un lien depuis n'importe quelle appli
+Touchez le bouton jaune en bas à droite
+Il apparaît ici aussitôt, prêt quand vous en avez besoin
 Modifications enregistrées
 Impossible de modifier l'image
 Connectez-vous pour synchroniser
@@ -52,7 +58,6 @@ Sombre
 Suggestions d'enregistrement
 Données
 Aide
-Aide et mode d'emploi
 Note
 Continuer avec Google
 Enregistrement rapide
@@ -119,9 +124,7 @@ Images
 Nouveau lien dans le presse-papiers
 Nouveau texte dans le presse-papiers
 Ignorer
-Rien ici pour l'instant
 Aucun résultat
-Copiez un texte ou un lien puis ouvrez l'appli, ou sélectionnez un texte et choisissez « Keepi » dans le menu, ou partagez directement du contenu vers l'appli.
 Essayez un autre mot ou changez le filtre.
 Lien
 Image
@@ -157,7 +160,34 @@ E-mail déjà enregistré, connectez-vous
 Mot de passe trop court (6 caractères min.)
 Confirmez d'abord votre e-mail
 Échec de connexion, vérifiez votre internet
-Keepi réunit vos textes, liens, images et liens vidéo en un seul endroit organisé pour les retrouver vite, le tout d'une seule touche du bouton flottant.
+D’une seule touche… gardez tout ce que vous voulez retrouver plus tard !
+Textes et informations importantes…
+Liens et sites utiles…
+Photos et captures d’écran…
+Liens de publications et vidéos !
+Inutile de quitter l’application que vous utilisez !
+Partagez ce que vous voulez enregistrer avec Keepi, ou touchez le bouton flottant : c’est enregistré aussitôt et classé automatiquement dans le bon onglet : textes, liens, images et vidéos.
+Ce que vous enregistrez… vous le retrouvez quand vous en avez besoin !
+Recherche instantanée, catégories, dossiers, étiquettes, favoris et épinglage, pour trouver facilement et vite ce que vous cherchez.
+Vos enregistrements vous appartiennent !
+Gardez une sauvegarde de vos textes et de vos liens, et restaurez-la quand vous voulez, en toute simplicité !
+Votre vie privée d’abord !
+Utilisez Keepi sans compte et sans internet. Vos images restent sur votre téléphone, et la synchronisation entre vos appareils et la version web est facultative.
+🌍 Disponible en sept langues.
+Keepi… ne perdez rien de ce qui compte !
+Commencez en 3 étapes
+un texte ou un lien dans n'importe quelle appli
+Touchez le bouton
+jaune ou flottant
+Retrouvez-le ici
+sur l'écran principal
+Plan de l'écran principal
+Recherche et Paramètres
+Catégories : textes, liens, images, vidéos
+Vos cartes enregistrées, les plus récentes d'abord
+Bouton jaune pour coller et enregistrer, + pour ajouter
+Une mémoire d’appoint dans votre téléphone… pour garder tout ce qui compte d’une seule touche !
+Plus de détails
 FAQ
 Un seul endroit organisé pour tout ce que vous voulez retenir, prêt quand vous en avez besoin.
 Liens vidéo
@@ -170,7 +200,7 @@ Enregistré !
 Activez-le maintenant
 Ça prend quelques secondes et vous fait gagner beaucoup de temps
 Appui : enregistre ce que vous avez copié
-Appui long : ouvre Keepi
+Double appui ou appui long : ouvre Keepi
 Déplacez-la où vous voulez
 S'allume après une capture d'écran pour l'enregistrer
 Passer
@@ -183,36 +213,33 @@ Résultats : {n} (liste filtrée)
 éléments
 Aujourd'hui
 Hier
-Activez-le dans les Paramètres et autorisez Keepi à s'afficher par-dessus les autres applis. Une petite bulle flotte alors au-dessus de toutes les applis.
-Copiez un texte ou un lien, puis touchez la bulle : il est enregistré aussitôt et la bulle clignote pour confirmer.
-Un appui long ouvre Keepi. Si le presse-papiers est vide, un appui normal ouvre aussi Keepi.
+Le bouton jaune : copiez un texte ou un lien, puis ouvrez Keepi et touchez le bouton jaune en bas à droite. Annuler s'affiche quelques secondes en cas d'erreur.
+Le bouton flottant (le plus rapide) : activez-le dans les Paramètres et une petite bulle apparaît par-dessus toutes les applis. Copiez, touchez-la, et c'est enregistré sans ouvrir Keepi.
+Partager : dans n'importe quelle appli, touchez Partager et choisissez Keepi (images, liens, textes et vidéos).
+Aussi : sélectionnez un texte dans n'importe quelle appli et choisissez Keepi dans le menu, ou touchez le bouton blanc + pour saisir un texte ou ajouter une image.
+Tout ce que vous enregistrez se trouve dans Keepi même, sur l'écran principal sous forme de cartes, les plus récentes en haut. Ni dans la galerie ni dans les fichiers.
+Les catégories en haut affichent seulement les textes, les liens, les images ou les vidéos.
+La recherche couvre les textes, les tags et les notes, et s'efface après 5 minutes d'absence.
+Touchez une carte pour l'ouvrir : le texte entier, le lien dans le navigateur, l'image en grand, la vidéo dans son appli.
+Un appui : enregistre ce que vous avez copié, et la bulle clignote pour confirmer.
+Double appui ou appui long : ouvre Keepi. Si le presse-papiers est vide, un simple appui l'ouvre aussi.
 Déplacez-la où vous voulez ; elle se colle au bord le plus proche.
 Dans Keepi même, un appui vous ramène à l'appli précédente.
 Activez « Proposer d'enregistrer les captures » dans les Paramètres.
 Après une capture, la bulle devient ambre ; touchez-la pour enregistrer la capture.
 À l'ouverture de Keepi, une carte « Nouvelle capture d'écran » propose Enregistrer ou Ignorer, sauf si vous l'avez déjà enregistrée avec la bulle ou Partager.
-Depuis n'importe quelle appli : Partager, puis choisissez Keepi (textes, liens, images, liens vidéo).
-Sélectionnez un texte dans n'importe quelle appli et choisissez Keepi dans le menu.
-Le bouton jaune (icône presse-papiers) en bas à droite colle et enregistre ce que vous avez copié d'une seule touche, avec un bouton Annuler pendant quelques secondes en cas d'erreur.
-Le bouton blanc + à côté permet de saisir un texte ou d'ajouter une image manuellement.
+Favoris et épingles pour l'important : les favoris ont leur onglet, et les cartes épinglées restent en haut.
+Les espaces (Travail, Études…) organisent vos cartes ; créez-les avec le bouton dossier dans la barre des espaces sous l'en-tête.
+Tags # : saisissez-les séparés par des virgules ; touchez un tag pour voir tout ce qui le porte.
+Note : écrivez votre propre commentaire (pour les vidéos : modifier la légende).
 Suggestions d'enregistrement : Keepi affiche ce que vous venez de copier pour l'enregistrer d'une touche.
-Texte : ce que vous saisissez ou copiez ; touchez pour le lire en entier, avec copier, partager et modifier.
-Lien : affiche le nom du site et l'URL ; touchez pour l'ouvrir.
-Image : stockée sur votre téléphone ; touchez pour l'afficher en grand.
-Vidéo : enregistre le lien de la vidéo avec sa légende (pas le fichier vidéo lui-même) depuis YouTube, TikTok, Instagram et Facebook.
 Copier le contenu dans le presse-papiers (textes, liens et vidéos).
 Modifier l'image : recadrer et pivoter ; la copie modifiée remplace l'originale.
 Enregistrer dans la galerie : l'image est enregistrée dans le dossier Pictures/Keepi.
-Favori : retrouvez-le plus tard dans l'onglet Favoris.
-Épingler : garde la carte en haut de la liste.
-Note : écrivez votre propre commentaire (pour les vidéos : modifier la légende).
 Partager : envoyez le texte, le lien ou l'image vers n'importe quelle appli.
 Plus : tags et déplacement de la carte vers un espace.
 Supprimer : déplace la carte dans la corbeille, avec un bouton Annuler pendant quelques secondes.
 Balayer une carte vers la gauche ou la droite la supprime aussi.
-Les espaces (Travail, Études…) organisent vos cartes ; créez-les avec le bouton dossier dans la barre des espaces sous l'en-tête.
-Tags # : saisissez-les séparés par des virgules ; touchez un tag pour voir tout ce qui le porte.
-La recherche couvre les textes, les tags et les notes, et s'efface après 5 minutes d'absence.
 Les éléments supprimés restent 30 jours : restaurez-les, supprimez-les définitivement ou videz la corbeille depuis les Paramètres.
 Connectez-vous avec Google ou un e-mail pour synchroniser vos éléments entre vos appareils et le web.
 Si vous n'êtes pas connecté, touchez « Connectez-vous pour synchroniser » en haut, ou « Se connecter » sur la carte de rappel.
@@ -223,11 +250,11 @@ Mode sombre, clair ou automatique, et la langue de l'appli.
 Langues : arabe, anglais, français, espagnol, portugais, indonésien et turc.
 Sauvegarde : copiez vos données dans le presse-papiers, gardez-les où vous voulez et restaurez-les plus tard.
 Le numéro de version s'affiche en bas des Paramètres.
-Bouton flottant : enregistrez d'une seule touche
-Autres façons d'enregistrer
-Types de cartes
+Trois façons d'enregistrer
+Où retrouver ce que j'ai enregistré ?
+Le bouton flottant en détail
+Organiser
 Icônes des cartes
-Espaces, tags et recherche
 Apparence et données
 Enregistre-t-il la vidéo elle-même ?
 Non. Il enregistre seulement le lien de la vidéo et sa légende, sans utiliser le stockage de votre téléphone. Touchez la carte pour ouvrir la vidéo dans son appli.
