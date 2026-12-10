@@ -52,7 +52,7 @@ const _secs = <_Sec>[
     _Line('١) لمسة واحدة: تحفظ النص أو الصورة المنسوخة وتومض الدائرة للتأكيد؛ وإن كانت الحافظة فارغة تفتح Keepi.',
         '1) One tap: saves the copied text or image and the bubble flashes to confirm; if the clipboard is empty, it opens Keepi.',
         Icons.touch_app_rounded),
-    if (kStore)
+    if (!kCapture)
     _Line('٢) لمستان متتاليتان أو لمسة طويلة: تفتح Keepi.',
         '2) Double tap or long press: opens Keepi.',
         Icons.open_in_new_rounded)

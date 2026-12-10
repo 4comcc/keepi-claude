@@ -1140,7 +1140,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                         toggle(
                             Icons.bubble_chart_rounded,
                             tr('الزر العائم'),
-                            kStore
+                            !kCapture
                                 ? tr('ضغطة: حفظ الحافظة · ضغطتان أو مطوّلة: فتح Keepi')
                                 : tx('ضغطة: حفظ الحافظة · ضغطتان: التقاط الشاشة · مطوّلة: فتح Keepi',
                                     'Tap: save clipboard · Double-tap: capture screen · Long press: open Keepi'),
