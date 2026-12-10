@@ -75,10 +75,33 @@ save_activity = """
             <intent-filter>
                 <action android:name="android.intent.action.SEND" />
                 <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/*" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="image/*" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND_MULTIPLE" />
+                <category android:name="android.intent.category.DEFAULT" />
                 <data android:mimeType="image/*" />
             </intent-filter>
         </activity-alias>
 """
+
+capture_parts = """
+        <activity
+            android:name=".ScreenCaptureActivity"
+            android:exported="false"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar"
+            android:excludeFromRecents="true"
+            android:taskAffinity="" />
+        <service
+            android:name=".ScreenCaptureService"
+            android:exported="false"
+            android:foregroundServiceType="mediaProjection" />
+""" if shots else ""
 
 shot_activity = """
         <activity
@@ -91,7 +114,7 @@ shot_activity = """
             android:taskAffinity="" />
 """ if shots else ""
 
-clip_parts = shot_activity + """
+clip_parts = shot_activity + capture_parts + """
         <activity
             android:name=".ClipboardSaveActivity"
             android:exported="true"
@@ -133,6 +156,7 @@ if extras:
     if shots:
         perms += """    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
 
 """
     perms += """    <!-- حفظ صورة في المعرض على Android 7-9 فقط؛ الأحدث لا يحتاج إذناً -->

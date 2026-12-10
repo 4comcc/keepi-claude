@@ -22,6 +22,7 @@ import 'clip_hash.dart';
 import 'text_view.dart';
 import 'edit_page.dart';
 import 'help.dart';
+import 'image_view.dart';
 import 'intro_view.dart';
 import 'l10n.dart';
 import 'models.dart';
@@ -562,33 +563,60 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     });
   }
 
-  Future<void> _addImageFile(String path) async {
-    final name = '${_newId()}${p.extension(path)}';
-    await File(path).copy(p.join(_imgDir.path, name));
-    _items.insert(
-      0,
-      Item(
-        id: _newId(),
-        type: ItemType.image,
-        content: name,
-        createdAt: DateTime.now(),
-        ws: _wsFilter,
-      ),
-    );
-    await _save();
-    if (mounted) setState(() {});
+  /// ينسخ الصورة إلى مجلد التطبيق ويضيفها. يرجع false عند أي فشل (ملف مفقود/فارغ/تعذّر النسخ)
+  /// دون ترك ملف ناقص.
+  Future<bool> _addImageFile(String path) async {
+    File? dest;
+    try {
+      final src = File(path);
+      if (!await src.exists() || await src.length() == 0) return false;
+      final name = '${_newId()}${p.extension(path)}';
+      dest = File(p.join(_imgDir.path, name));
+      await src.copy(dest.path);
+      _items.insert(
+        0,
+        Item(
+          id: _newId(),
+          type: ItemType.image,
+          content: name,
+          createdAt: DateTime.now(),
+          ws: _wsFilter,
+        ),
+      );
+      await _save();
+      if (mounted) setState(() {});
+      return true;
+    } catch (_) {
+      try {
+        if (dest != null && await dest.exists()) await dest.delete();
+      } catch (_) {}
+      return false;
+    }
   }
 
   Future<void> _handleShared(List<SharedMediaFile> files) async {
+    var ok = 0, failed = 0;
     for (final f in files) {
       if (f.type == SharedMediaType.image) {
-        await _addImageFile(f.path);
+        if (await _addImageFile(f.path)) {
+          ok++;
+        } else {
+          failed++;
+        }
       } else if (f.type == SharedMediaType.text ||
           f.type == SharedMediaType.url) {
         await _addText(f.path);
+        ok++;
       }
     }
-    _toast(tr('تم الحفظ'));
+    if (failed == 0) {
+      _toast(tr('تم الحفظ'));
+    } else if (ok == 0) {
+      _toast(tr('تعذّر الحفظ'));
+    } else {
+      _toast(tx('تم حفظ بعض العناصر وتعذّر الباقي',
+          'Some items were saved, others failed'));
+    }
   }
 
   Future<void> _pasteAndSave() async {
@@ -612,8 +640,76 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   Timer? _pasteOkTimer;
 
   Future<void> _pickImage(ImageSource src) async {
-    final x = await ImagePicker().pickImage(source: src, imageQuality: 85);
-    if (x != null) await _addImageFile(x.path);
+    try {
+      final x = await ImagePicker().pickImage(source: src, imageQuality: 85);
+      if (x == null) return;
+      if (!await _addImageFile(x.path)) {
+        _toast(tx('تعذّر حفظ الصورة', 'Could not save the image'));
+      }
+    } catch (_) {
+      _toast(tx('تعذّر حفظ الصورة', 'Could not save the image'));
+    }
+  }
+
+  /// «إضافة صورة»: منتقي الصور في Android (Photo Picker) لاختيار صورة أو أكثر
+  /// دون أي إذن لقراءة الصور؛ تُنسخ كل صورة إلى تخزين التطبيق.
+  Future<void> _pickImages() async {
+    final prefs = await SharedPreferences.getInstance();
+    if (!(prefs.getBool('img_tip_done') ?? false) && mounted) {
+      await prefs.setBool('img_tip_done', true);
+      await _showImageTip();
+    }
+    try {
+      final xs = await ImagePicker().pickMultiImage(imageQuality: 85);
+      if (xs.isEmpty) return;
+      var ok = 0;
+      for (final x in xs) {
+        if (await _addImageFile(x.path)) ok++;
+      }
+      if (ok == xs.length) {
+        _toast(ok == 1
+            ? tx('تم حفظ الصورة', 'Image saved')
+            : tx('تم حفظ {n} صور', '{n} images saved')
+                .replaceAll('{n}', '$ok'));
+      } else if (ok == 0) {
+        _toast(tx('تعذّر حفظ الصورة', 'Could not save the image'));
+      } else {
+        _toast(tx('تم حفظ {n} من {m}؛ تعذّر الباقي',
+                'Saved {n} of {m}; the rest failed')
+            .replaceAll('{n}', '$ok')
+            .replaceAll('{m}', '${xs.length}'));
+      }
+    } catch (_) {
+      _toast(tx('تعذّر فتح الصور', 'Could not open photos'));
+    }
+  }
+
+  /// إرشاد يظهر مرة واحدة عند أول استخدام لإضافة الصور.
+  Future<void> _showImageTip() async {
+    if (!mounted) return;
+    await showDialog<void>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(tx('طريقتان لإضافة الصور', 'Two ways to add photos')),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(tx('١) من هنا: اختر صورة أو أكثر من معرض هاتفك.',
+                '1) From here: pick one or more photos from your gallery.')),
+            const SizedBox(height: 10),
+            Text(tx('٢) من أي تطبيق: افتح الصورة أو لقطة الشاشة، المس «مشاركة» ثم اختر Keepi.',
+                '2) From any app: open a photo or screenshot, tap “Share”, then choose Keepi.')),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: Text(tx('حسنًا', 'Got it')),
+          ),
+        ],
+      ),
+    );
   }
 
   /// حذف مع إمكانية التراجع.
@@ -1044,7 +1140,10 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                         toggle(
                             Icons.bubble_chart_rounded,
                             tr('الزر العائم'),
-                            tr('ضغطة: حفظ الحافظة · ضغطتان أو مطوّلة: فتح Keepi'),
+                            kStore
+                                ? tr('ضغطة: حفظ الحافظة · ضغطتان أو مطوّلة: فتح Keepi')
+                                : tx('ضغطة: حفظ الحافظة · ضغطتان: التقاط الشاشة · مطوّلة: فتح Keepi',
+                                    'Tap: save clipboard · Double-tap: capture screen · Long press: open Keepi'),
                             _bubbleOn,
                             _toggleBubble),
                         if (!kIsWeb && !kStore)
@@ -1190,6 +1289,38 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
               : tr('تعذّر حفظ الصورة'));
     } catch (_) {
       _toast(tr('تعذّر حفظ الصورة'));
+    }
+  }
+
+  /// تكرار الصورة في بطاقة جديدة (الأصل يبقى كما هو). تُنقل الملاحظة والوسوم واللون
+  /// ومساحة العمل، ولا يُنقل التثبيت ولا المفضلة.
+  Future<void> _duplicateImage(Item it) async {
+    File? dest;
+    try {
+      final src = File(p.join(_imgDir.path, it.content));
+      if (!await src.exists()) throw Exception('missing');
+      final name = 'img_${DateTime.now().microsecondsSinceEpoch}${p.extension(it.content)}';
+      dest = File(p.join(_imgDir.path, name));
+      await src.copy(dest.path);
+      _items.insert(
+        0,
+        Item(
+          id: _newId(),
+          type: ItemType.image,
+          content: name,
+          createdAt: DateTime.now(),
+          ws: it.ws,
+          tags: List<String>.of(it.tags),
+        ),
+      );
+      await _save();
+      if (mounted) setState(() {});
+      _toast(tx('تم تكرار الصورة', 'Image duplicated'));
+    } catch (_) {
+      try {
+        if (dest != null && await dest.exists()) await dest.delete();
+      } catch (_) {}
+      _toast(tx('تعذّر تكرار الصورة', 'Could not duplicate the image'));
     }
   }
 
@@ -2200,35 +2331,29 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
       }
     } else if (it.type == ItemType.image) {
       if (!mounted) return;
+      if (kIsWeb) return;
+      final w = (MediaQuery.sizeOf(context).width *
+              MediaQuery.devicePixelRatioOf(context) *
+              2)
+          .round();
       Navigator.push(
         context,
         MaterialPageRoute(
-          builder: (_) => Scaffold(
-            backgroundColor: Colors.black,
-            appBar: AppBar(
-              backgroundColor: Colors.transparent,
-              foregroundColor: Colors.white,
-            ),
-            extendBodyBehindAppBar: true,
-            body: Center(
-              child: InteractiveViewer(
-                child: kIsWeb
-                    ? const Icon(Icons.image_not_supported_outlined,
-                        color: Colors.white54, size: 64)
-                    : Image.file(
-                        File(p.join(_imgDir.path, it.content)),
-                        // بدقة الشاشة ×2 للتكبير، بدل فك الصورة بحجمها الأصلي
-                        cacheWidth: (MediaQuery.sizeOf(context).width *
-                                MediaQuery.devicePixelRatioOf(context) *
-                                2)
-                            .round(),
-                        errorBuilder: (_, __, ___) => const Icon(
-                            Icons.broken_image_outlined,
-                            color: Colors.white54,
-                            size: 64),
-                      ),
-              ),
-            ),
+          builder: (ctx) => ImageViewPage(
+            file: File(p.join(_imgDir.path, it.content)),
+            // بدقة الشاشة ×2 للتكبير، بدل فك الصورة بحجمها الأصلي
+            cacheWidth: w,
+            onEdit: () {
+              Navigator.pop(ctx);
+              _editImage(it);
+            },
+            onShare: () => _shareItem(it),
+            onSave: () => _saveToGallery(it),
+            onDuplicate: () => _duplicateImage(it),
+            onDelete: () {
+              Navigator.pop(ctx);
+              _deleteWithUndo(it);
+            },
           ),
         ),
       );
@@ -2248,6 +2373,10 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
             onEdit: () {
               Navigator.pop(ctx);
               _editContent(it);
+            },
+            onDelete: () {
+              Navigator.pop(ctx);
+              _deleteWithUndo(it);
             },
           ),
         ),
@@ -3409,8 +3538,8 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                   _addTile(ctx, Icons.edit_note_rounded, tr('كتابة'),
                       _showAddText),
                   if (!kIsWeb) ...[
-                    _addTile(ctx, Icons.photo_library_rounded, tr('معرض'),
-                        () => _pickImage(ImageSource.gallery)),
+                    _addTile(ctx, Icons.add_photo_alternate_rounded,
+                        tx('إضافة صورة', 'Add photo'), _pickImages),
                     _addTile(ctx, Icons.photo_camera_rounded, tr('كاميرا'),
                         () => _pickImage(ImageSource.camera)),
                   ],

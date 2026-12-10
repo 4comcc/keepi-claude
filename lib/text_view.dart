@@ -1,14 +1,16 @@
 import 'package:flutter/material.dart';
 
+import 'bottom_actions.dart';
 import 'l10n.dart';
 
 /// عرض نص محفوظ كاملاً (بدل أن يُنسخ بمجرد لمس البطاقة).
-/// النص قابل للتحديد، والأزرار: نسخ، مشاركة، تعديل.
+/// النص قابل للتحديد، والأزرار في شريط سفلي: تعديل، مشاركة، نسخ، حذف.
 class TextViewPage extends StatelessWidget {
   final String text;
   final VoidCallback onCopy;
   final VoidCallback onShare;
   final VoidCallback onEdit;
+  final VoidCallback onDelete;
 
   const TextViewPage({
     super.key,
@@ -16,6 +18,7 @@ class TextViewPage extends StatelessWidget {
     required this.onCopy,
     required this.onShare,
     required this.onEdit,
+    required this.onDelete,
   });
 
   static final _rtl = RegExp(r'[֐-ࣿ]');
@@ -28,23 +31,14 @@ class TextViewPage extends StatelessWidget {
         ? TextDirection.rtl
         : TextDirection.ltr;
     return Scaffold(
-      appBar: AppBar(
+      appBar: AppBar(),
+      bottomNavigationBar: BottomActionBar(
         actions: [
-          IconButton(
-            tooltip: tr('نسخ'),
-            icon: const Icon(Icons.copy_rounded),
-            onPressed: onCopy,
-          ),
-          IconButton(
-            tooltip: tr('مشاركة'),
-            icon: const Icon(Icons.share_outlined),
-            onPressed: onShare,
-          ),
-          IconButton(
-            tooltip: tr('تعديل'),
-            icon: const Icon(Icons.edit_note_rounded),
-            onPressed: onEdit,
-          ),
+          BarAction(Icons.edit_note_rounded, tr('تعديل'), onEdit),
+          BarAction(Icons.share_outlined, tr('مشاركة'), onShare),
+          BarAction(Icons.copy_rounded, tr('نسخ'), onCopy),
+          BarAction(Icons.delete_outline_rounded, tr('حذف'), onDelete,
+              danger: true),
         ],
       ),
       body: SafeArea(

@@ -30,11 +30,28 @@ class SaveTextActivity : Activity() {
     }
 
     private fun saveSharedImage(): String {
-        val uri: Uri? = if (Build.VERSION.SDK_INT >= 33)
-            intent.getParcelableExtra(Intent.EXTRA_STREAM, Uri::class.java)
-        else
-            @Suppress("DEPRECATION") intent.getParcelableExtra(Intent.EXTRA_STREAM)
-        if (uri == null) return KStr.t(this, "لا توجد صورة")
-        return if (QuickSave.saveImage(this, uri)) KStr.t(this, "تم حفظ الصورة في Keepi") else KStr.t(this, "تعذّر حفظ الصورة")
+        val uris = ArrayList<Uri>()
+        if (Intent.ACTION_SEND_MULTIPLE == intent.action) {
+            val list = if (Build.VERSION.SDK_INT >= 33)
+                intent.getParcelableArrayListExtra(Intent.EXTRA_STREAM, Uri::class.java)
+            else
+                @Suppress("DEPRECATION") intent.getParcelableArrayListExtra<Uri>(Intent.EXTRA_STREAM)
+            if (list != null) uris.addAll(list)
+        } else {
+            val one: Uri? = if (Build.VERSION.SDK_INT >= 33)
+                intent.getParcelableExtra(Intent.EXTRA_STREAM, Uri::class.java)
+            else
+                @Suppress("DEPRECATION") intent.getParcelableExtra(Intent.EXTRA_STREAM)
+            if (one != null) uris.add(one)
+        }
+        if (uris.isEmpty()) return KStr.t(this, "لا توجد صورة")
+        var ok = 0
+        for (u in uris) if (QuickSave.saveImage(this, u)) ok++
+        return when {
+            ok == 0 -> KStr.t(this, "تعذّر حفظ الصورة")
+            ok < uris.size -> KStr.t(this, "تم حفظ بعض الصور وتعذّر الباقي")
+            uris.size == 1 -> KStr.t(this, "تم حفظ الصورة في Keepi")
+            else -> KStr.t(this, "تم حفظ الصور في Keepi")
+        }
     }
 }

@@ -5,6 +5,7 @@ import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.app.Service
+import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.pm.ServiceInfo
@@ -28,7 +29,8 @@ import android.widget.ImageView
 import kotlin.math.abs
 
 /**
- * نقطة عائمة فوق التطبيقات: ضغطة = حفظ الحافظة، ضغطة مطوّلة = فتح Keepi، سحب = تحريك.
+ * نقطة عائمة فوق التطبيقات: ضغطة = حفظ الحافظة، ضغطتان = التقاط الشاشة (الـAPK المباشر) أو فتح Keepi (المتجر)،
+ * ضغطة مطوّلة = فتح Keepi، سحب = تحريك.
  */
 class FloatingBubbleService : Service() {
     companion object {
@@ -80,6 +82,29 @@ class FloatingBubbleService : Service() {
     private fun shotOn(): Boolean = getSharedPreferences(
         "FlutterSharedPreferences", Context.MODE_PRIVATE
     ).getBoolean("flutter.shot_on", false)
+
+    /** يُخفي النقطة لحظة التقاط الشاشة كي لا تظهر في اللقطة. */
+    fun setHidden(hidden: Boolean) {
+        main.post { bubble?.visibility = if (hidden) View.INVISIBLE else View.VISIBLE }
+    }
+
+    /** هل نسخة الـAPK المباشر (فيها خدمة التقاط الشاشة)؟ نسخة المتجر لا تُعلن عنها. */
+    private fun captureAvailable(): Boolean = try {
+        packageManager.getServiceInfo(ComponentName(this, ScreenCaptureService::class.java), 0)
+        true
+    } catch (_: Exception) { false }
+
+    private fun captureScreen() {
+        val svc = ScreenCaptureService.instance
+        if (svc != null) {
+            svc.capture()
+        } else {
+            startActivity(
+                Intent(this, ScreenCaptureActivity::class.java)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            )
+        }
+    }
 
     /** يطفئ تنبيه اللقطة (بعد حفظ صورة من أي مسار). */
     fun clearAlert() {
@@ -239,11 +264,11 @@ class FloatingBubbleService : Service() {
                         val long = System.currentTimeMillis() - downAt > 500
                         when {
                             long -> openApp()
-                            // ضغطتان متتاليتان: فتح Keepi دون حفظ
+                            // ضغطتان متتاليتان: التقاط الشاشة (الـAPK المباشر) وإلا فتح Keepi
                             pendingTap != null -> {
                                 main.removeCallbacks(pendingTap!!)
                                 pendingTap = null
-                                openApp()
+                                if (captureAvailable()) captureScreen() else openApp()
                             }
                             // ضغطة واحدة: نحفظ بعد ربع ثانية إن لم تتبعها ضغطة ثانية
                             else -> {

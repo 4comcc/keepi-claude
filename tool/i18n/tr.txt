@@ -189,6 +189,7 @@ Yapıştırıp kaydetmek için sarı düğme, eklemek için +
 Telefonunuzun içinde yardımcı bir hafıza… önemli her şeyi tek dokunuşla saklamak için!
 Daha fazla ayrıntı
 SSS
+Çoğalt
 Hatırlamak istediğiniz her şey için tek ve düzenli bir yer, ihtiyacınız olduğunda hazır.
 Video bağlantıları
 Kayan düğme
@@ -199,30 +200,49 @@ Balona dokunun
 Kaydedildi!
 Hemen açın
 Birkaç saniye sürer ve size çok zaman kazandırır
-Dokun: kopyaladığını kaydeder
-Çift dokun ya da uzun bas: Keepi'yi açar
+1) Tek dokunuş: kopyalanan metni veya görseli kaydeder
+2) Çift dokunuş veya uzun basış: Keepi'yi açar
+2) Çift dokunuş: mevcut ekranı kaydeder
+3) Uzun basış: Keepi'yi açar
 İstediğin yere sürükle
+Metni seçin, sonra ⋮ ve Keepi: kopyalamadan kaydedilir
 Ekran görüntüsünden sonra kaydetmen için yanar
 Atla
 Kayan düğmeyi aç
 İleri
 Onsuz devam et
+Bazı öğeler kaydedildi, bazıları kaydedilemedi
+Görsel kaydedildi
+{n} görsel kaydedildi
+{m} görselden {n} tanesi kaydedildi; kalanı başarısız oldu
+Fotoğraflar açılamadı
+Fotoğraf eklemenin iki yolu
+1) Buradan: galerinizden bir veya daha fazla fotoğraf seçin.
+2) Herhangi bir uygulamadan: bir fotoğraf veya ekran görüntüsü açın, “Paylaş”a dokunun, sonra Keepi'yi seçin.
+Anladım
+Dokunuş: panoyu kaydet · Çift dokunuş: ekranı yakala · Uzun basış: Keepi'yi aç
+Görsel çoğaltıldı
+Görsel çoğaltılamadı
 {n} öğe geri yüklendi
 {n} / 500 öğe · görseller bu telefonda kalır
 Arama sonuçları: {n} (liste filtreli)
 öğe
 Bugün
 Dün
+Fotoğraf ekle
 Sarı düğme: herhangi bir metni ya da bağlantıyı kopyalayın, Keepi'yi açıp sağ alttaki sarı düğmeye dokunun. Yanlışlıkla bastıysanız birkaç saniye Geri al görünür.
 Kayan düğme (en hızlısı): Ayarlar'dan açın, her uygulamanın üzerinde küçük bir balon belirir. Kopyalayın, balona dokunun; Keepi'yi açmadan kaydedilir.
 Paylaş: herhangi bir uygulamada Paylaş'a dokunup Keepi'yi seçin (görseller, bağlantılar, metinler ve videolar).
-Ayrıca: herhangi bir uygulamada metin seçip menüden Keepi'yi seçin ya da metin yazmak veya görsel eklemek için beyaz + düğmesine dokunun.
+Herhangi bir uygulamada metni seçin, seçim çubuğunda ⋮ (üç nokta) simgesine dokunup Keepi'yi seçin: metin kopyalamaya gerek kalmadan hemen kaydedilir.
+Ayrıca: herhangi bir uygulamada metni seçip menüden Keepi'yi seçin veya beyaz + düğmesine dokunup metin yazın ya da galerinizden bir veya daha fazla fotoğraf seçin (izin gerekmez).
 Kaydettiğiniz her şey Keepi'nin içindedir; ana ekranda kartlar halinde, en yenisi üstte. Galeride ya da dosyalarda değil.
 Üstteki kategoriler yalnızca metinleri, bağlantıları, görselleri ya da videoları gösterir.
 Arama metinleri, etiketleri ve notları kapsar; 5 dakika uzak kaldıktan sonra kendiliğinden temizlenir.
 Açmak için bir karta dokunun: metnin tamamı, tarayıcıda bağlantı, tam boyutta görsel, kendi uygulamasında video.
-Tek dokunuş: kopyaladığınızı kaydeder, balon onay için yanıp söner.
-Çift dokun ya da uzun bas: Keepi'yi açar. Pano boşsa tek dokunuş da açar.
+1) Tek dokunuş: kopyalanan metni veya görseli kaydeder ve onay için balon yanıp söner; pano boşsa Keepi'yi açar.
+2) Çift dokunuş veya uzun basış: Keepi'yi açar.
+2) Çift dokunuş: mevcut ekranın görüntüsünü kaydeder (sistem ilk seferde izin ister).
+3) Uzun basış: Keepi'yi açar.
 İstediğiniz yere sürükleyin; en yakın kenara yapışır.
 Keepi'nin içindeyken bir dokunuş sizi önceki uygulamaya döndürür.
 Ayarlar'dan “Ekran görüntüsünü kaydetmeyi öner”i açın.
