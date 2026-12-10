@@ -12,6 +12,7 @@ VARIANT = os.environ.get("KEEPI_VARIANT", "full")
 assert VARIANT in ("base", "lite", "full", "store"), VARIANT
 extras = VARIANT in ("lite", "full", "store")
 tile = VARIANT in ("full", "store")
+capture = extras and os.environ.get("KEEPI_NO_CAPTURE") != "1"
 shots = VARIANT in ("lite", "full")  # لقطات الشاشة تحتاج إذن قراءة الصور
 
 path = pathlib.Path("android/app/src/main/AndroidManifest.xml")
@@ -101,7 +102,7 @@ capture_parts = """
             android:name=".ScreenCaptureService"
             android:exported="false"
             android:foregroundServiceType="mediaProjection" />
-""" if shots else ""
+""" if capture else ""
 
 shot_activity = """
         <activity
@@ -156,8 +157,10 @@ if extras:
     if shots:
         perms += """    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
 
+"""
+    if capture:
+        perms += """    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
 """
     perms += """    <!-- حفظ صورة في المعرض على Android 7-9 فقط؛ الأحدث لا يحتاج إذناً -->
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28" />

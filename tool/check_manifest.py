@@ -81,10 +81,10 @@ def check(variant, path):
                 errors.append(f"إذن ممنوع في نسخة المتجر: {bad}")
         if any(n.endswith("ScreenshotSaveActivity") for n in names):
             errors.append("ScreenshotSaveActivity موجود في نسخة المتجر")
-        if any(n.endswith("ScreenCaptureService") or n.endswith("ScreenCaptureActivity") for n in names):
-            errors.append("مكوّنات التقاط الشاشة موجودة في نسخة المتجر")
-        if "android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" in perms:
-            errors.append("إذن MEDIA_PROJECTION ممنوع في نسخة المتجر")
+        has_cap = any(n.endswith("ScreenCaptureService") for n in names)
+        has_perm = "android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" in perms
+        if has_cap != has_perm:
+            errors.append("التقاط الشاشة: الخدمة والإذن يجب أن يوجدا معاً أو يغيبا معاً")
 
     return errors
 

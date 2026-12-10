@@ -168,7 +168,7 @@ class _IntroViewState extends State<IntroView> {
         ),
         child: Column(children: [
           row(Icons.touch_app_rounded, tx('١) لمسة واحدة: تحفظ النص أو الصورة المنسوخة', '1) One tap: saves the copied text or image')),
-          if (kStore)
+          if (!kCapture)
           row(Icons.open_in_new_rounded, tx('٢) لمستان أو لمسة طويلة: تفتح Keepi', '2) Double tap or long press: opens Keepi'))
           else ...[
           row(Icons.screenshot_monitor_rounded, tx('٢) لمستان: تحفظان لقطة الشاشة الحالية', '2) Double tap: saves the current screen')),
