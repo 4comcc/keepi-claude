@@ -189,6 +189,7 @@ Yapıştırıp kaydetmek için sarı düğme, eklemek için +
 Telefonunuzun içinde yardımcı bir hafıza… önemli her şeyi tek dokunuşla saklamak için!
 Daha fazla ayrıntı
 SSS
+Çoğalt
 Hatırlamak istediğiniz her şey için tek ve düzenli bir yer, ihtiyacınız olduğunda hazır.
 Video bağlantıları
 Kayan düğme
@@ -220,6 +221,8 @@ Fotoğraf eklemenin iki yolu
 2) Herhangi bir uygulamadan: bir fotoğraf veya ekran görüntüsü açın, “Paylaş”a dokunun, sonra Keepi'yi seçin.
 Anladım
 Dokunuş: panoyu kaydet · Çift dokunuş: ekranı yakala · Uzun basış: Keepi'yi aç
+Görsel çoğaltıldı
+Görsel çoğaltılamadı
 {n} öğe geri yüklendi
 {n} / 500 öğe · görseller bu telefonda kalır
 Arama sonuçları: {n} (liste filtreli)

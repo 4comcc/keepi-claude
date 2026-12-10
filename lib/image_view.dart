@@ -13,6 +13,7 @@ class ImageViewPage extends StatefulWidget {
   final VoidCallback onEdit;
   final VoidCallback onShare;
   final VoidCallback onSave;
+  final VoidCallback onDuplicate;
   final VoidCallback onDelete;
 
   const ImageViewPage({
@@ -22,6 +23,7 @@ class ImageViewPage extends StatefulWidget {
     required this.onEdit,
     required this.onShare,
     required this.onSave,
+    required this.onDuplicate,
     required this.onDelete,
   });
 
@@ -73,6 +75,8 @@ class _ImageViewPageState extends State<ImageViewPage> {
                 BarAction(Icons.share_outlined, tr('مشاركة'), widget.onShare),
                 BarAction(Icons.download_rounded, tr('حفظ في المعرض'),
                     widget.onSave),
+                BarAction(Icons.library_add_rounded,
+                    tx('تكرار', 'Duplicate'), widget.onDuplicate),
                 BarAction(Icons.delete_outline_rounded, tr('حذف'),
                     widget.onDelete,
                     danger: true),

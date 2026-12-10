@@ -189,6 +189,7 @@ Yellow button to paste and save, + to add
 A helper memory inside your phone... to keep everything that matters with one touch!
 More details
 FAQ
+Duplicate
 One organized place for everything you want to remember, ready when you need it.
 Video links
 The floating button
@@ -220,6 +221,8 @@ Two ways to add photos
 2) From any app: open a photo or screenshot, tap “Share”, then choose Keepi.
 Got it
 Tap: save clipboard · Double-tap: capture screen · Long press: open Keepi
+Image duplicated
+Could not duplicate the image
 Restored {n} items
 {n} / 500 items · images stay on this phone
 Search results: {n} (list is filtered)

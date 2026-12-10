@@ -189,6 +189,7 @@ Tombol kuning untuk tempel dan simpan, + untuk menambah
 Memori pendamping di dalam ponsel Anda… untuk menyimpan semua yang penting dengan satu sentuhan!
 Detail lainnya
 Tanya jawab
+Duplikat
 Satu tempat rapi untuk semua yang ingin Anda ingat, siap saat dibutuhkan.
 Tautan video
 Tombol mengambang
@@ -220,6 +221,8 @@ Dua cara menambahkan foto
 2) Dari aplikasi mana pun: buka foto atau tangkapan layar, ketuk “Bagikan”, lalu pilih Keepi.
 Mengerti
 Ketuk: simpan papan klip · Ketuk dua kali: tangkap layar · Tekan lama: buka Keepi
+Gambar diduplikasi
+Tidak dapat menduplikasi gambar
 {n} item dipulihkan
 {n} / 500 item · gambar tetap di ponsel ini
 Hasil pencarian: {n} (daftar difilter)

@@ -189,6 +189,7 @@ Botón amarillo para pegar y guardar, + para añadir
 Una memoria de apoyo dentro de tu teléfono… para guardar todo lo que te importa con un solo toque.
 Más detalles
 Preguntas frecuentes
+Duplicar
 Un solo lugar organizado para todo lo que quieres recordar, listo cuando lo necesites.
 Enlaces de video
 El botón flotante
@@ -220,6 +221,8 @@ Dos formas de añadir fotos
 2) Desde cualquier app: abre una foto o captura, toca «Compartir» y elige Keepi.
 Entendido
 Toque: guardar el portapapeles · Doble toque: capturar pantalla · Pulsación larga: abrir Keepi
+Imagen duplicada
+No se pudo duplicar la imagen
 {n} elementos restaurados
 {n} / 500 elementos · las imágenes se quedan en este teléfono
 Resultados: {n} (lista filtrada)

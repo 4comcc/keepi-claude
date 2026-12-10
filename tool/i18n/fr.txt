@@ -189,6 +189,7 @@ Bouton jaune pour coller et enregistrer, + pour ajouter
 Une mémoire d’appoint dans votre téléphone… pour garder tout ce qui compte d’une seule touche !
 Plus de détails
 FAQ
+Dupliquer
 Un seul endroit organisé pour tout ce que vous voulez retenir, prêt quand vous en avez besoin.
 Liens vidéo
 Le bouton flottant
@@ -220,6 +221,8 @@ Deux façons d'ajouter des photos
 2) Depuis n'importe quelle appli : ouvrez une photo ou une capture, touchez « Partager », puis choisissez Keepi.
 Compris
 Appui : enregistrer le presse-papiers · Double appui : capturer l'écran · Appui long : ouvrir Keepi
+Image dupliquée
+Impossible de dupliquer l'image
 {n} éléments restaurés
 {n} / 500 éléments · les images restent sur ce téléphone
 Résultats : {n} (liste filtrée)

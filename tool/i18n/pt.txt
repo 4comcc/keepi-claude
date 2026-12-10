@@ -189,6 +189,7 @@ Botão amarelo para colar e salvar, + para adicionar
 Uma memória de apoio dentro do seu celular… para guardar tudo o que importa com um só toque!
 Mais detalhes
 Perguntas frequentes
+Duplicar
 Um só lugar organizado para tudo o que você quer lembrar, pronto quando precisar.
 Links de vídeo
 O botão flutuante
@@ -220,6 +221,8 @@ Duas formas de adicionar fotos
 2) De qualquer app: abra uma foto ou captura, toque em “Compartilhar” e escolha Keepi.
 Entendi
 Toque: salvar a área de transferência · Toque duplo: capturar a tela · Toque longo: abrir o Keepi
+Imagem duplicada
+Não foi possível duplicar a imagem
 {n} itens restaurados
 {n} / 500 itens · as imagens ficam neste celular
 Resultados: {n} (lista filtrada)

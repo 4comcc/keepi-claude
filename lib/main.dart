@@ -1292,6 +1292,38 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     }
   }
 
+  /// تكرار الصورة في بطاقة جديدة (الأصل يبقى كما هو). تُنقل الملاحظة والوسوم واللون
+  /// ومساحة العمل، ولا يُنقل التثبيت ولا المفضلة.
+  Future<void> _duplicateImage(Item it) async {
+    File? dest;
+    try {
+      final src = File(p.join(_imgDir.path, it.content));
+      if (!await src.exists()) throw Exception('missing');
+      final name = 'img_${DateTime.now().microsecondsSinceEpoch}${p.extension(it.content)}';
+      dest = File(p.join(_imgDir.path, name));
+      await src.copy(dest.path);
+      _items.insert(
+        0,
+        Item(
+          id: _newId(),
+          type: ItemType.image,
+          content: name,
+          createdAt: DateTime.now(),
+          ws: it.ws,
+          tags: List<String>.of(it.tags),
+        ),
+      );
+      await _save();
+      if (mounted) setState(() {});
+      _toast(tx('تم تكرار الصورة', 'Image duplicated'));
+    } catch (_) {
+      try {
+        if (dest != null && await dest.exists()) await dest.delete();
+      } catch (_) {}
+      _toast(tx('تعذّر تكرار الصورة', 'Could not duplicate the image'));
+    }
+  }
+
   /// قص/تدوير الصورة بمحرر uCrop؛ النتيجة تحل محل الأصل باسم ملف جديد
   /// (حتى لا تعرض البطاقات النسخة القديمة من ذاكرة الصور).
   Future<void> _editImage(Item it) async {
@@ -2317,6 +2349,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
             },
             onShare: () => _shareItem(it),
             onSave: () => _saveToGallery(it),
+            onDuplicate: () => _duplicateImage(it),
             onDelete: () {
               Navigator.pop(ctx);
               _deleteWithUndo(it);
