@@ -22,6 +22,7 @@ import 'clip_hash.dart';
 import 'text_view.dart';
 import 'edit_page.dart';
 import 'help.dart';
+import 'image_view.dart';
 import 'intro_view.dart';
 import 'l10n.dart';
 import 'models.dart';
@@ -2298,35 +2299,28 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
       }
     } else if (it.type == ItemType.image) {
       if (!mounted) return;
+      if (kIsWeb) return;
+      final w = (MediaQuery.sizeOf(context).width *
+              MediaQuery.devicePixelRatioOf(context) *
+              2)
+          .round();
       Navigator.push(
         context,
         MaterialPageRoute(
-          builder: (_) => Scaffold(
-            backgroundColor: Colors.black,
-            appBar: AppBar(
-              backgroundColor: Colors.transparent,
-              foregroundColor: Colors.white,
-            ),
-            extendBodyBehindAppBar: true,
-            body: Center(
-              child: InteractiveViewer(
-                child: kIsWeb
-                    ? const Icon(Icons.image_not_supported_outlined,
-                        color: Colors.white54, size: 64)
-                    : Image.file(
-                        File(p.join(_imgDir.path, it.content)),
-                        // بدقة الشاشة ×2 للتكبير، بدل فك الصورة بحجمها الأصلي
-                        cacheWidth: (MediaQuery.sizeOf(context).width *
-                                MediaQuery.devicePixelRatioOf(context) *
-                                2)
-                            .round(),
-                        errorBuilder: (_, __, ___) => const Icon(
-                            Icons.broken_image_outlined,
-                            color: Colors.white54,
-                            size: 64),
-                      ),
-              ),
-            ),
+          builder: (ctx) => ImageViewPage(
+            file: File(p.join(_imgDir.path, it.content)),
+            // بدقة الشاشة ×2 للتكبير، بدل فك الصورة بحجمها الأصلي
+            cacheWidth: w,
+            onEdit: () {
+              Navigator.pop(ctx);
+              _editImage(it);
+            },
+            onShare: () => _shareItem(it),
+            onSave: () => _saveToGallery(it),
+            onDelete: () {
+              Navigator.pop(ctx);
+              _deleteWithUndo(it);
+            },
           ),
         ),
       );
@@ -2346,6 +2340,10 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
             onEdit: () {
               Navigator.pop(ctx);
               _editContent(it);
+            },
+            onDelete: () {
+              Navigator.pop(ctx);
+              _deleteWithUndo(it);
             },
           ),
         ),
