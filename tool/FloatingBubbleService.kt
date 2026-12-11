@@ -175,7 +175,7 @@ class FloatingBubbleService : Service() {
         else Notification.Builder(this)
         val n = b.setSmallIcon(R.drawable.ic_keepi_tile)
             .setContentTitle("Keepi")
-            .setContentText(KStr.t(this, "النقطة العائمة تعمل"))
+            .setContentText(KStr.t(this, "الزر العائم يعمل"))
             .setOngoing(true)
             .addAction(0, KStr.t(this, "إيقاف"), stop)
             .build()

@@ -118,7 +118,7 @@ const _en = <String, String>{
   'لقطة شاشة جديدة': 'New screenshot',
   'يلزم السماح بقراءة الصور': 'Photo access is required',
   'اسمح بالظهور فوق التطبيقات ثم ارجع إلى Keepi': 'Allow display over other apps, then return to Keepi',
-  'تعذّر تشغيل النقطة العائمة': 'Could not start the floating bubble',
+  'تعذّر تشغيل الزر العائم': 'Could not start the floating button',
   'الإعدادات': 'Settings',
   'إغلاق': 'Close',
   'الحساب': 'Account',

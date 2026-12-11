@@ -47,7 +47,7 @@ Tidak dapat menyimpan
 Tangkapan layar baru
 Perlu akses ke foto
 Izinkan tampil di atas aplikasi lain, lalu kembali ke Keepi
-Tidak dapat memulai gelembung mengambang
+Tidak dapat memulai tombol mengambang
 Setelan
 Tutup
 Akun
@@ -164,7 +164,7 @@ Dengan satu sentuhan… simpan semua yang ingin Anda buka lagi nanti!
 Teks dan informasi penting…
 Tautan dan situs yang berguna…
 Foto dan tangkapan layar…
-Tautan postingan dan video!
+Tautan video!
 Tak perlu keluar dari aplikasi yang sedang Anda pakai!
 Bagikan apa yang ingin disimpan ke Keepi, atau sentuh tombol simpan melayang, lalu langsung tersimpan dan otomatis dikelompokkan ke tab yang sesuai: teks, tautan, gambar, dan video.
 Yang Anda simpan… ada saat Anda membutuhkannya!
@@ -187,30 +187,41 @@ Kategori: teks, tautan, gambar, video
 Kartu tersimpan Anda, terbaru lebih dulu
 Tombol kuning untuk tempel dan simpan, + untuk menambah
 Memori pendamping di dalam ponsel Anda… untuk menyimpan semua yang penting dengan satu sentuhan!
+Tombol mengambang… cara tercepat menyimpan
+Satu ketukan
+Menyimpan teks atau gambar yang disalin
+Ketuk dua kali
+Menyimpan tangkapan layar saat ini
+Tekan lama
+Membuka Keepi dan semua yang Anda simpan
+Ketuk dua kali atau tekan lama
 Detail lainnya
 Tanya jawab
 Duplikat
-Satu tempat rapi untuk semua yang ingin Anda ingat, siap saat dibutuhkan.
+Simpan apa saja, di satu tempat
+di satu tempat
+dengan satu sentuhan!
+Tombol mengambang pintar… menyimpan tanpa keluar dari aplikasi Anda!
+Semua yang penting…
+tersimpan dan tersusun otomatis
+Semua yang Anda simpan langsung masuk ke tab yang tepat
+Info dan catatan
+Situs dan artikel
+Foto dan tangkapan layar
+Video
 Tautan video
-Tombol mengambang
-Simpan apa saja dengan satu sentuhan
-Gelembung kecil tetap di atas aplikasi apa pun. Salin, sentuh, selesai!
-Salin teks atau tautan
-Sentuh gelembungnya
-Tersimpan!
-Aktifkan sekarang
-Hanya beberapa detik dan menghemat banyak waktu
-1) Satu ketukan: menyimpan teks atau gambar yang disalin
-2) Ketuk dua kali atau tekan lama: membuka Keepi
-2) Ketuk dua kali: menyimpan layar saat ini
-3) Tekan lama: membuka Keepi
-Seret ke mana saja
-Pilih teks, lalu ⋮ lalu Keepi: tersimpan tanpa menyalin
-Menyala setelah tangkapan layar agar bisa disimpan
+Pencarian instan
+Ruang kerja
+Simpan sekarang… temukan saat dibutuhkan
+Aktifkan tombol mengambang sekarang
+tombol mengambang
+Beberapa detik… yang menghemat banyak setiap hari
+Android akan meminta “Tampilkan di atas aplikasi lain”. Keepi hanya memakainya untuk menampilkan tombol mengambang, bukan untuk membaca layar Anda.
+Seret ke mana saja, dan matikan kapan saja di Pengaturan
 Lewati
 Aktifkan tombol mengambang
 Berikutnya
-Lanjut tanpa itu
+Nanti saja
 Sebagian item disimpan, sebagian gagal
 Gambar disimpan
 {n} gambar disimpan
@@ -231,7 +242,7 @@ Hari ini
 Kemarin
 Tambah foto
 Tombol kuning: salin teks atau tautan apa pun, lalu buka Keepi dan ketuk tombol kuning di kanan bawah. Urungkan muncul beberapa detik jika tidak sengaja.
-Tombol mengambang (paling cepat): aktifkan di Setelan dan gelembung kecil muncul di atas aplikasi apa pun. Salin, lalu sentuh, dan tersimpan tanpa membuka Keepi.
+Tombol mengambang (tercepat): aktifkan di Pengaturan dan tombol kecil muncul di atas aplikasi apa pun. Salin, lalu ketuk: tersimpan tanpa membuka Keepi.
 Bagikan: di aplikasi mana pun ketuk Bagikan lalu pilih Keepi (gambar, tautan, teks, dan video).
 Pilih teks di aplikasi mana pun, ketuk ⋮ (tiga titik) di bilah pilihan lalu pilih Keepi: teks langsung tersimpan tanpa menyalin.
 Juga: pilih teks di aplikasi mana pun lalu pilih Keepi dari menu, atau ketuk tombol putih + untuk mengetik teks atau memilih satu atau beberapa foto dari galeri (tanpa izin).
@@ -239,15 +250,15 @@ Semua yang Anda simpan ada di dalam Keepi sendiri, di layar utama sebagai kartu,
 Kategori di atas hanya menampilkan teks, tautan, gambar, atau video.
 Pencarian mencakup teks, tag, dan catatan, dan terhapus sendiri setelah 5 menit ditinggal.
 Ketuk kartu untuk membukanya: teks lengkap, tautan di browser, gambar ukuran penuh, video di aplikasinya.
-1) Satu ketukan: menyimpan teks atau gambar yang disalin dan gelembung berkedip sebagai konfirmasi; jika papan klip kosong, Keepi dibuka.
+1) Satu ketukan: menyimpan teks atau gambar yang disalin dan tombol berkedip sebagai konfirmasi; jika papan klip kosong, Keepi terbuka.
 2) Ketuk dua kali atau tekan lama: membuka Keepi.
 2) Ketuk dua kali: menyimpan tangkapan layar saat ini (sistem meminta izin pertama kali).
 3) Tekan lama: membuka Keepi.
 Seret ke mana saja; gelembung menempel ke tepi terdekat.
 Di dalam Keepi sendiri, ketukan membawa Anda kembali ke aplikasi sebelumnya.
 Aktifkan “Sarankan menyimpan tangkapan layar” di Setelan.
-Setelah tangkapan layar, gelembung berubah kuning; ketuk untuk menyimpan tangkapan layar.
-Saat Keepi dibuka, kartu “Tangkapan layar baru” menawarkan Simpan atau Abaikan, kecuali Anda sudah menyimpannya dengan gelembung atau Bagikan.
+Setelah tangkapan layar, tombol berubah kuning; ketuk untuk menyimpannya.
+Saat membuka Keepi, kartu “Tangkapan layar baru” menawarkan Simpan atau Abaikan, kecuali sudah Anda simpan dengan tombol mengambang atau Bagikan.
 Favorit dan sematan untuk hal penting: favorit punya tab sendiri, dan kartu yang disematkan tetap di atas.
 Ruang (Kerja, Belajar…) merapikan kartu Anda; buat dengan tombol folder di bilah ruang di bawah header.
 Tag #: ketik dipisahkan koma; ketuk tag untuk melihat semua yang memilikinya.

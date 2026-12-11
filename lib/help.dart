@@ -21,8 +21,8 @@ const _secs = <_Sec>[
     _Line('الزر الأصفر: انسخ أي نص أو رابط، ثم افتح Keepi واضغط الزر الأصفر أسفل يمين الشاشة. ويظهر «تراجع» لثوانٍ إن ضغطته بالخطأ.',
         'The yellow button: copy any text or link, then open Keepi and tap the yellow button at the bottom right. Undo appears for a few seconds if it was a mistake.',
         Icons.content_paste_go_rounded),
-    _Line('الزر العائم (الأسرع): فعّله من الإعدادات فتظهر دائرة صغيرة فوق أي تطبيق. انسخ ثم المسها، فيُحفظ دون أن تفتح Keepi.',
-        'The floating button (fastest): turn it on in Settings and a small bubble appears over any app. Copy, then tap it, and it is saved without opening Keepi.',
+    _Line('الزر العائم (الأسرع): فعّله من الإعدادات فيظهر زر صغير فوق أي تطبيق. انسخ ثم المسه، فيُحفظ دون أن تفتح Keepi.',
+        'The floating button (fastest): turn it on in Settings and a small button appears over any app. Copy, then tap it, and it is saved without opening Keepi.',
         Icons.bubble_chart_rounded),
     _Line('المشاركة: من أي تطبيق اضغط «مشاركة» واختر Keepi (صور وروابط ونصوص وفيديو).',
         'Share: in any app tap Share and choose Keepi (images, links, text and videos).',
@@ -49,8 +49,8 @@ const _secs = <_Sec>[
         Icons.touch_app_rounded),
   ]),
   _Sec(Icons.bubble_chart_rounded, 'الزر العائم بالتفصيل', 'The floating button in detail', [
-    _Line('١) لمسة واحدة: تحفظ النص أو الصورة المنسوخة وتومض الدائرة للتأكيد؛ وإن كانت الحافظة فارغة تفتح Keepi.',
-        '1) One tap: saves the copied text or image and the bubble flashes to confirm; if the clipboard is empty, it opens Keepi.',
+    _Line('١) لمسة واحدة: تحفظ النص أو الصورة المنسوخة ويومض الزر للتأكيد؛ وإن كانت الحافظة فارغة تفتح Keepi.',
+        '1) One tap: saves the copied text or image and the button flashes to confirm; if the clipboard is empty, it opens Keepi.',
         Icons.touch_app_rounded),
     if (!kCapture)
     _Line('٢) لمستان متتاليتان أو لمسة طويلة: تفتح Keepi.',
@@ -64,7 +64,7 @@ const _secs = <_Sec>[
         '3) Long press: opens Keepi.',
         Icons.open_in_new_rounded),
     ],
-    _Line('اسحبها إلى المكان الذي يريحك، وتلتصق بأقرب حافة.',
+    _Line('اسحبه إلى المكان الذي يريحك، ويلتصق بأقرب حافة.',
         'Drag it anywhere you like; it snaps to the nearest edge.',
         Icons.open_with_rounded),
     _Line('داخل Keepi نفسه تعيدك الضغطة إلى التطبيق السابق.',
@@ -76,11 +76,11 @@ const _secs = <_Sec>[
     _Line('فعّل «اقتراح حفظ لقطة الشاشة» من الإعدادات.',
         'Turn on “Suggest saving screenshots” in Settings.',
         Icons.toggle_on_rounded),
-    _Line('بعد أي لقطة تتحول الدائرة إلى اللون الكهرماني؛ اضغطها لتحفظ اللقطة.',
-        'After a screenshot the bubble turns amber; tap it to save the screenshot.',
+    _Line('بعد أي لقطة يتحول الزر إلى اللون الكهرماني؛ اضغطه لتحفظ اللقطة.',
+        'After a screenshot the button turns amber; tap it to save the screenshot.',
         Icons.bubble_chart_rounded),
     _Line('عند فتح Keepi تظهر بطاقة «لقطة شاشة جديدة» فيها احفظ أو تجاهل، إلا إن حفظتها بالزر العائم أو بالمشاركة.',
-        'When you open Keepi, a “New screenshot” card offers Save or Dismiss, unless you already saved it with the bubble or Share.',
+        'When you open Keepi, a “New screenshot” card offers Save or Dismiss, unless you already saved it with the floating button or Share.',
         Icons.bookmark_add_rounded),
   ]),
   _Sec(Icons.folder_open_rounded, 'التنظيم', 'Organizing', [
@@ -366,7 +366,7 @@ class HelpPage extends StatelessWidget {
             tx('نصوص ومعلومات مهمة..', 'Texts and important information...'),
             tx('روابط ومواقع مفيدة..', 'Useful links and websites...'),
             tx('صور ولقطات شاشة..', 'Photos and screenshots...'),
-            tx('روابط منشورات ومقاطع فيديو!', 'Links to posts and videos!'),
+            tx('روابط مقاطع الفيديو!', 'Video links!'),
           ])
             Padding(
               padding: const EdgeInsets.only(bottom: 4),
@@ -627,6 +627,52 @@ class HelpPage extends StatelessWidget {
                         fontSize: 13,
                         fontStyle: FontStyle.italic,
                         color: Colors.white70)),
+              ],
+            ),
+          ),
+          Container(
+            margin: const EdgeInsets.fromLTRB(14, 0, 14, 12),
+            padding: const EdgeInsets.fromLTRB(14, 14, 14, 8),
+            decoration: BoxDecoration(
+                color: card,
+                borderRadius: BorderRadius.circular(20),
+                border: Border.all(color: const Color(0xFFFFB703), width: 1.5)),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(tx('الزر العائم.. أسرع طريقة للحفظ', 'The floating button... the fastest way to save'),
+                    style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
+                const SizedBox(height: 8),
+                for (final g in [
+                  [Icons.touch_app_rounded, tx('لمسة واحدة', 'One tap'), tx('تحفظ النص أو الصورة المنسوخة', 'Saves the copied text or image')],
+                  if (kCapture) ...[
+                    [Icons.photo_camera_outlined, tx('لمستان', 'Double tap'), tx('تحفظان لقطة للشاشة الحالية', 'Saves a screenshot of the current screen')],
+                    [Icons.open_in_new_rounded, tx('لمسة مطوّلة', 'Long press'), tx('تفتح Keepi وكل ما حفظته', 'Opens Keepi and everything you saved')],
+                  ] else
+                    [Icons.open_in_new_rounded, tx('لمستان أو لمسة مطوّلة', 'Double tap or long press'), tx('تفتح Keepi وكل ما حفظته', 'Opens Keepi and everything you saved')],
+                ])
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 8),
+                    child: Row(children: [
+                      Container(
+                        width: 36,
+                        height: 36,
+                        decoration: BoxDecoration(
+                            color: cs.primary.withValues(alpha: 0.13),
+                            shape: BoxShape.circle),
+                        child: Icon(g[0] as IconData, size: 19, color: cs.primary),
+                      ),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Text.rich(TextSpan(children: [
+                          TextSpan(
+                              text: '${g[1]}: ',
+                              style: const TextStyle(fontWeight: FontWeight.w800)),
+                          TextSpan(text: g[2] as String),
+                        ]), style: const TextStyle(fontSize: 14.5, height: 1.4)),
+                      ),
+                    ]),
+                  ),
               ],
             ),
           ),

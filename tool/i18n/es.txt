@@ -47,7 +47,7 @@ No se pudo guardar
 Nueva captura de pantalla
 Se necesita acceso a las fotos
 Permite mostrar sobre otras apps y vuelve a Keepi
-No se pudo iniciar la burbuja flotante
+No se pudo iniciar el botón flotante
 Ajustes
 Cerrar
 Cuenta
@@ -164,7 +164,7 @@ Con un solo toque… ¡guarda todo lo que quieras recuperar más tarde!
 Textos e información importante…
 Enlaces y sitios útiles…
 Fotos y capturas de pantalla…
-¡Enlaces de publicaciones y vídeos!
+¡Enlaces de vídeo!
 ¡No hace falta salir de la aplicación que estás usando!
 Comparte lo que quieras guardar con Keepi, o toca el botón flotante, y se guarda al instante y se clasifica automáticamente en la pestaña adecuada: textos, enlaces, imágenes y vídeo.
 Lo que guardas… lo encuentras cuando lo necesitas.
@@ -187,30 +187,41 @@ Categorías: textos, enlaces, imágenes, videos
 Tus tarjetas guardadas, lo más reciente primero
 Botón amarillo para pegar y guardar, + para añadir
 Una memoria de apoyo dentro de tu teléfono… para guardar todo lo que te importa con un solo toque.
+El botón flotante… la forma más rápida de guardar
+Un toque
+Guarda el texto o la imagen copiados
+Doble toque
+Guarda una captura de la pantalla actual
+Pulsación larga
+Abre Keepi y todo lo que guardaste
+Doble toque o pulsación larga
 Más detalles
 Preguntas frecuentes
 Duplicar
-Un solo lugar organizado para todo lo que quieres recordar, listo cuando lo necesites.
+Guarda lo que quieras, en un solo lugar
+en un solo lugar
+¡con un solo toque!
+Un botón flotante inteligente… ¡guarda sin salir de tu app!
+Todo lo que importa…
+guardado y ordenado automáticamente
+Todo lo que guardas va directo a la pestaña correcta
+Información y notas
+Sitios y artículos
+Fotos y capturas
+Vídeo
 Enlaces de video
-El botón flotante
-Guarda cualquier cosa con un toque
-Una pequeña burbuja queda sobre cualquier app. ¡Copia, toca y listo!
-Copia un texto o un enlace
-Toca la burbuja
-¡Guardado!
-Actívalo ahora
-Toma segundos y te ahorra mucho
-1) Un toque: guarda el texto o la imagen copiados
-2) Doble toque o pulsación larga: abre Keepi
-2) Doble toque: guarda la pantalla actual
-3) Pulsación larga: abre Keepi
-Muévela donde quieras
-Selecciona texto, luego ⋮ y Keepi: se guarda sin copiar
-Se ilumina tras una captura para guardarla
+Búsqueda instantánea
+Espacios
+Guárdalo ahora… encuéntralo cuando lo necesites
+Activa el botón flotante ahora
+el botón flotante
+Unos segundos… que te ahorran mucho cada día
+Android pedirá «Mostrar sobre otras apps». Keepi lo usa solo para mostrar el botón flotante, no para leer tu pantalla.
+Arrástralo a donde quieras y desactívalo cuando quieras en Ajustes
 Omitir
 Activar el botón flotante
 Siguiente
-Continuar sin él
+Ahora no
 Se guardaron algunos elementos y otros fallaron
 Imagen guardada
 {n} imágenes guardadas
@@ -231,7 +242,7 @@ Hoy
 Ayer
 Añadir foto
 El botón amarillo: copia cualquier texto o enlace, abre Keepi y toca el botón amarillo abajo a la derecha. Deshacer aparece unos segundos si fue un error.
-El botón flotante (el más rápido): actívalo en Ajustes y aparece una pequeña burbuja sobre cualquier app. Copia, tócala y se guarda sin abrir Keepi.
+El botón flotante (lo más rápido): actívalo en Ajustes y aparece un pequeño botón sobre cualquier app. Copia y tócalo: se guarda sin abrir Keepi.
 Compartir: en cualquier app toca Compartir y elige Keepi (imágenes, enlaces, textos y videos).
 Selecciona texto en cualquier app, toca ⋮ (los tres puntos) en la barra de selección y elige Keepi: el texto se guarda al instante, sin copiar.
 También: selecciona texto en cualquier app y elige Keepi en el menú, o toca el botón blanco + para escribir texto o elegir una o más fotos de tu galería (sin permisos).
@@ -239,15 +250,15 @@ Todo lo que guardas está dentro de Keepi, en la pantalla principal como tarjeta
 Las categorías de arriba muestran solo textos, enlaces, imágenes o videos.
 La búsqueda abarca textos, etiquetas y notas, y se borra sola tras 5 minutos de ausencia.
 Toca una tarjeta para abrirla: el texto completo, el enlace en el navegador, la imagen a tamaño completo, el video en su app.
-1) Un toque: guarda el texto o la imagen copiados y la burbuja parpadea para confirmar; si el portapapeles está vacío, abre Keepi.
+1) Un toque: guarda el texto o la imagen copiados y el botón parpadea para confirmar; si el portapapeles está vacío, abre Keepi.
 2) Doble toque o pulsación larga: abre Keepi.
 2) Doble toque: guarda una captura de la pantalla actual (el sistema pide permiso la primera vez).
 3) Pulsación larga: abre Keepi.
 Muévela donde quieras; se ajusta al borde más cercano.
 Dentro de Keepi, un toque te devuelve a la app anterior.
 Activa «Sugerir guardar capturas» en Ajustes.
-Tras una captura, la burbuja se vuelve ámbar; tócala para guardar la captura.
-Al abrir Keepi, una tarjeta «Nueva captura de pantalla» ofrece Guardar o Descartar, salvo que ya la hayas guardado con la burbuja o Compartir.
+Tras una captura, el botón se vuelve ámbar; tócalo para guardar la captura.
+Al abrir Keepi, una tarjeta «Nueva captura» ofrece Guardar o Descartar, salvo que ya la guardaras con el botón flotante o Compartir.
 Favoritos y fijados para lo importante: los favoritos tienen su pestaña y las tarjetas fijadas quedan arriba.
 Los espacios (Trabajo, Estudio…) organizan tus tarjetas; créalos con el botón de carpeta en la barra de espacios bajo el encabezado.
 Etiquetas #: escríbelas separadas por comas; toca una etiqueta para ver todo lo que la lleva.

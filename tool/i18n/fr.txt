@@ -47,7 +47,7 @@ Enregistrement impossible
 Nouvelle capture d'écran
 L'accès aux photos est requis
 Autorisez l'affichage par-dessus les autres applis, puis revenez à Keepi
-Impossible de lancer la bulle flottante
+Impossible de lancer le bouton flottant
 Paramètres
 Fermer
 Compte
@@ -164,7 +164,7 @@ D’une seule touche… gardez tout ce que vous voulez retrouver plus tard !
 Textes et informations importantes…
 Liens et sites utiles…
 Photos et captures d’écran…
-Liens de publications et vidéos !
+Liens vidéo !
 Inutile de quitter l’application que vous utilisez !
 Partagez ce que vous voulez enregistrer avec Keepi, ou touchez le bouton flottant : c’est enregistré aussitôt et classé automatiquement dans le bon onglet : textes, liens, images et vidéos.
 Ce que vous enregistrez… vous le retrouvez quand vous en avez besoin !
@@ -187,30 +187,41 @@ Catégories : textes, liens, images, vidéos
 Vos cartes enregistrées, les plus récentes d'abord
 Bouton jaune pour coller et enregistrer, + pour ajouter
 Une mémoire d’appoint dans votre téléphone… pour garder tout ce qui compte d’une seule touche !
+Le bouton flottant… le moyen le plus rapide d’enregistrer
+Un appui
+Enregistre le texte ou l’image copiés
+Double appui
+Enregistre une capture de l’écran actuel
+Appui long
+Ouvre Keepi et tout ce que vous avez enregistré
+Double appui ou appui long
 Plus de détails
 FAQ
 Dupliquer
-Un seul endroit organisé pour tout ce que vous voulez retenir, prêt quand vous en avez besoin.
+Enregistrez ce que vous voulez, en un seul endroit
+en un seul endroit
+d’une seule touche !
+Un bouton flottant intelligent… il enregistre sans quitter votre app !
+Tout ce qui compte…
+enregistré et trié automatiquement
+Tout ce que vous enregistrez va directement dans le bon onglet
+Infos et notes
+Sites et articles
+Photos et captures d’écran
+Vidéo
 Liens vidéo
-Le bouton flottant
-Enregistrez tout d'une seule touche
-Une petite bulle reste au-dessus de toutes les applis. Copiez, touchez, c'est fait !
-Copiez un texte ou un lien
-Touchez la bulle
-Enregistré !
-Activez-le maintenant
-Ça prend quelques secondes et vous fait gagner beaucoup de temps
-1) Un appui : enregistre le texte ou l'image copié(e)
-2) Double appui ou appui long : ouvre Keepi
-2) Double appui : enregistre l'écran actuel
-3) Appui long : ouvre Keepi
-Déplacez-la où vous voulez
-Sélectionnez du texte, puis ⋮ puis Keepi : enregistré sans copier
-S'allume après une capture d'écran pour l'enregistrer
+Recherche instantanée
+Espaces
+Enregistrez-le maintenant… retrouvez-le quand vous en avez besoin
+Activez le bouton flottant maintenant
+le bouton flottant
+Quelques secondes… qui vous font gagner beaucoup chaque jour
+Android demandera « Afficher par-dessus les autres applis ». Keepi l’utilise uniquement pour afficher le bouton flottant, pas pour lire votre écran.
+Déplacez-le où vous voulez et désactivez-le à tout moment dans les Réglages
 Passer
 Activer le bouton flottant
 Suivant
-Continuer sans
+Pas maintenant
 Certains éléments ont été enregistrés, d'autres ont échoué
 Image enregistrée
 {n} images enregistrées
@@ -231,7 +242,7 @@ Aujourd'hui
 Hier
 Ajouter une photo
 Le bouton jaune : copiez un texte ou un lien, puis ouvrez Keepi et touchez le bouton jaune en bas à droite. Annuler s'affiche quelques secondes en cas d'erreur.
-Le bouton flottant (le plus rapide) : activez-le dans les Paramètres et une petite bulle apparaît par-dessus toutes les applis. Copiez, touchez-la, et c'est enregistré sans ouvrir Keepi.
+Le bouton flottant (le plus rapide) : activez-le dans les Réglages et un petit bouton apparaît au-dessus de toute app. Copiez, puis touchez-le : c’est enregistré sans ouvrir Keepi.
 Partager : dans n'importe quelle appli, touchez Partager et choisissez Keepi (images, liens, textes et vidéos).
 Sélectionnez du texte dans n'importe quelle appli, touchez ⋮ (les trois points) dans la barre de sélection et choisissez Keepi : le texte est enregistré aussitôt, sans copier.
 Aussi : sélectionnez du texte dans n'importe quelle appli et choisissez Keepi dans le menu, ou touchez le bouton blanc + pour saisir du texte ou choisir une ou plusieurs photos dans votre galerie (aucune autorisation requise).
@@ -239,15 +250,15 @@ Tout ce que vous enregistrez se trouve dans Keepi même, sur l'écran principal 
 Les catégories en haut affichent seulement les textes, les liens, les images ou les vidéos.
 La recherche couvre les textes, les tags et les notes, et s'efface après 5 minutes d'absence.
 Touchez une carte pour l'ouvrir : le texte entier, le lien dans le navigateur, l'image en grand, la vidéo dans son appli.
-1) Un appui : enregistre le texte ou l'image copié(e) et la bulle clignote pour confirmer ; si le presse-papiers est vide, il ouvre Keepi.
+1) Un appui : enregistre le texte ou l’image copiés et le bouton clignote pour confirmer ; si le presse-papiers est vide, il ouvre Keepi.
 2) Double appui ou appui long : ouvre Keepi.
 2) Double appui : enregistre une capture de l'écran actuel (le système demande une autorisation la première fois).
 3) Appui long : ouvre Keepi.
 Déplacez-la où vous voulez ; elle se colle au bord le plus proche.
 Dans Keepi même, un appui vous ramène à l'appli précédente.
 Activez « Proposer d'enregistrer les captures » dans les Paramètres.
-Après une capture, la bulle devient ambre ; touchez-la pour enregistrer la capture.
-À l'ouverture de Keepi, une carte « Nouvelle capture d'écran » propose Enregistrer ou Ignorer, sauf si vous l'avez déjà enregistrée avec la bulle ou Partager.
+Après une capture, le bouton devient ambre ; touchez-le pour enregistrer la capture.
+En ouvrant Keepi, une carte « Nouvelle capture » propose Enregistrer ou Ignorer, sauf si vous l’avez déjà enregistrée avec le bouton flottant ou Partager.
 Favoris et épingles pour l'important : les favoris ont leur onglet, et les cartes épinglées restent en haut.
 Les espaces (Travail, Études…) organisent vos cartes ; créez-les avec le bouton dossier dans la barre des espaces sous l'en-tête.
 Tags # : saisissez-les séparés par des virgules ; touchez un tag pour voir tout ce qui le porte.
