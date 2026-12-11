@@ -149,7 +149,7 @@ class ScreenCaptureService : Service() {
     }
 
     private fun toast(ar: String) =
-        Toast.makeText(this, KStr.t(this, ar), Toast.LENGTH_SHORT).show()
+        KeepiNotice.show(this, KStr.t(this, ar), !ar.startsWith("تعذّر"))
 
     /** يلتقط الشاشة الآن: يُخفي النقطة لحظة، ينتظر إطاراً جديداً، يحفظ، ثم يُظهرها. */
     fun capture() {

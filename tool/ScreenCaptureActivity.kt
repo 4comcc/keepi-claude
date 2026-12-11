@@ -27,7 +27,7 @@ class ScreenCaptureActivity : Activity() {
             @Suppress("DEPRECATION")
             startActivityForResult(intent, req)
         } catch (e: Exception) {
-            Toast.makeText(this, KStr.t(this, "تعذّر حفظ لقطة الشاشة"), Toast.LENGTH_SHORT).show()
+            KeepiNotice.show(this, KStr.t(this, "تعذّر حفظ لقطة الشاشة"), false)
             finish()
         }
     }
@@ -43,7 +43,7 @@ class ScreenCaptureActivity : Activity() {
                     .putExtra("capture_now", true)
                 if (Build.VERSION.SDK_INT >= 26) startForegroundService(i) else startService(i)
             } else {
-                Toast.makeText(this, KStr.t(this, "تم إلغاء التقاط الشاشة"), Toast.LENGTH_SHORT).show()
+                KeepiNotice.show(this, KStr.t(this, "تم إلغاء التقاط الشاشة"), false)
             }
         }
         finish()

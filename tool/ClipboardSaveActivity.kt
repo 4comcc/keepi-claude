@@ -30,11 +30,11 @@ class ClipboardSaveActivity : Activity() {
                 clip != null && clip.itemCount > 0) clip.getItemAt(0).uri else null
             if (imgUri != null) {
                 val ok = QuickSave.saveImage(this, imgUri)
-                Toast.makeText(
+                KeepiNotice.show(
                     this,
                     KStr.t(this, if (ok) "تم حفظ الصورة في Keepi" else "تعذّر حفظ الصورة"),
-                    Toast.LENGTH_SHORT
-                ).show()
+                    ok
+                )
                 finish()
                 return
             }
@@ -48,14 +48,15 @@ class ClipboardSaveActivity : Activity() {
                 finish()
                 return
             }
+            var ok = true
             val msg = when {
-                text.isNullOrEmpty() -> KStr.t(this, "الحافظة فارغة أو ليست نصاً أو صورة")
+                text.isNullOrEmpty() -> { ok = false; KStr.t(this, "الحافظة فارغة أو ليست نصاً أو صورة") }
                 QuickSave.save(this, text) -> KStr.t(this, "تم حفظ الحافظة في Keepi")
                 else -> KStr.t(this, "محفوظ مسبقاً في Keepi")
             }
-            Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
+            KeepiNotice.show(this, msg, ok)
         } catch (e: Exception) {
-            Toast.makeText(this, KStr.t(this, "تعذّر الحفظ"), Toast.LENGTH_SHORT).show()
+            KeepiNotice.show(this, KStr.t(this, "تعذّر الحفظ"), false)
         }
         finish()
     }

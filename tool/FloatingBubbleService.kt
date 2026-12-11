@@ -310,11 +310,11 @@ class FloatingBubbleService : Service() {
             if (id != null) {
                 val ok = ShotHelper.save(this, id)
                 setAlert(false)
-                Toast.makeText(
+                KeepiNotice.show(
                     this,
                     if (ok) KStr.t(this, "تم حفظ لقطة الشاشة في Keepi") else KStr.t(this, "تعذّر حفظ لقطة الشاشة"),
-                    Toast.LENGTH_SHORT
-                ).show()
+                    ok
+                )
                 return
             }
         }
