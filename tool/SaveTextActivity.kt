@@ -14,9 +14,10 @@ class SaveTextActivity : Activity() {
         super.onCreate(savedInstanceState)
         try {
             val msg = if (intent?.type?.startsWith("image/") == true) saveSharedImage() else saveText()
-            Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
+            val ok = !msg.startsWith(KStr.t(this, "تعذّر الحفظ").take(4)) && !msg.startsWith("تعذّر")
+            KeepiNotice.show(this, msg, ok)
         } catch (e: Exception) {
-            Toast.makeText(this, KStr.t(this, "تعذّر الحفظ"), Toast.LENGTH_SHORT).show()
+            KeepiNotice.show(this, KStr.t(this, "تعذّر الحفظ"), false)
         }
         finish()
     }

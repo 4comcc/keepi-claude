@@ -9,7 +9,7 @@ object KStr {
 
     // المفتاح: النص العربي ← [en, fr, es, pt, id, tr]
     private val map = mapOf(
-        "النقطة العائمة تعمل" to listOf("Floating bubble is on", "La bulle flottante est active", "La burbuja flotante está activa", "A bolha flutuante está ativa", "Gelembung mengambang aktif", "Kayan balon açık"),
+        "الزر العائم يعمل" to listOf("Floating button is on", "Le bouton flottant est actif", "El botón flotante está activo", "O botão flutuante está ativo", "Tombol mengambang aktif", "Kayan düğme açık"),
         "إيقاف" to listOf("Stop", "Arrêter", "Detener", "Parar", "Hentikan", "Durdur"),
         "تم حفظ لقطة الشاشة في Keepi" to listOf("Screenshot saved to Keepi", "Capture enregistrée dans Keepi", "Captura guardada en Keepi", "Captura salva no Keepi", "Tangkapan layar disimpan ke Keepi", "Ekran görüntüsü Keepi'ye kaydedildi"),
         "تعذّر حفظ لقطة الشاشة" to listOf("Could not save the screenshot", "Impossible d'enregistrer la capture", "No se pudo guardar la captura", "Não foi possível salvar a captura", "Tidak dapat menyimpan tangkapan layar", "Ekran görüntüsü kaydedilemedi"),

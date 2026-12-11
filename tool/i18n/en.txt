@@ -47,7 +47,7 @@ Could not save
 New screenshot
 Photo access is required
 Allow display over other apps, then return to Keepi
-Could not start the floating bubble
+Could not start the floating button
 Settings
 Close
 Account
@@ -164,7 +164,7 @@ With one touch... keep everything you want to come back to later!
 Texts and important information...
 Useful links and websites...
 Photos and screenshots...
-Links to posts and videos!
+Video links!
 No need to leave the app you are using!
 Share what you want to save with Keepi, or tap the floating save button, and it is saved at once and sorted automatically into the right tab: texts, links, images and video.
 What you save... you find when you need it!
@@ -187,30 +187,41 @@ Categories: texts, links, images, videos
 Your saved cards, newest first
 Yellow button to paste and save, + to add
 A helper memory inside your phone... to keep everything that matters with one touch!
+The floating button... the fastest way to save
+One tap
+Saves the copied text or image
+Double tap
+Saves a screenshot of the current screen
+Long press
+Opens Keepi and everything you saved
+Double tap or long press
 More details
 FAQ
 Duplicate
-One organized place for everything you want to remember, ready when you need it.
+Save what you want, in one place
+in one place
+with one touch!
+A smart floating button... it saves for you without leaving your app!
+Everything that matters...
+saved and sorted automatically
+Everything you save goes straight into the right tab
+Info and notes
+Sites and articles
+Photos and screenshots
+Video
 Video links
-The floating button
-Save anything with one touch
-A small bubble stays above any app. Copy, touch, done!
-Copy text or a link
-Touch the bubble
-Saved!
-Turn it on now
-It takes seconds and saves you a lot
-1) One tap: saves the copied text or image
-2) Double tap or long press: opens Keepi
-2) Double tap: saves the current screen
-3) Long press: opens Keepi
-Drag it anywhere
-Select text, then ⋮ then Keepi: saved without copying
-Lights up after a screenshot to save it
+Instant search
+Workspaces
+Save it now... find it when you need it
+Turn on the floating button now
+the floating button
+A few seconds... that save you a lot every day
+Android will ask for “Display over other apps”. Keepi uses it only to show the floating button, not to read your screen.
+Drag it anywhere, and turn it off anytime in Settings
 Skip
 Turn on the floating button
 Next
-Continue without it
+Not now
 Some items were saved, others failed
 Image saved
 {n} images saved
@@ -231,7 +242,7 @@ Today
 Yesterday
 Add photo
 The yellow button: copy any text or link, then open Keepi and tap the yellow button at the bottom right. Undo appears for a few seconds if it was a mistake.
-The floating button (fastest): turn it on in Settings and a small bubble appears over any app. Copy, then tap it, and it is saved without opening Keepi.
+The floating button (fastest): turn it on in Settings and a small button appears over any app. Copy, then tap it, and it is saved without opening Keepi.
 Share: in any app tap Share and choose Keepi (images, links, text and videos).
 Select text in any app, then tap ⋮ (the three dots) in the selection bar and choose Keepi: the text is saved right away, no copying needed.
 Also: select text in any app and choose Keepi from the menu, or tap the white + button to type text or pick one or more photos from your gallery (no permission needed).
@@ -239,15 +250,15 @@ Everything you save is inside Keepi itself, on the main screen as cards, newest 
 The categories at the top show only texts, links, images or videos.
 Search covers text, tags and notes, and clears itself after 5 minutes away.
 Tap a card to open it: the full text, the link in your browser, the image full size, the video in its app.
-1) One tap: saves the copied text or image and the bubble flashes to confirm; if the clipboard is empty, it opens Keepi.
+1) One tap: saves the copied text or image and the button flashes to confirm; if the clipboard is empty, it opens Keepi.
 2) Double tap or long press: opens Keepi.
 2) Double tap: saves a screenshot of the current screen (the system asks for permission the first time).
 3) Long press: opens Keepi.
 Drag it anywhere you like; it snaps to the nearest edge.
 Inside Keepi itself, a tap takes you back to your previous app.
 Turn on “Suggest saving screenshots” in Settings.
-After a screenshot the bubble turns amber; tap it to save the screenshot.
-When you open Keepi, a “New screenshot” card offers Save or Dismiss, unless you already saved it with the bubble or Share.
+After a screenshot the button turns amber; tap it to save the screenshot.
+When you open Keepi, a “New screenshot” card offers Save or Dismiss, unless you already saved it with the floating button or Share.
 Favorites and pins for important things: favorites have their own tab, and pinned cards stay at the top.
 Workspaces (Work, Study…) organize your cards; create them with the folder button in the workspace bar below the header.
 Tags #: type them separated by commas; tap a tag to see everything with it.

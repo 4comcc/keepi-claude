@@ -224,7 +224,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
         }
         final ok = await _bubbleCh.invokeMethod<bool>('start') == true;
         if (!ok) {
-          _toast(tr('تعذّر تشغيل النقطة العائمة'));
+          _toast(tr('تعذّر تشغيل الزر العائم'));
           return;
         }
       } else {
@@ -233,7 +233,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
       await prefs.setBool(_bubbleKey, on);
       setState(() => _bubbleOn = on);
     } catch (_) {
-      _toast(tr('تعذّر تشغيل النقطة العائمة'));
+      _toast(tr('تعذّر تشغيل الزر العائم'));
     }
   }
   static const _lastClipKey = 'last_clip_h'; // بصمة فقط، لا النص

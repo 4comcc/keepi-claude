@@ -175,7 +175,7 @@ class FloatingBubbleService : Service() {
         else Notification.Builder(this)
         val n = b.setSmallIcon(R.drawable.ic_keepi_tile)
             .setContentTitle("Keepi")
-            .setContentText(KStr.t(this, "النقطة العائمة تعمل"))
+            .setContentText(KStr.t(this, "الزر العائم يعمل"))
             .setOngoing(true)
             .addAction(0, KStr.t(this, "إيقاف"), stop)
             .build()
@@ -310,11 +310,11 @@ class FloatingBubbleService : Service() {
             if (id != null) {
                 val ok = ShotHelper.save(this, id)
                 setAlert(false)
-                Toast.makeText(
+                KeepiNotice.show(
                     this,
                     if (ok) KStr.t(this, "تم حفظ لقطة الشاشة في Keepi") else KStr.t(this, "تعذّر حفظ لقطة الشاشة"),
-                    Toast.LENGTH_SHORT
-                ).show()
+                    ok
+                )
                 return
             }
         }
