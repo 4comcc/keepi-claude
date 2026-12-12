@@ -35,7 +35,8 @@ import kotlin.math.abs
 class FloatingBubbleService : Service() {
     companion object {
         @Volatile var instance: FloatingBubbleService? = null
-        const val DOUBLE_TAP_MS = 250L
+        /** المهلة بين رفع الإصبع الأول ونزول الثاني (معيار أندرويد ≈300ms، مع هامش). */
+        const val DOUBLE_TAP_MS = 330L
     }
 
     private var alertOn = false
@@ -230,6 +231,7 @@ class FloatingBubbleService : Service() {
         var startY = 0
         var downAt = 0L
         var moved = false
+        var secondTap = false
         root.setOnTouchListener { v, e ->
             when (e.action) {
                 MotionEvent.ACTION_DOWN -> {
@@ -237,6 +239,10 @@ class FloatingBubbleService : Service() {
                     startX = params.x; startY = params.y
                     downAt = System.currentTimeMillis()
                     moved = false
+                    // نزول الإصبع الثاني خلال المهلة: نلغي حفظ الحافظة فوراً كي لا يُنفَّذ قبل التقاط الشاشة
+                    secondTap = pendingTap != null
+                    pendingTap?.let { main.removeCallbacks(it) }
+                    pendingTap = null
                     v.animate().scaleX(0.9f).scaleY(0.9f).setDuration(80).start()
                     true
                 }
@@ -254,6 +260,7 @@ class FloatingBubbleService : Service() {
                 MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
                     v.animate().scaleX(1f).scaleY(1f).setDuration(80).start()
                     if (moved) {
+                        secondTap = false
                         val w = resources.displayMetrics.widthPixels
                         params.x = if (params.x + size / 2 < w / 2) 0 else w - size
                         val h = resources.displayMetrics.heightPixels
@@ -263,11 +270,10 @@ class FloatingBubbleService : Service() {
                     } else if (e.action == MotionEvent.ACTION_UP) {
                         val long = System.currentTimeMillis() - downAt > 500
                         when {
-                            long -> openApp()
+                            long -> { secondTap = false; openApp() }
                             // ضغطتان متتاليتان: التقاط الشاشة (الـAPK المباشر) وإلا فتح Keepi
-                            pendingTap != null -> {
-                                main.removeCallbacks(pendingTap!!)
-                                pendingTap = null
+                            secondTap -> {
+                                secondTap = false
                                 if (captureAvailable()) captureScreen() else openApp()
                             }
                             // ضغطة واحدة: نحفظ بعد ربع ثانية إن لم تتبعها ضغطة ثانية
