@@ -16,7 +16,7 @@ void main() {
       ),
     ));
     final st = tester.widget<SelectableText>(find.byType(SelectableText));
-    expect(st.data, long); // النص كله، بلا قصّ
+    expect(st.textSpan!.toPlainText(), long); // النص كله، بلا قصّ
     expect(st.textDirection, TextDirection.rtl);
     await tester.tap(find.byIcon(Icons.copy_rounded));
     await tester.tap(find.byIcon(Icons.share_outlined));
@@ -32,5 +32,20 @@ void main() {
     ));
     expect(tester.widget<SelectableText>(find.byType(SelectableText)).textDirection,
         TextDirection.ltr);
+  });
+
+  testWidgets('الروابط داخل النص تظهر كرابط قابل للمس', (tester) async {
+    await tester.pumpWidget(MaterialApp(
+      home: TextViewPage(
+          text: 'زوروا https://example.com اليوم',
+          onCopy: () {}, onShare: () {}, onEdit: () {}, onDelete: () {}),
+    ));
+    final st = tester.widget<SelectableText>(find.byType(SelectableText));
+    final spans = <TextSpan>[];
+    st.textSpan!.visitChildren((s) {
+      if (s is TextSpan && s.recognizer != null) spans.add(s);
+      return true;
+    });
+    expect(spans.map((s) => s.text), ['https://example.com']);
   });
 }
