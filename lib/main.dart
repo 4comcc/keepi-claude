@@ -1410,15 +1410,30 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
         await File(p.join(_imgDir.path, name)).delete();
         return;
       }
-      final old = p.join(_imgDir.path, cur.content);
+      final oldName = cur.content;
+      final edited = cur;
       cur.content = name;
       cur.updatedAt = DateTime.now().toUtc();
       await _save();
       if (mounted) setState(() {});
-      try {
-        await File(old).delete();
-      } catch (_) {}
-      _toast(tr('حُفظت التعديلات'));
+      var undone = false;
+      // «تراجع» يعيد الصورة كما كانت؛ الأصل يُحذف بعد اختفاء الرسالة فقط.
+      _showUndo(tr('حُفظت التعديلات'), () async {
+        undone = true;
+        edited.content = oldName;
+        edited.updatedAt = DateTime.now().toUtc();
+        await _save();
+        if (mounted) setState(() {});
+        try {
+          await File(p.join(_imgDir.path, name)).delete();
+        } catch (_) {}
+      });
+      Timer(_undoDuration + const Duration(seconds: 3), () async {
+        if (undone || _items.any((e) => e.content == oldName)) return;
+        try {
+          await File(p.join(_imgDir.path, oldName)).delete();
+        } catch (_) {}
+      });
     } catch (_) {
       _toast(tr('تعذّر تعديل الصورة'));
     } finally {

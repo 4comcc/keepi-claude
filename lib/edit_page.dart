@@ -29,6 +29,12 @@ class _EditTextPageState extends State<EditTextPage> {
       TextEditingController(text: widget.initial);
   late final TextEditingController _t =
       TextEditingController(text: widget.initialTitle);
+  // تراجع/إعادة أثناء التحرير (يعمل أيضاً Ctrl+Z / Ctrl+Y على الحاسوب).
+  final _bodyUndo = UndoHistoryController();
+  final _titleUndo = UndoHistoryController();
+  final _titleFocus = FocusNode();
+  UndoHistoryController get _undo =>
+      _titleFocus.hasFocus ? _titleUndo : _bodyUndo;
 
   bool get _changed =>
       _c.text.trim() != widget.initial.trim() ||
@@ -39,6 +45,9 @@ class _EditTextPageState extends State<EditTextPage> {
   void dispose() {
     _c.dispose();
     _t.dispose();
+    _bodyUndo.dispose();
+    _titleUndo.dispose();
+    _titleFocus.dispose();
     super.dispose();
   }
 
@@ -83,6 +92,35 @@ class _EditTextPageState extends State<EditTextPage> {
           title: Text(tr('تعديل'),
               style: const TextStyle(fontWeight: FontWeight.w800)),
           actions: [
+            ListenableBuilder(
+              listenable:
+                  Listenable.merge([_bodyUndo, _titleUndo, _titleFocus]),
+              builder: (context, _) {
+                final u = _undo.value;
+                return Row(mainAxisSize: MainAxisSize.min, children: [
+                  IconButton(
+                    tooltip: tx('تراجع', 'Undo'),
+                    icon: const Icon(Icons.undo_rounded),
+                    onPressed: u.canUndo
+                        ? () {
+                            _undo.undo();
+                            setState(() {});
+                          }
+                        : null,
+                  ),
+                  IconButton(
+                    tooltip: tx('إعادة', 'Redo'),
+                    icon: const Icon(Icons.redo_rounded),
+                    onPressed: u.canRedo
+                        ? () {
+                            _undo.redo();
+                            setState(() {});
+                          }
+                        : null,
+                  ),
+                ]);
+              },
+            ),
             Padding(
               padding: const EdgeInsetsDirectional.only(end: 8),
               child: FilledButton.icon(
@@ -109,6 +147,8 @@ class _EditTextPageState extends State<EditTextPage> {
               padding: const EdgeInsets.only(bottom: 10),
               child: TextField(
                 controller: _t,
+                focusNode: _titleFocus,
+                undoController: _titleUndo,
                 onChanged: (_) => setState(() {}),
                 textInputAction: TextInputAction.next,
                 style:
@@ -129,6 +169,7 @@ class _EditTextPageState extends State<EditTextPage> {
           Expanded(
           child: TextField(
             controller: _c,
+            undoController: _bodyUndo,
             autofocus: !widget.showTitle || widget.initial.isEmpty,
             expands: true,
             maxLines: null,

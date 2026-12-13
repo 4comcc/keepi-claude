@@ -160,6 +160,7 @@ Email sudah terdaftar, silakan masuk
 Kata sandi terlalu pendek (min. 6 karakter)
 Konfirmasikan email Anda dulu
 Koneksi gagal, periksa internet Anda
+Ulangi
 Judul (opsional)
 Dengan satu sentuhan… simpan semua yang ingin Anda buka lagi nanti!
 Teks dan informasi penting…

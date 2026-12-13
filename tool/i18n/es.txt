@@ -160,6 +160,7 @@ El correo ya está registrado, inicia sesión
 Contraseña demasiado corta (mín. 6 caracteres)
 Confirma primero tu correo
 Error de conexión, revisa tu internet
+Rehacer
 Título (opcional)
 Con un solo toque… ¡guarda todo lo que quieras recuperar más tarde!
 Textos e información importante…

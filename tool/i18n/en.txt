@@ -160,6 +160,7 @@ Email already registered, sign in
 Password too short (6+ characters)
 Confirm your email first
 Connection failed, check your internet
+Redo
 Title (optional)
 With one touch... keep everything you want to come back to later!
 Texts and important information...
