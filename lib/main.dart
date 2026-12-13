@@ -23,6 +23,7 @@ import 'text_view.dart';
 import 'edit_page.dart';
 import 'help.dart';
 import 'image_view.dart';
+import 'link_text.dart';
 import 'intro_view.dart';
 import 'l10n.dart';
 import 'models.dart';
@@ -463,6 +464,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     _undoTimer?.cancel();
     _pasteOkTimer?.cancel();
     _search.dispose();
+    _quick.dispose();
     super.dispose();
   }
 
@@ -551,11 +553,25 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     return it;
   }
 
+  /// رسالة الحفظ حسب نوع المحفوظ.
+  String _savedMsg(Item it) {
+    switch (it.kind) {
+      case ItemType.video:
+        return tx('تم حفظ رابط الفيديو', 'Video link saved');
+      case ItemType.link:
+        return tx('تم حفظ الرابط', 'Link saved');
+      case ItemType.image:
+        return tx('تم حفظ الصورة', 'Image saved');
+      case ItemType.text:
+        return tx('تم حفظ النص', 'Text saved');
+    }
+  }
+
   /// حفظ نص مع رسالة فيها «تراجع» يحذف العنصر الجديد نهائياً (لا إلى السلة).
-  Future<void> _addTextWithUndo(String text, String msg) async {
+  Future<void> _addTextWithUndo(String text, [String? msg]) async {
     final it = await _addText(text);
     if (it == null) return;
-    _showUndo(msg, () async {
+    _showUndo(msg ?? _savedMsg(it), () async {
       _items.removeWhere((e) => e.id == it.id);
       await _addTomb(it.id); // إن كانت المزامنة رفعته فعلاً
       await _save();
@@ -596,6 +612,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
 
   Future<void> _handleShared(List<SharedMediaFile> files) async {
     var ok = 0, failed = 0;
+    Item? last;
     for (final f in files) {
       if (f.type == SharedMediaType.image) {
         if (await _addImageFile(f.path)) {
@@ -605,11 +622,17 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
         }
       } else if (f.type == SharedMediaType.text ||
           f.type == SharedMediaType.url) {
-        await _addText(f.path);
+        last = await _addText(f.path);
         ok++;
       }
     }
-    if (failed == 0) {
+    if (failed == 0 && ok == 1 && files.length == 1) {
+      _toast(files.first.type == SharedMediaType.image
+          ? tx('تم حفظ الصورة', 'Image saved')
+          : last != null
+              ? _savedMsg(last)
+              : tr('تم الحفظ'));
+    } else if (failed == 0) {
       _toast(tr('تم الحفظ'));
     } else if (ok == 0) {
       _toast(tr('تعذّر الحفظ'));
@@ -627,7 +650,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
       return;
     }
     setState(() => _suggestion = null);
-    await _addTextWithUndo(text, tr('تم اللصق والحفظ'));
+    await _addTextWithUndo(text);
     // تأكيد بصري: أيقونة الزر تصبح ✓ لثانية، مثل الزر العائم.
     _pasteOkTimer?.cancel();
     if (mounted) setState(() => _pasteOk = true);
@@ -1246,12 +1269,8 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   }
 
   Future<void> _editContent(Item it) async {
-    final r = await Navigator.of(context).push<String>(
-      MaterialPageRoute(
-        fullscreenDialog: true,
-        builder: (_) => EditTextPage(initial: it.content),
-      ),
-    );
+    final r = await _openPage<String>(EditTextPage(initial: it.content),
+        fullscreenDialog: true);
     if (r == null) return;
     final t = r.trim();
     if (t.isEmpty || t == it.content) return;
@@ -2360,28 +2379,389 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     } else {
       // النص يُفتح للعرض كاملاً (كالصورة والرابط)؛ النسخ له زرّه في البطاقة.
       if (!mounted) return;
-      await Navigator.push(
-        context,
-        MaterialPageRoute(
-          builder: (ctx) => TextViewPage(
-            text: it.content,
-            onCopy: () async {
-              await Clipboard.setData(ClipboardData(text: it.content));
-              _toast(tr('تم النسخ'));
-            },
-            onShare: () => _shareItem(it),
-            onEdit: () {
-              Navigator.pop(ctx);
-              _editContent(it);
-            },
-            onDelete: () {
-              Navigator.pop(ctx);
-              _deleteWithUndo(it);
-            },
+      await _openPage<void>(Builder(
+        builder: (ctx) => TextViewPage(
+          text: it.content,
+          onCopy: () async {
+            await Clipboard.setData(ClipboardData(text: it.content));
+            _toast(tr('تم النسخ'));
+          },
+          onShare: () => _shareItem(it),
+          onEdit: () {
+            Navigator.pop(ctx);
+            _editContent(it);
+          },
+          onDelete: () {
+            Navigator.pop(ctx);
+            _deleteWithUndo(it);
+          },
+        ),
+      ));
+    }
+  }
+
+
+  // ───────────── الشاشات الواسعة (المتصفح/الحاسوب) بأسلوب Keep ─────────────
+
+  bool get _wide {
+    final s = MediaQuery.sizeOf(context);
+    // حاسوب أو جهاز لوحي كبير؛ لا الهاتف في الوضع الأفقي.
+    return s.width >= 900 && s.height >= 560;
+  }
+
+  final _quick = TextEditingController();
+
+  Widget _wideScaffold(List<Item> items) {
+    final cs = Theme.of(context).colorScheme;
+    final line = _dark
+        ? Colors.white.withValues(alpha: 0.08)
+        : Brand.tealDeep.withValues(alpha: 0.10);
+    return Scaffold(
+      body: Listener(
+        onPointerDown: (_) => _hideUndo(),
+        child: Column(
+          children: [
+            _wideTopBar(line),
+            Expanded(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  SizedBox(width: 250, child: _wideSidebar()),
+                  Expanded(
+                    child: !_ready
+                        ? const Center(child: CircularProgressIndicator())
+                        : CustomScrollView(
+                            slivers: [
+                              SliverToBoxAdapter(child: _wideQuickBar(cs, line)),
+                              SliverToBoxAdapter(
+                                child: Center(
+                                  child: ConstrainedBox(
+                                    constraints:
+                                        const BoxConstraints(maxWidth: 640),
+                                    child: _shotId != null
+                                        ? _shotCard()
+                                        : _suggestion != null
+                                            ? _suggestionCard(_suggestion!)
+                                            : const SizedBox.shrink(),
+                                  ),
+                                ),
+                              ),
+                              if (items.isEmpty)
+                                SliverFillRemaining(
+                                    hasScrollBody: false, child: _empty())
+                              else
+                                SliverToBoxAdapter(child: _masonry(items)),
+                            ],
+                          ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _wideTopBar(Color line) {
+    final cs = Theme.of(context).colorScheme;
+    Widget btn(String tip, IconData i, VoidCallback f) => IconButton(
+          tooltip: tip,
+          onPressed: f,
+          icon: Icon(i, size: 23, color: cs.onSurface.withValues(alpha: 0.7)),
+        );
+    return Container(
+      height: 66,
+      padding: const EdgeInsets.symmetric(horizontal: 14),
+      decoration: BoxDecoration(
+        color: cs.surface,
+        border: Border(bottom: BorderSide(color: line)),
+      ),
+      child: Row(
+        children: [
+          Container(
+            width: 38,
+            height: 38,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(11),
+              border: Border.all(color: Brand.amber, width: 2),
+            ),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(9),
+              child: Image.asset('assets/icon/icon.png', fit: BoxFit.cover),
+            ),
+          ),
+          const SizedBox(width: 10),
+          Text('Keepi',
+              textDirection: TextDirection.ltr,
+              style: TextStyle(
+                  fontFamily: kBrandFont,
+                  fontSize: 22,
+                  fontWeight: FontWeight.bold,
+                  color: _dark ? Colors.white : Brand.tealMid)),
+          const SizedBox(width: 60),
+          Expanded(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 720),
+              child: TextField(
+                controller: _search,
+                onChanged: (v) => setState(() => _query = v),
+                decoration: InputDecoration(
+                  hintText: tr('ابحث في محفوظاتك...'),
+                  prefixIcon: const Icon(Icons.search_rounded),
+                  suffixIcon: _query.isEmpty
+                      ? null
+                      : IconButton(
+                          icon: const Icon(Icons.close_rounded),
+                          onPressed: () => setState(() {
+                            _search.clear();
+                            _query = '';
+                          }),
+                        ),
+                  filled: true,
+                  fillColor: cs.onSurface.withValues(alpha: 0.06),
+                  isDense: true,
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: BorderSide.none,
+                  ),
+                  contentPadding: const EdgeInsets.symmetric(vertical: 14),
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(width: 24),
+          if (SyncService.available && SyncService.signedIn)
+            btn(tx('مزامنة', 'Sync'), Icons.refresh_rounded, () => _sync(manual: true)),
+          btn(tr('المساعدة'), Icons.help_outline_rounded, _helpSheet),
+          btn(tr('الإعدادات'), Icons.settings_outlined, _settingsSheet),
+        ],
+      ),
+    );
+  }
+
+  Widget _wideSidebar() {
+    final cs = Theme.of(context).colorScheme;
+    Widget nav(IconData icon, String label, bool sel, VoidCallback onTap,
+        {VoidCallback? onLong}) {
+      return Padding(
+        padding: const EdgeInsetsDirectional.only(end: 12, bottom: 2),
+        child: Material(
+          color: sel
+              ? Brand.amber.withValues(alpha: _dark ? 0.22 : 0.28)
+              : Colors.transparent,
+          shape: const RoundedRectangleBorder(
+              borderRadius: BorderRadiusDirectional.horizontal(
+                  end: Radius.circular(26))),
+          child: InkWell(
+            customBorder: const RoundedRectangleBorder(
+                borderRadius: BorderRadiusDirectional.horizontal(
+                    end: Radius.circular(26))),
+            onTap: onTap,
+            onLongPress: onLong,
+            child: Padding(
+              padding: const EdgeInsetsDirectional.fromSTEB(22, 12, 12, 12),
+              child: Row(children: [
+                Icon(icon,
+                    size: 22,
+                    color: sel
+                        ? (_dark ? Brand.amber : Brand.tealDeep)
+                        : cs.onSurface.withValues(alpha: 0.65)),
+                const SizedBox(width: 18),
+                Expanded(
+                  child: Text(label,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                          fontSize: 14.5,
+                          fontWeight: sel ? FontWeight.bold : FontWeight.w500)),
+                ),
+              ]),
+            ),
           ),
         ),
       );
     }
+
+    void pick({ItemType? f, bool fav = false, String? ws}) => setState(() {
+          _filter = f;
+          _favOnly = fav;
+          _wsFilter = ws;
+        });
+    final plain = !_favOnly && _wsFilter == null;
+    return ListView(
+      padding: const EdgeInsets.only(top: 8, bottom: 24),
+      children: [
+        nav(Icons.apps_rounded, tr('الكل'), plain && _filter == null,
+            () => pick()),
+        nav(Icons.notes_rounded, tr('نصوص'), plain && _filter == ItemType.text,
+            () => pick(f: ItemType.text)),
+        nav(Icons.link_rounded, tr('روابط'), plain && _filter == ItemType.link,
+            () => pick(f: ItemType.link)),
+        nav(Icons.image_outlined, tr('صور'), plain && _filter == ItemType.image,
+            () => pick(f: ItemType.image)),
+        nav(Icons.play_circle_outline_rounded, tr('فيديو'),
+            plain && _filter == ItemType.video, () => pick(f: ItemType.video)),
+        nav(Icons.star_border_rounded, tr('المفضلة'), _favOnly,
+            () => pick(fav: true)),
+        const Divider(indent: 22, endIndent: 22, height: 20),
+        for (final w in _workspaces)
+          nav(Icons.folder_outlined, w.name, _wsFilter == w.id,
+              () => pick(ws: w.id),
+              onLong: () => _wsMenu(w)),
+        nav(Icons.create_new_folder_outlined, tx('مساحة جديدة', 'New workspace'),
+            false, _addWorkspace),
+        const Divider(indent: 22, endIndent: 22, height: 20),
+        nav(Icons.delete_outline_rounded, tr('سلة المهملات'), false,
+            _trashSheet),
+      ],
+    );
+  }
+
+  Widget _wideQuickBar(ColorScheme cs, Color line) {
+    Future<void> submit() async {
+      final t = _quick.text.trim();
+      if (t.isEmpty) return;
+      _quick.clear();
+      setState(() {});
+      await _addTextWithUndo(t);
+    }
+
+    return Center(
+      child: Container(
+        constraints: const BoxConstraints(maxWidth: 640),
+        margin: const EdgeInsets.fromLTRB(16, 22, 16, 18),
+        padding: const EdgeInsetsDirectional.fromSTEB(16, 2, 6, 2),
+        decoration: BoxDecoration(
+          color: cs.surface,
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: line),
+          boxShadow: [
+            BoxShadow(
+                color: Colors.black.withValues(alpha: 0.08),
+                blurRadius: 6,
+                offset: const Offset(0, 2)),
+          ],
+        ),
+        child: Row(children: [
+          Expanded(
+            child: TextField(
+              controller: _quick,
+              minLines: 1,
+              maxLines: 6,
+              onChanged: (_) => setState(() {}),
+              onSubmitted: (_) => submit(),
+              textInputAction: TextInputAction.done,
+              decoration: InputDecoration(
+                hintText: tx('احفظ نصًا أو رابطًا…', 'Save a text or link…'),
+                border: InputBorder.none,
+              ),
+            ),
+          ),
+          if (_quick.text.trim().isNotEmpty)
+            IconButton(
+              tooltip: tr('حفظ'),
+              onPressed: submit,
+              icon: const Icon(Icons.check_rounded, color: Brand.tealMid),
+            )
+          else ...[
+            IconButton(
+              tooltip: tr('لصق'),
+              onPressed: _pasteAndSave,
+              icon: Icon(
+                  _pasteOk ? Icons.check_rounded : Icons.content_paste_go_rounded,
+                  color: _pasteOk ? Brand.tealMid : Brand.amber),
+            ),
+            if (!kIsWeb)
+              IconButton(
+                tooltip: tx('إضافة صورة', 'Add photo'),
+                onPressed: _pickImages,
+                icon: Icon(Icons.add_photo_alternate_outlined,
+                    color: cs.onSurface.withValues(alpha: 0.6)),
+              ),
+          ],
+        ]),
+      ),
+    );
+  }
+
+  /// شبكة بطاقات بأعمدة متفاوتة الارتفاع (Masonry) مثل Keep.
+  Widget _masonry(List<Item> items) {
+    return LayoutBuilder(builder: (context, c) {
+      final cols = math.max(1, math.min(6, (c.maxWidth / 270).floor()));
+      final pinned = items.where((e) => e.pinned).toList();
+      final rest = items.where((e) => !e.pinned).toList();
+      Widget grid(List<Item> list) {
+        final columns = List.generate(cols, (_) => <Widget>[]);
+        for (var i = 0; i < list.length; i++) {
+          columns[i % cols].add(_card(list[i]));
+        }
+        return Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            for (final col in columns)
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 6),
+                  child: Column(children: col),
+                ),
+              ),
+          ],
+        );
+      }
+
+      Widget label(String t) => Padding(
+            padding: const EdgeInsetsDirectional.fromSTEB(12, 6, 12, 8),
+            child: Text(t,
+                style: TextStyle(
+                    fontSize: 11.5,
+                    letterSpacing: 0.4,
+                    fontWeight: FontWeight.w600,
+                    color: Theme.of(context)
+                        .colorScheme
+                        .onSurface
+                        .withValues(alpha: 0.55))),
+          );
+      return Padding(
+        padding: const EdgeInsets.fromLTRB(16, 0, 16, 60),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (pinned.isNotEmpty && rest.isNotEmpty) ...[
+              label(tx('المثبّتة', 'Pinned')),
+              grid(pinned),
+              const SizedBox(height: 14),
+              label(tx('أخرى', 'Others')),
+              grid(rest),
+            ] else
+              grid(items),
+          ],
+        ),
+      );
+    });
+  }
+
+  /// على الشاشات الواسعة تُفتح صفحة (تعديل/عرض) في نافذة وسط الشاشة لا بملء الشاشة.
+  Future<T?> _openPage<T>(Widget page, {bool fullscreenDialog = false}) {
+    if (_wide) {
+      final size = MediaQuery.sizeOf(context);
+      return showDialog<T>(
+        context: context,
+        builder: (_) => Dialog(
+          clipBehavior: Clip.antiAlias,
+          insetPadding: const EdgeInsets.all(24),
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+          child: SizedBox(
+            width: math.min(640, size.width - 48),
+            height: math.min(620, size.height - 48),
+            child: page,
+          ),
+        ),
+      );
+    }
+    return Navigator.of(context).push<T>(MaterialPageRoute(
+        fullscreenDialog: fullscreenDialog, builder: (_) => page));
   }
 
   // ───────────────────────── الواجهة ─────────────────────────
@@ -2398,6 +2778,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
       );
     }
     final items = _visible;
+    if (_wide) return _wideScaffold(items);
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.light.copyWith(
         statusBarColor: Colors.transparent,
@@ -2900,7 +3281,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                     style: TextStyle(fontWeight: FontWeight.bold)),
                 onPressed: () async {
                   setState(() => _suggestion = null);
-                  await _addTextWithUndo(text, tr('تم الحفظ'));
+                  await _addTextWithUndo(text);
                 },
               ),
             ],
@@ -3161,7 +3542,8 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
           ],
         );
       case ItemType.text:
-        body = Text(
+        // الروابط داخل النص فعّالة: لمسها يفتحها، ولمس باقي البطاقة يعرض النص.
+        body = LinkText(
           it.content,
           maxLines: 7,
           overflow: TextOverflow.ellipsis,
@@ -3680,7 +4062,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                     style:
                         TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
                 onPressed: () {
-                  _addText(c.text);
+                  _addTextWithUndo(c.text);
                   Navigator.pop(ctx);
                 },
               ),

@@ -222,8 +222,11 @@ Lewati
 Aktifkan tombol mengambang
 Berikutnya
 Nanti saja
-Sebagian item disimpan, sebagian gagal
+Tautan video disimpan
+Tautan disimpan
 Gambar disimpan
+Teks disimpan
+Sebagian item disimpan, sebagian gagal
 {n} gambar disimpan
 {n} dari {m} disimpan; sisanya gagal
 Tidak dapat membuka foto
@@ -236,11 +239,15 @@ Gambar diduplikasi
 Tidak dapat menduplikasi gambar
 {n} item dipulihkan
 {n} / 500 item · gambar tetap di ponsel ini
+Sinkronkan
+Simpan teks atau tautan…
+Tambah foto
+Disematkan
+Lainnya
 Hasil pencarian: {n} (daftar difilter)
 item
 Hari ini
 Kemarin
-Tambah foto
 Tombol kuning: salin teks atau tautan apa pun, lalu buka Keepi dan ketuk tombol kuning di kanan bawah. Urungkan muncul beberapa detik jika tidak sengaja.
 Tombol mengambang (tercepat): aktifkan di Pengaturan dan tombol kecil muncul di atas aplikasi apa pun. Salin, lalu ketuk: tersimpan tanpa membuka Keepi.
 Bagikan: di aplikasi mana pun ketuk Bagikan lalu pilih Keepi (gambar, tautan, teks, dan video).

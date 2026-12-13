@@ -13,6 +13,22 @@ import java.util.TimeZone
 
 /** يكتب مباشرة في نفس تخزين تطبيق Flutter (shared_preferences). يرجع true إن أُضيف عنصر جديد. */
 object QuickSave {
+    private val urlRe = Regex("https?://\\S+")
+    private val videoRes = listOf(
+        Regex("https?://(?:[\\w-]+\\.)*(?:youtube\\.com|youtu\\.be|tiktok\\.com|vimeo\\.com|dailymotion\\.com|twitch\\.tv|fb\\.watch)(?:[/?#]\\S*)?", RegexOption.IGNORE_CASE),
+        Regex("https?://(?:[\\w-]+\\.)*instagram\\.com/(?:reels?|tv|p)/\\S*", RegexOption.IGNORE_CASE),
+        Regex("https?://(?:[\\w-]+\\.)*facebook\\.com/(?:watch|reel|share/[vr]|[^\\s/]+/videos)\\S*", RegexOption.IGNORE_CASE),
+    )
+
+    /** مفتاح رسالة الحفظ حسب نوع المحفوظ (نفس منطق التطبيق: فيديو، رابط، نص). */
+    fun savedKey(text: String): String {
+        val t = text.trim()
+        if (urlRe.findAll(t).any { m -> videoRes.any { it.matches(m.value) || it.containsMatchIn(m.value) } })
+            return "تم حفظ رابط الفيديو"
+        if (Regex("^https?://\\S+$").matches(t)) return "تم حفظ الرابط"
+        return "تم حفظ النص"
+    }
+
     fun save(context: Context, text: String): Boolean {
         val prefs = context.getSharedPreferences("FlutterSharedPreferences", Context.MODE_PRIVATE)
         val raw = prefs.getString("flutter.items_v1", null)

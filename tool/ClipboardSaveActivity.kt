@@ -32,7 +32,7 @@ class ClipboardSaveActivity : Activity() {
                 val ok = QuickSave.saveImage(this, imgUri)
                 KeepiNotice.show(
                     this,
-                    KStr.t(this, if (ok) "تم حفظ الصورة في Keepi" else "تعذّر حفظ الصورة"),
+                    KStr.t(this, if (ok) "تم حفظ الصورة" else "تعذّر حفظ الصورة"),
                     ok
                 )
                 finish()
@@ -51,7 +51,7 @@ class ClipboardSaveActivity : Activity() {
             var ok = true
             val msg = when {
                 text.isNullOrEmpty() -> { ok = false; KStr.t(this, "الحافظة فارغة أو ليست نصاً أو صورة") }
-                QuickSave.save(this, text) -> KStr.t(this, "تم حفظ الحافظة في Keepi")
+                QuickSave.save(this, text) -> KStr.t(this, QuickSave.savedKey(text))
                 else -> KStr.t(this, "محفوظ مسبقاً في Keepi")
             }
             KeepiNotice.show(this, msg, ok)

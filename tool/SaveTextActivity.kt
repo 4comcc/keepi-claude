@@ -27,7 +27,7 @@ class SaveTextActivity : Activity() {
             ?: intent?.getCharSequenceExtra(Intent.EXTRA_TEXT)
             ?: intent?.dataString)?.toString()?.trim()
         if (text.isNullOrEmpty()) return KStr.t(this, "لا يوجد نص")
-        return if (QuickSave.save(this, text)) KStr.t(this, "تم الحفظ في Keepi") else KStr.t(this, "محفوظ مسبقاً في Keepi")
+        return if (QuickSave.save(this, text)) KStr.t(this, QuickSave.savedKey(text)) else KStr.t(this, "محفوظ مسبقاً في Keepi")
     }
 
     private fun saveSharedImage(): String {
@@ -51,8 +51,8 @@ class SaveTextActivity : Activity() {
         return when {
             ok == 0 -> KStr.t(this, "تعذّر حفظ الصورة")
             ok < uris.size -> KStr.t(this, "تم حفظ بعض الصور وتعذّر الباقي")
-            uris.size == 1 -> KStr.t(this, "تم حفظ الصورة في Keepi")
-            else -> KStr.t(this, "تم حفظ الصور في Keepi")
+            uris.size == 1 -> KStr.t(this, "تم حفظ الصورة")
+            else -> KStr.t(this, "تم حفظ الصور")
         }
     }
 }

@@ -66,7 +66,7 @@ class ScreenshotSaveActivity : Activity() {
             if (prefs.getLong("last_shot_id", -1) == id) return KStr.t(this, "هذه اللقطة محفوظة مسبقاً")
             val ok = QuickSave.saveImage(this, ContentUris.withAppendedId(base, id))
             if (ok) prefs.edit().putLong("last_shot_id", id).apply()
-            return if (ok) KStr.t(this, "تم حفظ لقطة الشاشة في Keepi") else KStr.t(this, "تعذّر حفظ لقطة الشاشة")
+            return if (ok) KStr.t(this, "تم حفظ لقطة الشاشة") else KStr.t(this, "تعذّر حفظ لقطة الشاشة")
         }
         return KStr.t(this, "تعذّر الوصول إلى الصور")
     }

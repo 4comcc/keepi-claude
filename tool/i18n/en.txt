@@ -222,8 +222,11 @@ Skip
 Turn on the floating button
 Next
 Not now
-Some items were saved, others failed
+Video link saved
+Link saved
 Image saved
+Text saved
+Some items were saved, others failed
 {n} images saved
 Saved {n} of {m}; the rest failed
 Could not open photos
@@ -236,11 +239,15 @@ Image duplicated
 Could not duplicate the image
 Restored {n} items
 {n} / 500 items · images stay on this phone
+Sync
+Save a text or link…
+Add photo
+Pinned
+Others
 Search results: {n} (list is filtered)
 items
 Today
 Yesterday
-Add photo
 The yellow button: copy any text or link, then open Keepi and tap the yellow button at the bottom right. Undo appears for a few seconds if it was a mistake.
 The floating button (fastest): turn it on in Settings and a small button appears over any app. Copy, then tap it, and it is saved without opening Keepi.
 Share: in any app tap Share and choose Keepi (images, links, text and videos).
