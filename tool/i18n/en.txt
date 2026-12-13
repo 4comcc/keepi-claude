@@ -160,6 +160,8 @@ Email already registered, sign in
 Password too short (6+ characters)
 Confirm your email first
 Connection failed, check your internet
+Redo
+Title (optional)
 With one touch... keep everything you want to come back to later!
 Texts and important information...
 Useful links and websites...
@@ -235,6 +237,8 @@ Two ways to add photos
 2) From any app: open a photo or screenshot, tap “Share”, then choose Keepi.
 Got it
 Tap: save clipboard · Double-tap: capture screen · Long press: open Keepi
+Also save to phone gallery
+A copy of screenshots and images saved via the floating button or Share in Pictures/Keepi
 Image duplicated
 Could not duplicate the image
 Restored {n} items
@@ -245,7 +249,9 @@ Add photo
 Pinned
 Others
 Search results: {n} (list is filtered)
+Done
 items
+Menu
 Today
 Yesterday
 The yellow button: copy any text or link, then open Keepi and tap the yellow button at the bottom right. Undo appears for a few seconds if it was a mistake.

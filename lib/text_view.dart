@@ -8,6 +8,7 @@ import 'link_text.dart';
 /// النص قابل للتحديد، والأزرار في شريط سفلي: تعديل، مشاركة، نسخ، حذف.
 class TextViewPage extends StatelessWidget {
   final String text;
+  final String title;
   final VoidCallback onCopy;
   final VoidCallback onShare;
   final VoidCallback onEdit;
@@ -16,6 +17,7 @@ class TextViewPage extends StatelessWidget {
   const TextViewPage({
     super.key,
     required this.text,
+    this.title = '',
     required this.onCopy,
     required this.onShare,
     required this.onEdit,
@@ -35,7 +37,7 @@ class TextViewPage extends StatelessWidget {
       appBar: AppBar(),
       bottomNavigationBar: BottomActionBar(
         actions: [
-          BarAction(Icons.edit_note_rounded, tr('تعديل'), onEdit),
+          BarAction(Icons.edit_outlined, tr('تعديل'), onEdit),
           BarAction(Icons.share_outlined, tr('مشاركة'), onShare),
           BarAction(Icons.copy_rounded, tr('نسخ'), onCopy),
           BarAction(Icons.delete_outline_rounded, tr('حذف'), onDelete,
@@ -46,11 +48,26 @@ class TextViewPage extends StatelessWidget {
         child: Scrollbar(
           child: SingleChildScrollView(
             padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
-            child: LinkText(
-              text,
-              selectable: true,
-              textDirection: dir,
-              style: const TextStyle(fontSize: 17, height: 1.7),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                if (title.isNotEmpty)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 10),
+                    child: SelectableText(
+                      title,
+                      textDirection: dir,
+                      style: const TextStyle(
+                          fontSize: 21, fontWeight: FontWeight.w800, height: 1.4),
+                    ),
+                  ),
+                LinkText(
+                  text,
+                  selectable: true,
+                  textDirection: dir,
+                  style: const TextStyle(fontSize: 17, height: 1.7),
+                ),
+              ],
             ),
           ),
         ),

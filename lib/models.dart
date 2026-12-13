@@ -48,11 +48,43 @@ class Item {
     if (v != null && v >= 0 && v < kCardColorCount) tags.add('$_cp$v');
   }
 
+  /// عنوان اختياري لبطاقة النص (وسم خفي مثل الملاحظة، فيُزامَن دون تغيير قاعدة البيانات).
+  static const _tp = '\u200btitle:';
+  String get title {
+    for (final t in tags) {
+      if (t.startsWith(_tp)) return t.substring(_tp.length);
+    }
+    return '';
+  }
+
+  set title(String v) {
+    tags.removeWhere((t) => t.startsWith(_tp));
+    if (v.trim().isNotEmpty) tags.add('$_tp${v.trim()}');
+  }
+
+  /// العنوان المعروض: المكتوب، أو السطر الأول إن كان قصيراً وبعده نص (مع إزالة * حوله).
+  /// يعيد (العنوان، باقي النص).
+  (String, String) get titleAndBody {
+    final t = title;
+    if (t.isNotEmpty) return (t, content);
+    final i = content.indexOf('\n');
+    if (type != ItemType.text || i <= 0) return ('', content);
+    final first = content.substring(0, i).trim();
+    final rest = content.substring(i + 1).trim();
+    if (first.isEmpty || first.length > 60 || rest.isEmpty) return ('', content);
+    final clean = first.replaceAll(RegExp(r'^[*_~\s]+|[*_~\s]+$'), '');
+    if (clean.isEmpty) return ('', content);
+    return (clean, rest);
+  }
+
   /// وسم لا يظهر ولا يدخل في البحث (اللون). الملاحظة تدخل في البحث.
   static bool isColorTag(String t) => t.startsWith(_cp);
 
   List<String> get shownTags =>
-      tags.where((t) => !t.startsWith(_np) && !t.startsWith(_cp)).toList();
+      tags
+          .where((t) =>
+              !t.startsWith(_np) && !t.startsWith(_cp) && !t.startsWith(_tp))
+          .toList();
 
   Item({
     required this.id,
