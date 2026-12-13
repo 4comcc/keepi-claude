@@ -222,8 +222,11 @@ Omitir
 Activar el botón flotante
 Siguiente
 Ahora no
-Se guardaron algunos elementos y otros fallaron
+Enlace de vídeo guardado
+Enlace guardado
 Imagen guardada
+Texto guardado
+Se guardaron algunos elementos y otros fallaron
 {n} imágenes guardadas
 Se guardaron {n} de {m}; el resto falló
 No se pudieron abrir las fotos
@@ -236,11 +239,15 @@ Imagen duplicada
 No se pudo duplicar la imagen
 {n} elementos restaurados
 {n} / 500 elementos · las imágenes se quedan en este teléfono
+Sincronizar
+Guarda un texto o un enlace…
+Añadir foto
+Fijados
+Otros
 Resultados: {n} (lista filtrada)
 elementos
 Hoy
 Ayer
-Añadir foto
 El botón amarillo: copia cualquier texto o enlace, abre Keepi y toca el botón amarillo abajo a la derecha. Deshacer aparece unos segundos si fue un error.
 El botón flotante (lo más rápido): actívalo en Ajustes y aparece un pequeño botón sobre cualquier app. Copia y tócalo: se guarda sin abrir Keepi.
 Compartir: en cualquier app toca Compartir y elige Keepi (imágenes, enlaces, textos y videos).

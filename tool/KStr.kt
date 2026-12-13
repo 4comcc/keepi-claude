@@ -11,6 +11,12 @@ object KStr {
     private val map = mapOf(
         "الزر العائم يعمل" to listOf("Floating button is on", "Le bouton flottant est actif", "El botón flotante está activo", "O botão flutuante está ativo", "Tombol mengambang aktif", "Kayan düğme açık"),
         "إيقاف" to listOf("Stop", "Arrêter", "Detener", "Parar", "Hentikan", "Durdur"),
+        "تم حفظ النص" to listOf("Text saved", "Texte enregistré", "Texto guardado", "Texto salvo", "Teks disimpan", "Metin kaydedildi"),
+        "تم حفظ الرابط" to listOf("Link saved", "Lien enregistré", "Enlace guardado", "Link salvo", "Tautan disimpan", "Bağlantı kaydedildi"),
+        "تم حفظ رابط الفيديو" to listOf("Video link saved", "Lien vidéo enregistré", "Enlace de vídeo guardado", "Link de vídeo salvo", "Tautan video disimpan", "Video bağlantısı kaydedildi"),
+        "تم حفظ الصورة" to listOf("Image saved", "Image enregistrée", "Imagen guardada", "Imagem salva", "Gambar disimpan", "Görsel kaydedildi"),
+        "تم حفظ الصور" to listOf("Images saved", "Images enregistrées", "Imágenes guardadas", "Imagens salvas", "Gambar disimpan", "Görseller kaydedildi"),
+        "تم حفظ لقطة الشاشة" to listOf("Screenshot saved", "Capture enregistrée", "Captura guardada", "Captura salva", "Tangkapan layar disimpan", "Ekran görüntüsü kaydedildi"),
         "تم حفظ لقطة الشاشة في Keepi" to listOf("Screenshot saved to Keepi", "Capture enregistrée dans Keepi", "Captura guardada en Keepi", "Captura salva no Keepi", "Tangkapan layar disimpan ke Keepi", "Ekran görüntüsü Keepi'ye kaydedildi"),
         "تعذّر حفظ لقطة الشاشة" to listOf("Could not save the screenshot", "Impossible d'enregistrer la capture", "No se pudo guardar la captura", "Não foi possível salvar a captura", "Tidak dapat menyimpan tangkapan layar", "Ekran görüntüsü kaydedilemedi"),
         "يلزم السماح بقراءة الصور لحفظ لقطة الشاشة" to listOf("Photo access is needed to save the screenshot", "L'accès aux photos est requis pour enregistrer la capture", "Se necesita acceso a las fotos para guardar la captura", "É necessário acesso às fotos para salvar a captura", "Perlu akses foto untuk menyimpan tangkapan layar", "Ekran görüntüsünü kaydetmek için fotoğraf erişimi gerekli"),

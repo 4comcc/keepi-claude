@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'bottom_actions.dart';
 import 'l10n.dart';
+import 'link_text.dart';
 
 /// عرض نص محفوظ كاملاً (بدل أن يُنسخ بمجرد لمس البطاقة).
 /// النص قابل للتحديد، والأزرار في شريط سفلي: تعديل، مشاركة، نسخ، حذف.
@@ -45,8 +46,9 @@ class TextViewPage extends StatelessWidget {
         child: Scrollbar(
           child: SingleChildScrollView(
             padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
-            child: SelectableText(
+            child: LinkText(
               text,
+              selectable: true,
               textDirection: dir,
               style: const TextStyle(fontSize: 17, height: 1.7),
             ),

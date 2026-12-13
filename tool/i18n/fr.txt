@@ -222,8 +222,11 @@ Passer
 Activer le bouton flottant
 Suivant
 Pas maintenant
-Certains éléments ont été enregistrés, d'autres ont échoué
+Lien vidéo enregistré
+Lien enregistré
 Image enregistrée
+Texte enregistré
+Certains éléments ont été enregistrés, d'autres ont échoué
 {n} images enregistrées
 {n} sur {m} enregistrées ; les autres ont échoué
 Impossible d'ouvrir les photos
@@ -236,11 +239,15 @@ Image dupliquée
 Impossible de dupliquer l'image
 {n} éléments restaurés
 {n} / 500 éléments · les images restent sur ce téléphone
+Synchroniser
+Enregistrer un texte ou un lien…
+Ajouter une photo
+Épinglés
+Autres
 Résultats : {n} (liste filtrée)
 éléments
 Aujourd'hui
 Hier
-Ajouter une photo
 Le bouton jaune : copiez un texte ou un lien, puis ouvrez Keepi et touchez le bouton jaune en bas à droite. Annuler s'affiche quelques secondes en cas d'erreur.
 Le bouton flottant (le plus rapide) : activez-le dans les Réglages et un petit bouton apparaît au-dessus de toute app. Copiez, puis touchez-le : c’est enregistré sans ouvrir Keepi.
 Partager : dans n'importe quelle appli, touchez Partager et choisissez Keepi (images, liens, textes et vidéos).

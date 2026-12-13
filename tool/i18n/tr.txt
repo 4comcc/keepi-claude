@@ -222,8 +222,11 @@ Atla
 Kayan düğmeyi aç
 İleri
 Şimdi değil
-Bazı öğeler kaydedildi, bazıları kaydedilemedi
+Video bağlantısı kaydedildi
+Bağlantı kaydedildi
 Görsel kaydedildi
+Metin kaydedildi
+Bazı öğeler kaydedildi, bazıları kaydedilemedi
 {n} görsel kaydedildi
 {m} görselden {n} tanesi kaydedildi; kalanı başarısız oldu
 Fotoğraflar açılamadı
@@ -236,11 +239,15 @@ Görsel çoğaltıldı
 Görsel çoğaltılamadı
 {n} öğe geri yüklendi
 {n} / 500 öğe · görseller bu telefonda kalır
+Eşitle
+Bir metin veya bağlantı kaydet…
+Fotoğraf ekle
+Sabitlenenler
+Diğerleri
 Arama sonuçları: {n} (liste filtreli)
 öğe
 Bugün
 Dün
-Fotoğraf ekle
 Sarı düğme: herhangi bir metni ya da bağlantıyı kopyalayın, Keepi'yi açıp sağ alttaki sarı düğmeye dokunun. Yanlışlıkla bastıysanız birkaç saniye Geri al görünür.
 Kayan düğme (en hızlısı): Ayarlar'dan aç, her uygulamanın üzerinde küçük bir düğme belirir. Kopyala, sonra dokun; Keepi'yi açmadan kaydedilir.
 Paylaş: herhangi bir uygulamada Paylaş'a dokunup Keepi'yi seçin (görseller, bağlantılar, metinler ve videolar).

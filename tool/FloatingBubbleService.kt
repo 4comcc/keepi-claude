@@ -318,7 +318,7 @@ class FloatingBubbleService : Service() {
                 setAlert(false)
                 KeepiNotice.show(
                     this,
-                    if (ok) KStr.t(this, "تم حفظ لقطة الشاشة في Keepi") else KStr.t(this, "تعذّر حفظ لقطة الشاشة"),
+                    if (ok) KStr.t(this, "تم حفظ لقطة الشاشة") else KStr.t(this, "تعذّر حفظ لقطة الشاشة"),
                     ok
                 )
                 return

@@ -183,7 +183,7 @@ class ScreenCaptureService : Service() {
                 } catch (_: Exception) {}
                 bmp.recycle()
                 main.post {
-                    toast(if (ok) "تم حفظ لقطة الشاشة في Keepi" else "تعذّر حفظ لقطة الشاشة")
+                    toast(if (ok) "تم حفظ لقطة الشاشة" else "تعذّر حفظ لقطة الشاشة")
                 }
             }.start()
         }
