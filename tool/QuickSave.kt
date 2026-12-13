@@ -96,6 +96,9 @@ object QuickSave {
             prefs.edit().putString("flutter.items_v1", out.toString()).commit()
             context.getSharedPreferences("keepi_native", Context.MODE_PRIVATE).edit()
                 .putLong("last_image_saved_sec", System.currentTimeMillis() / 1000).apply()
+            // نسخة في معرض الهاتف إن فعّلها المستخدم (في الخلفية حتى لا يتأخر التأكيد).
+            val saved = target
+            Thread { GalleryCopy.copyIfEnabled(context.applicationContext, saved) }.start()
             FloatingBubbleService.instance?.let {
                 it.clearAlert()
                 it.flash()

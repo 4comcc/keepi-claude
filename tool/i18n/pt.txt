@@ -160,6 +160,7 @@ E-mail já cadastrado, entre
 Senha muito curta (mín. 6 caracteres)
 Confirme seu e-mail primeiro
 Falha na conexão, verifique sua internet
+Título (opcional)
 Com um só toque… guarde tudo o que quiser rever mais tarde!
 Textos e informações importantes…
 Links e sites úteis…
@@ -235,6 +236,8 @@ Duas formas de adicionar fotos
 2) De qualquer app: abra uma foto ou captura, toque em “Compartilhar” e escolha Keepi.
 Entendi
 Toque: salvar a área de transferência · Toque duplo: capturar a tela · Toque longo: abrir o Keepi
+Salvar também na galeria
+Uma cópia das capturas e imagens salvas pelo botão flutuante ou Compartilhar em Pictures/Keepi
 Imagem duplicada
 Não foi possível duplicar a imagem
 {n} itens restaurados
@@ -245,7 +248,9 @@ Adicionar foto
 Fixados
 Outros
 Resultados: {n} (lista filtrada)
+Concluído
 itens
+Menu
 Hoje
 Ontem
 O botão amarelo: copie qualquer texto ou link, abra o Keepi e toque no botão amarelo no canto inferior direito. Desfazer aparece por alguns segundos se foi engano.

@@ -252,6 +252,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   StreamSubscription? _shareSub;
   bool _ready = false;
   bool _suggest = true;
+  bool _galleryCopy = false;
   String? _lastClipHash;
   String? _suggestion; // نص مقترح للحفظ من الحافظة
 
@@ -397,6 +398,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     }
     final prefs = await SharedPreferences.getInstance();
     _suggest = prefs.getBool(_suggestKey) ?? true;
+    _galleryCopy = prefs.getBool('gallery_copy') ?? false;
     _nudgeDismissed = prefs.getInt(_nudgeCountKey) ?? 0;
     _nudgeUntil = prefs.getInt(_nudgeUntilKey) ?? 0;
     _lastClipHash = prefs.getString(_lastClipKey);
@@ -1178,6 +1180,18 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                             _toggleShot),
                         if (!kIsWeb)
                         toggle(
+                            Icons.photo_library_outlined,
+                            tx('حفظ نسخة في معرض الهاتف', 'Also save to phone gallery'),
+                            tx('نسخة من لقطات الشاشة والصور المحفوظة بالزر العائم أو المشاركة في Pictures/Keepi',
+                                'A copy of screenshots and images saved via the floating button or Share in Pictures/Keepi'),
+                            _galleryCopy,
+                            (v) async {
+                              final prefs = await SharedPreferences.getInstance();
+                              await prefs.setBool('gallery_copy', v);
+                              if (mounted) setState(() => _galleryCopy = v);
+                            }),
+                        if (!kIsWeb)
+                        toggle(
                             Icons.lightbulb_outline_rounded,
                             tr('اقتراح الحفظ'),
                             tr('اقتراح حفظ ما نسخته عند فتح التطبيق'),
@@ -1269,11 +1283,16 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   }
 
   Future<void> _editContent(Item it) async {
-    final r = await _openPage<String>(EditTextPage(initial: it.content),
+    final r = await _openPage<EditResult>(
+        EditTextPage(
+            initial: it.content,
+            initialTitle: it.title,
+            showTitle: it.kind == ItemType.text || it.type == ItemType.text),
         fullscreenDialog: true);
     if (r == null) return;
-    final t = r.trim();
-    if (t.isEmpty || t == it.content) return;
+    final t = r.text.trim();
+    if (t.isEmpty || (t == it.content && r.title == it.title)) return;
+    it.title = r.title;
     it.content = t;
     it.type = _isLink(t) ? ItemType.link : ItemType.text;
     it.updatedAt = DateTime.now().toUtc();
@@ -1582,6 +1601,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     if (n == null) return;
     final keepNote = it.note;
     final keepColor = it.colorIdx;
+    final keepTitle = it.title;
     it.tags = n
         .split(RegExp(r'[,،\n]'))
         .map((e) => e.trim().replaceFirst('#', ''))
@@ -1591,6 +1611,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
         .toList();
     it.note = keepNote;
     it.colorIdx = keepColor;
+    it.title = keepTitle;
     it.updatedAt = DateTime.now().toUtc();
     await _save();
     setState(() {});
@@ -2223,85 +2244,6 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     setState(() {});
   }
 
-  Widget _wsBar() {
-    final cs = Theme.of(context).colorScheme;
-    Widget chip(String label, bool sel, VoidCallback onTap,
-        {VoidCallback? onLong, IconData? icon}) {
-      return Padding(
-        padding: const EdgeInsetsDirectional.only(end: 8),
-        child: GestureDetector(
-          onTap: onTap,
-          onLongPress: onLong,
-          child: AnimatedContainer(
-            duration: const Duration(milliseconds: 160),
-            padding: const EdgeInsets.symmetric(horizontal: 14),
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              color: sel
-                  ? Brand.tealMid
-                  : cs.onSurface.withValues(alpha: 0.07),
-              borderRadius: BorderRadius.circular(18),
-            ),
-            child: Row(mainAxisSize: MainAxisSize.min, children: [
-              if (icon != null) ...[
-                Icon(icon,
-                    size: 16, color: sel ? Colors.white : Brand.amber),
-                const SizedBox(width: 5),
-              ],
-              Text(label,
-                  style: TextStyle(
-                      fontSize: 13.5,
-                      fontWeight: sel ? FontWeight.bold : FontWeight.w500,
-                      color: sel ? Colors.white : cs.onSurface)),
-            ]),
-          ),
-        ),
-      );
-    }
-
-    return SizedBox(
-      height: 44,
-      child: ListView(
-        scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.fromLTRB(14, 8, 14, 0),
-        children: [
-          chip(tr('الكل'), _wsFilter == null && !_favOnly,
-              () => setState(() {
-                    _wsFilter = null;
-                    _favOnly = false;
-                  })),
-          chip(tr('المفضلة'), _favOnly,
-              () => setState(() {
-                    _favOnly = !_favOnly;
-                    _wsFilter = null;
-                  }),
-              icon: Icons.star_rounded),
-          for (final w in _workspaces)
-            chip(w.name, _wsFilter == w.id,
-                () => setState(() {
-                      _wsFilter = _wsFilter == w.id ? null : w.id;
-                      _favOnly = false;
-                    }),
-                onLong: () => _wsMenu(w),
-                icon: Icons.folder_rounded),
-          Padding(
-            padding: const EdgeInsetsDirectional.only(end: 8),
-            child: GestureDetector(
-              onTap: _addWorkspace,
-              child: Container(
-                width: 36,
-                decoration: const BoxDecoration(
-                    color: Brand.amber, shape: BoxShape.circle),
-                child: const Icon(Icons.create_new_folder_rounded,
-                    size: 19, color: Brand.onAmber),
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
   void _toast(String m) {
     if (!mounted) return;
     ScaffoldMessenger.of(context)
@@ -2382,6 +2324,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
       await _openPage<void>(Builder(
         builder: (ctx) => TextViewPage(
           text: it.content,
+          title: it.title,
           onCopy: () async {
             await Clipboard.setData(ClipboardData(text: it.content));
             _toast(tr('تم النسخ'));
@@ -2785,13 +2728,14 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
         systemNavigationBarColor: Colors.transparent,
       ),
       child: Scaffold(
+        key: _scaffoldKey,
+        drawer: _drawer(),
         body: Listener(
           // أي لمسة في الشاشة (غير الشريط نفسه) تخفي شريط التراجع.
           onPointerDown: (_) => _hideUndo(),
           child: Column(
           children: [
             _header(),
-            _wsBar(),
             if (_query.isNotEmpty)
               Container(
                 width: double.infinity,
@@ -2923,11 +2867,170 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     );
   }
 
+
+  final _scaffoldKey = GlobalKey<ScaffoldState>();
+  bool _wsEdit = false;
+
+  /// القائمة الجانبية (الهاتف): الكل، المساحات، السلة، المساعدة — مثل تصنيفات Keep.
+  Widget _drawer() {
+    final cs = Theme.of(context).colorScheme;
+    final muted = cs.onSurface.withValues(alpha: 0.6);
+    void close() => Navigator.of(context).pop();
+    Widget row(IconData icon, String label, bool sel, VoidCallback onTap,
+        {int? count, Widget? trailing, VoidCallback? onLong, Color? fg}) {
+      return Padding(
+        padding: const EdgeInsetsDirectional.only(end: 12, bottom: 2),
+        child: Material(
+          color: sel
+              ? Brand.amber.withValues(alpha: _dark ? 0.22 : 0.30)
+              : Colors.transparent,
+          shape: const RoundedRectangleBorder(
+              borderRadius: BorderRadiusDirectional.horizontal(
+                  end: Radius.circular(26))),
+          child: InkWell(
+            customBorder: const RoundedRectangleBorder(
+                borderRadius: BorderRadiusDirectional.horizontal(
+                    end: Radius.circular(26))),
+            onTap: onTap,
+            onLongPress: onLong,
+            child: Padding(
+              padding: const EdgeInsetsDirectional.fromSTEB(22, 13, 14, 13),
+              child: Row(children: [
+                Icon(icon,
+                    size: 22,
+                    color: fg ??
+                        (sel
+                            ? (_dark ? Brand.amber : Brand.tealDeep)
+                            : muted)),
+                const SizedBox(width: 18),
+                Expanded(
+                  child: Text(label,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                          fontSize: 15,
+                          color: fg,
+                          fontWeight:
+                              sel ? FontWeight.bold : FontWeight.w500)),
+                ),
+                if (trailing != null)
+                  trailing
+                else if (count != null)
+                  Text('$count',
+                      style: TextStyle(fontSize: 12.5, color: muted)),
+              ]),
+            ),
+          ),
+        ),
+      );
+    }
+
+    return Drawer(
+      width: math.min(320, MediaQuery.sizeOf(context).width * 0.82),
+      child: SafeArea(
+        child: StatefulBuilder(
+          builder: (context, setD) => ListView(
+            padding: const EdgeInsets.only(bottom: 20),
+            children: [
+              Padding(
+                padding: const EdgeInsetsDirectional.fromSTEB(22, 18, 16, 14),
+                child: Row(children: [
+                  Container(
+                    width: 34,
+                    height: 34,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(10),
+                      border: Border.all(color: Brand.amber, width: 2),
+                    ),
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(8),
+                      child: Image.asset('assets/icon/icon.png',
+                          fit: BoxFit.cover),
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Text('Keepi',
+                      textDirection: TextDirection.ltr,
+                      style: TextStyle(
+                          fontFamily: kBrandFont,
+                          fontSize: 22,
+                          fontWeight: FontWeight.bold,
+                          color: _dark ? Colors.white : Brand.tealMid)),
+                ]),
+              ),
+              row(Icons.apps_rounded, tr('الكل'), _wsFilter == null, () {
+                setState(() => _wsFilter = null);
+                close();
+              }, count: _items.length),
+              const Divider(indent: 22, endIndent: 22, height: 22),
+              Padding(
+                padding: const EdgeInsetsDirectional.fromSTEB(24, 0, 16, 4),
+                child: Row(children: [
+                  Expanded(
+                    child: Text(tx('المساحات', 'Workspaces'),
+                        style: TextStyle(
+                            fontSize: 13,
+                            fontWeight: FontWeight.w600,
+                            color: muted)),
+                  ),
+                  if (_workspaces.isNotEmpty)
+                    TextButton(
+                      onPressed: () => setD(() => _wsEdit = !_wsEdit),
+                      child: Text(_wsEdit
+                          ? tx('تم', 'Done')
+                          : tx('تعديل', 'Edit')),
+                    ),
+                ]),
+              ),
+              for (final w in _workspaces)
+                row(
+                  Icons.folder_outlined,
+                  w.name,
+                  _wsFilter == w.id,
+                  () {
+                    if (_wsEdit) {
+                      close();
+                      _wsMenu(w);
+                      return;
+                    }
+                    setState(() => _wsFilter = w.id);
+                    close();
+                  },
+                  onLong: () {
+                    close();
+                    _wsMenu(w);
+                  },
+                  count: _items.where((e) => e.ws == w.id).length,
+                  trailing: _wsEdit
+                      ? Icon(Icons.edit_outlined, size: 19, color: muted)
+                      : null,
+                ),
+              row(Icons.add_rounded, tx('مساحة جديدة', 'New workspace'), false,
+                  () {
+                close();
+                _addWorkspace();
+              }, fg: _dark ? Brand.amber : Brand.tealMid),
+              const Divider(indent: 22, endIndent: 22, height: 22),
+              row(Icons.delete_outline_rounded, tr('سلة المهملات'), false, () {
+                close();
+                _trashSheet();
+              }),
+              row(Icons.help_outline_rounded, tr('المساعدة'), false, () {
+                close();
+                _helpSheet();
+              }),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
   bool _searching = false;
 
   /// زر رأس بسيط بلا دائرة بيضاء: لمسة 44×48، وزر اللصق مميّز بخلفية كهرمانية.
   Widget _hBtn(String tip, IconData icon, VoidCallback onTap,
-      {bool primary = false}) {
+      {bool primary = false, Color? color}) {
     return Tooltip(
       message: tip,
       child: SizedBox(
@@ -2947,7 +3050,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                     ),
                     child: Icon(icon, size: 20, color: Brand.onAmber),
                   )
-                : Icon(icon, size: 23, color: Colors.white),
+                : Icon(icon, size: 23, color: color ?? Colors.white),
           ),
         ),
       ),
@@ -2995,14 +3098,34 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
 
   Widget _header() {
     final white = Colors.white;
+    final wsName = _wsFilter == null ? null : _wsName(_wsFilter);
     final titleRow = Row(
       key: const ValueKey('title'),
       children: [
+        _hBtn(tx('القائمة', 'Menu'), Icons.menu_rounded,
+            () => _scaffoldKey.currentState?.openDrawer()),
+        const SizedBox(width: 2),
         Expanded(
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              if (wsName != null)
+                Row(children: [
+                  const Icon(Icons.folder_rounded, size: 19, color: Brand.amber),
+                  const SizedBox(width: 6),
+                  Flexible(
+                    child: Text(wsName,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                            color: white,
+                            fontSize: 19,
+                            fontWeight: FontWeight.bold,
+                            height: 1.1)),
+                  ),
+                ])
+              else
               Row(
                 crossAxisAlignment: CrossAxisAlignment.baseline,
                 textBaseline: TextBaseline.alphabetic,
@@ -3035,6 +3158,11 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
             ],
           ),
         ),
+        _hBtn(
+            tr('المفضلة'),
+            _favOnly ? Icons.star_rounded : Icons.star_border_rounded,
+            () => setState(() => _favOnly = !_favOnly),
+            color: _favOnly ? Brand.amber : null),
         _hBtn(
             tr('بحث'),
             _query.isEmpty
@@ -3098,7 +3226,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
         child: SafeArea(
           bottom: false,
           child: Padding(
-            padding: const EdgeInsetsDirectional.fromSTEB(16, 0, 4, 8),
+            padding: const EdgeInsetsDirectional.fromSTEB(6, 0, 4, 8),
             child: Column(
               children: [
                 SizedBox(
@@ -3111,7 +3239,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                 ),
                 const SizedBox(height: 4),
                 Padding(
-                  padding: const EdgeInsetsDirectional.only(end: 10),
+                  padding: const EdgeInsetsDirectional.only(start: 10, end: 10),
                   child: SizedBox(
                     height: 32,
                     child: Row(
@@ -3543,11 +3671,28 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
         );
       case ItemType.text:
         // الروابط داخل النص فعّالة: لمسها يفتحها، ولمس باقي البطاقة يعرض النص.
-        body = LinkText(
-          it.content,
-          maxLines: 7,
-          overflow: TextOverflow.ellipsis,
-          style: const TextStyle(fontSize: 15.5, height: 1.55),
+        final (ttl, rest) = it.titleAndBody;
+        body = Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (ttl.isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 4),
+                child: Text(ttl,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                        fontSize: 16.5,
+                        fontWeight: FontWeight.w800,
+                        height: 1.4)),
+              ),
+            LinkText(
+              rest,
+              maxLines: ttl.isNotEmpty ? 6 : 7,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(fontSize: 15.5, height: 1.55),
+            ),
+          ],
         );
     }
 

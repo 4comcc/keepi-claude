@@ -160,6 +160,7 @@ E-posta zaten kayıtlı, giriş yapın
 Şifre çok kısa (en az 6 karakter)
 Önce e-postanızı onaylayın
 Bağlantı başarısız, internetinizi kontrol edin
+Başlık (isteğe bağlı)
 Tek dokunuşla… sonra dönmek istediğiniz her şeyi saklayın!
 Metinler ve önemli bilgiler…
 Faydalı bağlantılar ve siteler…
@@ -235,6 +236,8 @@ Fotoğraf eklemenin iki yolu
 2) Herhangi bir uygulamadan: bir fotoğraf veya ekran görüntüsü açın, “Paylaş”a dokunun, sonra Keepi'yi seçin.
 Anladım
 Dokunuş: panoyu kaydet · Çift dokunuş: ekranı yakala · Uzun basış: Keepi'yi aç
+Galeriye de kaydet
+Kayan düğme veya Paylaş ile kaydedilen ekran görüntüleri ve görsellerin bir kopyası Pictures/Keepi içinde
 Görsel çoğaltıldı
 Görsel çoğaltılamadı
 {n} öğe geri yüklendi
@@ -245,7 +248,9 @@ Fotoğraf ekle
 Sabitlenenler
 Diğerleri
 Arama sonuçları: {n} (liste filtreli)
+Bitti
 öğe
+Menü
 Bugün
 Dün
 Sarı düğme: herhangi bir metni ya da bağlantıyı kopyalayın, Keepi'yi açıp sağ alttaki sarı düğmeye dokunun. Yanlışlıkla bastıysanız birkaç saniye Geri al görünür.

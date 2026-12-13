@@ -2,10 +2,23 @@ import 'package:flutter/material.dart';
 
 import 'l10n.dart';
 
-/// شاشة تحرير موسّعة للنص أو الرابط. تعيد النص الجديد عند الحفظ.
+/// نتيجة التحرير: العنوان (اختياري) والنص.
+class EditResult {
+  final String title;
+  final String text;
+  const EditResult(this.title, this.text);
+}
+
+/// شاشة تحرير موسّعة للنص أو الرابط. تعيد [EditResult] عند الحفظ.
 class EditTextPage extends StatefulWidget {
   final String initial;
-  const EditTextPage({super.key, required this.initial});
+  final String initialTitle;
+  final bool showTitle;
+  const EditTextPage(
+      {super.key,
+      required this.initial,
+      this.initialTitle = '',
+      this.showTitle = false});
 
   @override
   State<EditTextPage> createState() => _EditTextPageState();
@@ -14,13 +27,18 @@ class EditTextPage extends StatefulWidget {
 class _EditTextPageState extends State<EditTextPage> {
   late final TextEditingController _c =
       TextEditingController(text: widget.initial);
+  late final TextEditingController _t =
+      TextEditingController(text: widget.initialTitle);
 
-  bool get _changed => _c.text.trim() != widget.initial.trim();
+  bool get _changed =>
+      _c.text.trim() != widget.initial.trim() ||
+      _t.text.trim() != widget.initialTitle.trim();
   bool get _valid => _c.text.trim().isNotEmpty;
 
   @override
   void dispose() {
     _c.dispose();
+    _t.dispose();
     super.dispose();
   }
 
@@ -73,7 +91,8 @@ class _EditTextPageState extends State<EditTextPage> {
                   foregroundColor: const Color(0xFF3B2A00),
                 ),
                 onPressed: _valid
-                    ? () => Navigator.pop(context, _c.text.trim())
+                    ? () => Navigator.pop(
+                        context, EditResult(_t.text.trim(), _c.text.trim()))
                     : null,
                 icon: const Icon(Icons.check_rounded, size: 20),
                 label: Text(tr('حفظ'),
@@ -84,9 +103,33 @@ class _EditTextPageState extends State<EditTextPage> {
         ),
         body: Padding(
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+          child: Column(children: [
+          if (widget.showTitle)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: TextField(
+                controller: _t,
+                onChanged: (_) => setState(() {}),
+                textInputAction: TextInputAction.next,
+                style:
+                    const TextStyle(fontSize: 19, fontWeight: FontWeight.w800),
+                decoration: InputDecoration(
+                  hintText: tx('العنوان (اختياري)', 'Title (optional)'),
+                  filled: true,
+                  fillColor: cs.primary.withValues(alpha: 0.06),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(14),
+                    borderSide: BorderSide.none,
+                  ),
+                  contentPadding: const EdgeInsets.symmetric(
+                      horizontal: 16, vertical: 12),
+                ),
+              ),
+            ),
+          Expanded(
           child: TextField(
             controller: _c,
-            autofocus: true,
+            autofocus: !widget.showTitle || widget.initial.isEmpty,
             expands: true,
             maxLines: null,
             minLines: null,
@@ -105,6 +148,8 @@ class _EditTextPageState extends State<EditTextPage> {
               counterText: '${_c.text.characters.length}',
             ),
           ),
+          ),
+          ]),
         ),
       ),
     );

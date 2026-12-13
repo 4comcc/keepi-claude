@@ -160,6 +160,7 @@ E-mail déjà enregistré, connectez-vous
 Mot de passe trop court (6 caractères min.)
 Confirmez d'abord votre e-mail
 Échec de connexion, vérifiez votre internet
+Titre (facultatif)
 D’une seule touche… gardez tout ce que vous voulez retrouver plus tard !
 Textes et informations importantes…
 Liens et sites utiles…
@@ -235,6 +236,8 @@ Deux façons d'ajouter des photos
 2) Depuis n'importe quelle appli : ouvrez une photo ou une capture, touchez « Partager », puis choisissez Keepi.
 Compris
 Appui : enregistrer le presse-papiers · Double appui : capturer l'écran · Appui long : ouvrir Keepi
+Enregistrer aussi dans la galerie
+Une copie des captures et images enregistrées via le bouton flottant ou Partager dans Pictures/Keepi
 Image dupliquée
 Impossible de dupliquer l'image
 {n} éléments restaurés
@@ -245,7 +248,9 @@ Ajouter une photo
 Épinglés
 Autres
 Résultats : {n} (liste filtrée)
+Terminé
 éléments
+Menu
 Aujourd'hui
 Hier
 Le bouton jaune : copiez un texte ou un lien, puis ouvrez Keepi et touchez le bouton jaune en bas à droite. Annuler s'affiche quelques secondes en cas d'erreur.

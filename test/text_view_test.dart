@@ -20,7 +20,7 @@ void main() {
     expect(st.textDirection, TextDirection.rtl);
     await tester.tap(find.byIcon(Icons.copy_rounded));
     await tester.tap(find.byIcon(Icons.share_outlined));
-    await tester.tap(find.byIcon(Icons.edit_note_rounded));
+    await tester.tap(find.byIcon(Icons.edit_outlined));
     await tester.tap(find.byIcon(Icons.delete_outline_rounded));
     expect([copied, shared, edited, deleted], [1, 1, 1, 1]);
   });
