@@ -2550,11 +2550,13 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
           color: sel
               ? Brand.amber.withValues(alpha: _dark ? 0.22 : 0.28)
               : Colors.transparent,
-          borderRadius: const BorderRadiusDirectional.horizontal(
-              end: Radius.circular(26)),
+          shape: const RoundedRectangleBorder(
+              borderRadius: BorderRadiusDirectional.horizontal(
+                  end: Radius.circular(26))),
           child: InkWell(
-            borderRadius: const BorderRadiusDirectional.horizontal(
-                end: Radius.circular(26)),
+            customBorder: const RoundedRectangleBorder(
+                borderRadius: BorderRadiusDirectional.horizontal(
+                    end: Radius.circular(26))),
             onTap: onTap,
             onLongPress: onLong,
             child: Padding(
