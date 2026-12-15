@@ -1283,18 +1283,45 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   }
 
   Future<void> _editContent(Item it) async {
+    final kind = it.kind;
+    // نوع البطاقة ثابت منذ الحفظ: الروابط والفيديو تُحرَّر بخانتَي عنوان ورابط،
+    // ولا يُقبل إلا رابط صحيح من النوع نفسه، فتبقى البطاقة في تبويبها.
+    if (kind == ItemType.link || kind == ItemType.video) {
+      final video = kind == ItemType.video;
+      final url = video ? it.videoUrl! : it.content.trim();
+      final cap = video ? it.caption : '';
+      final shownTitle = it.title.isNotEmpty ? it.title : cap;
+      final r = await _openPage<EditResult>(
+          EditTextPage(
+              initial: url,
+              initialTitle: shownTitle,
+              showTitle: true,
+              validUrl: (u) => video
+                  ? Item.isWebUrl(u) && Item.isVideoUrl(u)
+                  : Item.isWebUrl(u)),
+          fullscreenDialog: true);
+      if (r == null) return;
+      final nu = r.text.trim();
+      if (nu == url && r.title == shownTitle) return;
+      // عنوان الفيديو الذي جُلب تلقائياً يبقى في المحتوى؛ العنوان المكتوب يُحفظ منفصلاً.
+      it.title = (video && r.title == cap) ? '' : r.title;
+      it.content = video && cap.isNotEmpty && nu == url ? '$cap $nu' : nu;
+      it.updatedAt = DateTime.now().toUtc();
+      await _save();
+      if (mounted) setState(() {});
+      _toast(tr('تم الحفظ'));
+      _fillCaptions();
+      return;
+    }
     final r = await _openPage<EditResult>(
         EditTextPage(
-            initial: it.content,
-            initialTitle: it.title,
-            showTitle: it.kind == ItemType.text || it.type == ItemType.text),
+            initial: it.content, initialTitle: it.title, showTitle: true),
         fullscreenDialog: true);
     if (r == null) return;
     final t = r.text.trim();
     if (t.isEmpty || (t == it.content && r.title == it.title)) return;
     it.title = r.title;
     it.content = t;
-    it.type = _isLink(t) ? ItemType.link : ItemType.text;
     it.updatedAt = DateTime.now().toUtc();
     await _save();
     if (mounted) setState(() {});
@@ -1511,7 +1538,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
       var changed = false;
       for (final it in List.of(_items).take(40)) {
         final u = it.videoUrl;
-        if (u == null || it.caption.isNotEmpty) continue;
+        if (u == null || it.caption.isNotEmpty || it.title.isNotEmpty) continue;
         final t = await _fetchTitle(u);
         if (t == null) continue;
         it.content = '$t $u';
@@ -3617,15 +3644,18 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                 ),
         );
       case ItemType.video:
-        final cap = it.caption;
+        final cap = it.title.isNotEmpty ? it.title : it.caption;
         body = Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             if (cap.isNotEmpty)
               Text(cap,
-                  maxLines: 4,
+                  maxLines: 3,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(fontSize: 15.5, height: 1.45)),
+                  style: const TextStyle(
+                      fontSize: 15.5,
+                      fontWeight: FontWeight.w800,
+                      height: 1.45)),
             if (cap.isNotEmpty) const SizedBox(height: 6),
             Row(children: [
               Icon(Icons.play_circle_fill_rounded, size: 18, color: accent),
@@ -3659,17 +3689,29 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
           ],
         );
       case ItemType.link:
+        final lt = it.title;
         body = Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            if (lt.isNotEmpty) ...[
+              Text(lt,
+                  maxLines: 3,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w800,
+                      height: 1.4)),
+              const SizedBox(height: 3),
+            ],
             Text(
               _host(it.content),
               style: TextStyle(
                 color: cs.primary,
                 fontWeight: FontWeight.bold,
-                fontSize: 16,
+                fontSize: lt.isNotEmpty ? 13.5 : 16,
               ),
             ),
+            if (lt.isEmpty) ...[
             const SizedBox(height: 3),
             Text(
               it.content,
@@ -3682,6 +3724,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                 color: cs.onSurface.withValues(alpha: 0.6),
               ),
             ),
+            ],
           ],
         );
       case ItemType.text:
@@ -3832,7 +3875,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                                   child: Icon(Icons.push_pin_rounded,
                                       size: 18, color: Brand.amber),
                                 ),
-                              if (it.type != ItemType.image && kind != ItemType.video)
+                              if (it.type != ItemType.image)
                                 Padding(
                                   padding:
                                       const EdgeInsetsDirectional.only(end: 6),

@@ -160,8 +160,11 @@ El correo ya está registrado, inicia sesión
 Contraseña demasiado corta (mín. 6 caracteres)
 Confirma primero tu correo
 Error de conexión, revisa tu internet
+Editar enlace
 Rehacer
 Título (opcional)
+Introduce un enlace válido
+Debe seguir siendo un enlace válido para que la tarjeta se abra.
 Con un solo toque… ¡guarda todo lo que quieras recuperar más tarde!
 Textos e información importante…
 Enlaces y sitios útiles…

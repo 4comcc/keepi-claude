@@ -160,8 +160,11 @@ E-mail já cadastrado, entre
 Senha muito curta (mín. 6 caracteres)
 Confirme seu e-mail primeiro
 Falha na conexão, verifique sua internet
+Editar link
 Refazer
 Título (opcional)
+Insira um link válido
+Precisa continuar um link válido para o cartão abrir.
 Com um só toque… guarde tudo o que quiser rever mais tarde!
 Textos e informações importantes…
 Links e sites úteis…

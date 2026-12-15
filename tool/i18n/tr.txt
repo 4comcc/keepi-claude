@@ -160,8 +160,11 @@ E-posta zaten kayıtlı, giriş yapın
 Şifre çok kısa (en az 6 karakter)
 Önce e-postanızı onaylayın
 Bağlantı başarısız, internetinizi kontrol edin
+Bağlantıyı düzenle
 Yinele
 Başlık (isteğe bağlı)
+Geçerli bir bağlantı girin
+Kartın açılması için geçerli bir bağlantı olarak kalmalı.
 Tek dokunuşla… sonra dönmek istediğiniz her şeyi saklayın!
 Metinler ve önemli bilgiler…
 Faydalı bağlantılar ve siteler…

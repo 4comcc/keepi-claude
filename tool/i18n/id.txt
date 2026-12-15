@@ -160,8 +160,11 @@ Email sudah terdaftar, silakan masuk
 Kata sandi terlalu pendek (min. 6 karakter)
 Konfirmasikan email Anda dulu
 Koneksi gagal, periksa internet Anda
+Edit tautan
 Ulangi
 Judul (opsional)
+Masukkan tautan yang valid
+Harus tetap tautan yang valid agar kartu bisa dibuka.
 Dengan satu sentuhan… simpan semua yang ingin Anda buka lagi nanti!
 Teks dan informasi penting…
 Tautan dan situs yang berguna…

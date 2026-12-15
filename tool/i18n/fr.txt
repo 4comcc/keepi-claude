@@ -160,8 +160,11 @@ E-mail déjà enregistré, connectez-vous
 Mot de passe trop court (6 caractères min.)
 Confirmez d'abord votre e-mail
 Échec de connexion, vérifiez votre internet
+Modifier le lien
 Rétablir
 Titre (facultatif)
+Saisissez un lien valide
+Il doit rester un lien valide pour que la carte s’ouvre.
 D’une seule touche… gardez tout ce que vous voulez retrouver plus tard !
 Textes et informations importantes…
 Liens et sites utiles…

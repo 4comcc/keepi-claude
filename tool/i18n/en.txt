@@ -160,8 +160,11 @@ Email already registered, sign in
 Password too short (6+ characters)
 Confirm your email first
 Connection failed, check your internet
+Edit link
 Redo
 Title (optional)
+Enter a valid link
+It must stay a valid link so the card opens.
 With one touch... keep everything you want to come back to later!
 Texts and important information...
 Useful links and websites...

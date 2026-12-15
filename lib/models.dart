@@ -107,6 +107,20 @@ class Item {
   ];
 
   /// رابط الفيديو إن كان المحتوى يتضمن رابط منصة فيديو (يُشتق ولا يُخزَّن).
+  /// هل النص رابط فيديو معروف (يوتيوب، تيك توك، …)؟
+  static bool isVideoUrl(String u) =>
+      urlRe.hasMatch(u) && _videoRes.any((r) => r.hasMatch(u));
+
+  /// هل النص كله رابط ويب واحد صالح؟
+  static bool isWebUrl(String u) {
+    final t = u.trim();
+    if (t.contains(RegExp(r'\s'))) return false;
+    final uri = Uri.tryParse(t);
+    return uri != null &&
+        (uri.scheme == 'http' || uri.scheme == 'https') &&
+        uri.host.contains('.');
+  }
+
   String? get videoUrl {
     if (type == ItemType.image) return null;
     for (final m in urlRe.allMatches(content)) {
