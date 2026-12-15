@@ -3644,52 +3644,14 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                 ),
         );
       case ItemType.video:
-        final cap = it.title.isNotEmpty ? it.title : it.caption;
-        body = Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            if (cap.isNotEmpty)
-              Text(cap,
-                  maxLines: 3,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                      fontSize: 15.5,
-                      fontWeight: FontWeight.w800,
-                      height: 1.45)),
-            if (cap.isNotEmpty) const SizedBox(height: 6),
-            Row(children: [
-              Icon(Icons.play_circle_fill_rounded, size: 18, color: accent),
-              const SizedBox(width: 6),
-              Flexible(
-                child: Text(
-                  _host(it.videoUrl!),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  textDirection: TextDirection.ltr,
-                  style: TextStyle(
-                      color: cs.primary,
-                      fontWeight: FontWeight.bold,
-                      fontSize: 14),
-                ),
-              ),
-            ]),
-            if (cap.isEmpty) ...[
-              const SizedBox(height: 3),
-              Text(
-                it.videoUrl!,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                textDirection: TextDirection.ltr,
-                textAlign: TextAlign.start,
-                style: TextStyle(
-                    fontSize: 12.5,
-                    color: cs.onSurface.withValues(alpha: 0.6)),
-              ),
-            ],
-          ],
-        );
       case ItemType.link:
-        final lt = it.title;
+        // تنسيق واحد للرابط والفيديو: العنوان (إن وُجد) عريضاً، ثم أيقونة + النطاق،
+        // وبلا عنوان يظهر الرابط الكامل تحت النطاق.
+        final isVid = kind == ItemType.video;
+        final url = isVid ? it.videoUrl! : it.content;
+        final lt = it.title.isNotEmpty
+            ? it.title
+            : (isVid ? it.caption : '');
         body = Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -3701,29 +3663,37 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                       fontSize: 16,
                       fontWeight: FontWeight.w800,
                       height: 1.4)),
-              const SizedBox(height: 3),
+              const SizedBox(height: 4),
             ],
-            Text(
-              _host(it.content),
-              style: TextStyle(
-                color: cs.primary,
-                fontWeight: FontWeight.bold,
-                fontSize: lt.isNotEmpty ? 13.5 : 16,
+            Row(children: [
+              Icon(isVid ? Icons.play_circle_fill_rounded : Icons.link_rounded,
+                  size: lt.isNotEmpty ? 17 : 19, color: cs.primary),
+              const SizedBox(width: 6),
+              Flexible(
+                child: Text(
+                  _host(url),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  textDirection: TextDirection.ltr,
+                  style: TextStyle(
+                      color: cs.primary,
+                      fontWeight: FontWeight.bold,
+                      fontSize: lt.isNotEmpty ? 13.5 : 16),
+                ),
               ),
-            ),
+            ]),
             if (lt.isEmpty) ...[
-            const SizedBox(height: 3),
-            Text(
-              it.content,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              textDirection: TextDirection.ltr,
-              textAlign: TextAlign.start,
-              style: TextStyle(
-                fontSize: 12.5,
-                color: cs.onSurface.withValues(alpha: 0.6),
+              const SizedBox(height: 3),
+              Text(
+                url,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                textDirection: TextDirection.ltr,
+                textAlign: TextAlign.start,
+                style: TextStyle(
+                    fontSize: 12.5,
+                    color: cs.onSurface.withValues(alpha: 0.6)),
               ),
-            ),
             ],
           ],
         );
