@@ -107,6 +107,10 @@ class Item {
   ];
 
   /// رابط الفيديو إن كان المحتوى يتضمن رابط منصة فيديو (يُشتق ولا يُخزَّن).
+  /// رابط عودة تسجيل الدخول (Supabase/Google) ليس محتوى للحفظ؛ يُتجاهل ويُخفى.
+  static bool isAuthJunk(String s) =>
+      s.trim().toLowerCase().startsWith('io.supabase.keepi://');
+
   /// هل النص رابط فيديو معروف (يوتيوب، تيك توك، …)؟
   static bool isVideoUrl(String u) =>
       urlRe.hasMatch(u) && _videoRes.any((r) => r.hasMatch(u));

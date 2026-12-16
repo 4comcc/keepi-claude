@@ -10,4 +10,9 @@ void main() {
     expect(Item.isVideoUrl('https://youtu.be/abc123'), isTrue);
     expect(Item.isVideoUrl('https://iskansa.com'), isFalse);
   });
+
+  test('رابط عودة تسجيل الدخول لا يُحفظ', () {
+    expect(Item.isAuthJunk('io.supabase.keepi://login-callback/?code=x'), isTrue);
+    expect(Item.isAuthJunk('https://iskansa.com'), isFalse);
+  });
 }

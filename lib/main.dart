@@ -542,7 +542,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
 
   Future<Item?> _addText(String text) async {
     final t = text.trim();
-    if (t.isEmpty) return null;
+    if (t.isEmpty || Item.isAuthJunk(t)) return null;
     final it = Item(
       id: _newId(),
       type: _isLink(t) ? ItemType.link : ItemType.text,
@@ -2300,6 +2300,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
 
   List<Item> get _visible {
     final list = _items.where((e) {
+      if (Item.isAuthJunk(e.content)) return false;
       if (_filter != null &&
           (_filter == ItemType.video
               ? e.videoUrl == null
