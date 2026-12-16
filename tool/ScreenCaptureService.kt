@@ -28,13 +28,14 @@ import java.io.File
 
 /**
  * جلسة التقاط الشاشة (نسخة الـAPK المباشر فقط). بعد موافقة المستخدم على مربع النظام
- * تبقى الجلسة حيّة مدة قصيرة ليلتقط الزر العائم بلا أسئلة، ثم تنتهي وحدها.
+ * تبقى الجلسة حيّة ما دام الزر العائم يعمل (بلا مهلة)، وتنتهي عند قفل الشاشة
+ * (قيد أندرويد 14+)، أو بزر «إيقاف» في الإشعار، أو بإطفاء الزر العائم.
+ * بين اللقطات يُفصل سطح البث فلا يُرسم شيء ولا تُستهلك البطارية.
  * اللقطة تُحفظ داخل تخزين Keepi فقط؛ لا إذن لقراءة الصور.
  */
 class ScreenCaptureService : Service() {
     companion object {
         @Volatile var instance: ScreenCaptureService? = null
-        const val IDLE_MS = 10 * 60 * 1000L
     }
 
     private val main = Handler(Looper.getMainLooper())
@@ -46,7 +47,7 @@ class ScreenCaptureService : Service() {
     private var w = 0
     private var h = 0
     private var busy = false
-    private val idleStop = Runnable { stopSelf() }
+    private val pause = Runnable { pauseStream() }
 
     override fun onBind(intent: Intent?): IBinder? = null
 
@@ -66,9 +67,10 @@ class ScreenCaptureService : Service() {
             stopSelf()
             return START_NOT_STICKY
         }
-        scheduleIdle()
         if (intent?.getBooleanExtra("capture_now", false) == true) {
             main.postDelayed({ capture() }, 500)
+        } else {
+            main.postDelayed(pause, 1500)
         }
         return START_NOT_STICKY
     }
@@ -91,7 +93,7 @@ class ScreenCaptureService : Service() {
         else Notification.Builder(this)
         val n = b.setSmallIcon(R.drawable.ic_keepi_tile)
             .setContentTitle("Keepi")
-            .setContentText(KStr.t(this, "التقاط الشاشة جاهز: المس النقطة مرتين"))
+            .setContentText(KStr.t(this, "التقاط الشاشة جاهز: المس الزر مرتين"))
             .setOngoing(true)
             .addAction(0, KStr.t(this, "إيقاف"), stop)
             .build()
@@ -143,9 +145,15 @@ class ScreenCaptureService : Service() {
         }
     }
 
-    private fun scheduleIdle() {
-        main.removeCallbacks(idleStop)
-        main.postDelayed(idleStop, IDLE_MS)
+    /** يفصل سطح البث بين اللقطات (لا رسم ولا استهلاك)، ويُسقط الإطار القديم كي لا يُحفظ لاحقاً. */
+    private fun pauseStream() {
+        try { display?.surface = null } catch (_: Exception) {}
+        synchronized(this) { try { held?.close() } catch (_: Exception) {}; held = null }
+    }
+
+    private fun resumeStream() {
+        main.removeCallbacks(pause)
+        try { reader?.let { display?.surface = it.surface } } catch (_: Exception) {}
     }
 
     private fun toast(ar: String) =
@@ -155,20 +163,21 @@ class ScreenCaptureService : Service() {
     fun capture() {
         if (busy) return
         busy = true
-        scheduleIdle()
+        resumeStream()
         val bubble = FloatingBubbleService.instance
         bubble?.setHidden(true)
         val startSeq = frameSeq
         val t0 = System.currentTimeMillis()
         fun attempt() {
             val fresh = frameSeq != startSeq
-            if (!fresh && System.currentTimeMillis() - t0 < 700) {
+            if (!fresh && System.currentTimeMillis() - t0 < 1500) {
                 main.postDelayed({ attempt() }, 60)
                 return
             }
-            val bmp = grab()
+            val bmp = if (fresh) grab() else null
             bubble?.setHidden(false)
             busy = false
+            main.postDelayed(pause, 400)
             if (bmp == null) {
                 toast("تعذّر حفظ لقطة الشاشة")
                 return
