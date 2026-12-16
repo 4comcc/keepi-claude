@@ -315,6 +315,8 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
         _checkClipboard();
         _checkShot();
         _sync();
+        // ما حُفظ بالزر العائم أو المشاركة والتطبيق مغلق: نجلب عنوان الفيديو الآن.
+        _fillCaptions();
       });
     }
   }
@@ -540,7 +542,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
 
   Future<Item?> _addText(String text) async {
     final t = text.trim();
-    if (t.isEmpty) return null;
+    if (t.isEmpty || Item.isAuthJunk(t)) return null;
     final it = Item(
       id: _newId(),
       type: _isLink(t) ? ItemType.link : ItemType.text,
@@ -1283,18 +1285,45 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   }
 
   Future<void> _editContent(Item it) async {
+    final kind = it.kind;
+    // نوع البطاقة ثابت منذ الحفظ: الروابط والفيديو تُحرَّر بخانتَي عنوان ورابط،
+    // ولا يُقبل إلا رابط صحيح من النوع نفسه، فتبقى البطاقة في تبويبها.
+    if (kind == ItemType.link || kind == ItemType.video) {
+      final video = kind == ItemType.video;
+      final url = video ? it.videoUrl! : it.content.trim();
+      final cap = video ? it.caption : '';
+      final shownTitle = it.title;
+      final r = await _openPage<EditResult>(
+          EditTextPage(
+              initial: url,
+              initialTitle: shownTitle,
+              showTitle: true,
+              validUrl: (u) => video
+                  ? Item.isWebUrl(u) && Item.isVideoUrl(u)
+                  : Item.isWebUrl(u)),
+          fullscreenDialog: true);
+      if (r == null) return;
+      final nu = r.text.trim();
+      if (nu == url && r.title == shownTitle) return;
+      // عنوان الفيديو الذي جُلب تلقائياً يبقى في المحتوى؛ العنوان المكتوب يُحفظ منفصلاً.
+      it.title = r.title;
+      it.content = video && cap.isNotEmpty ? '$cap $nu' : nu;
+      it.updatedAt = DateTime.now().toUtc();
+      await _save();
+      if (mounted) setState(() {});
+      _toast(tr('تم الحفظ'));
+      _fillCaptions();
+      return;
+    }
     final r = await _openPage<EditResult>(
         EditTextPage(
-            initial: it.content,
-            initialTitle: it.title,
-            showTitle: it.kind == ItemType.text || it.type == ItemType.text),
+            initial: it.content, initialTitle: it.title, showTitle: true),
         fullscreenDialog: true);
     if (r == null) return;
     final t = r.text.trim();
     if (t.isEmpty || (t == it.content && r.title == it.title)) return;
     it.title = r.title;
     it.content = t;
-    it.type = _isLink(t) ? ItemType.link : ItemType.text;
     it.updatedAt = DateTime.now().toUtc();
     await _save();
     if (mounted) setState(() {});
@@ -1455,21 +1484,22 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     }
   }
 
-  Future<void> _editNote(Item it) async {
-    final n = await _askName(tr('ملاحظة'), it.note, true);
-    if (n == null) return;
-    it.note = n;
-    it.updatedAt = DateTime.now().toUtc();
-    await _save();
-    if (mounted) setState(() {});
+  /// الملاحظة المعروضة: ملاحظة البطاقة، أو (لبطاقات الفيديو القديمة) النص
+  /// المكتوب بجانب الرابط، وكان يُعامل كملاحظة.
+  String _shownNote(Item it) {
+    if (it.note.isNotEmpty) return it.note;
+    return it.kind == ItemType.video ? it.caption : '';
   }
 
-  Future<void> _editCaption(Item it) async {
-    final url = it.videoUrl;
-    if (url == null) return;
-    final n = await _askName(tr('تعديل الكابشن'), it.caption, true);
+  Future<void> _editNote(Item it) async {
+    final legacy = it.note.isEmpty && it.kind == ItemType.video
+        ? it.caption
+        : '';
+    final n = await _askName(tr('ملاحظة'), _shownNote(it), true);
     if (n == null) return;
-    it.content = n.isEmpty ? url : '$n $url';
+    // ننقل نص الفيديو القديم إلى الملاحظة، فيبقى المحتوى رابطاً فقط.
+    if (legacy.isNotEmpty) it.content = it.videoUrl!;
+    it.note = n;
     it.updatedAt = DateTime.now().toUtc();
     await _save();
     if (mounted) setState(() {});
@@ -1511,10 +1541,11 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
       var changed = false;
       for (final it in List.of(_items).take(40)) {
         final u = it.videoUrl;
-        if (u == null || it.caption.isNotEmpty) continue;
+        if (u == null || it.title.isNotEmpty || it.caption.isNotEmpty) continue;
         final t = await _fetchTitle(u);
         if (t == null) continue;
-        it.content = '$t $u';
+        // العنوان المجلوب يصبح عنوان البطاقة (قابل للتعديل)، لا جزءاً من المحتوى.
+        it.title = t;
         it.updatedAt = DateTime.now().toUtc();
         changed = true;
       }
@@ -1681,6 +1712,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   /// مزامنة واحدة في كل مرة؛ ما يُطلب أثناءها يُعاد تشغيله بعدها مرة واحدة.
   late final SyncRunner _syncRunner = SyncRunner((m) => _syncOnce(manual: m));
   String _syncState = '';
+  DateTime? _lastSyncAt;
   String _syncErr = '';
 
   /// المحفوظات مرتبطة بحساب واحد على الجهاز: عند دخول حساب مختلف نمسح النسخة المحلية.
@@ -1915,6 +1947,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
           _wsKey, jsonEncode(_workspaces.map((e) => e.toJson()).toList()));
       _syncErr = '';
       if (mounted) {
+        _lastSyncAt = DateTime.now();
         setState(() => _syncState = limit ? 'بلغت الحد المجاني' : 'متزامن ✓');
       }
       if (limit) _limitDialog();
@@ -2269,6 +2302,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
 
   List<Item> get _visible {
     final list = _items.where((e) {
+      if (Item.isAuthJunk(e.content)) return false;
       if (_filter != null &&
           (_filter == ItemType.video
               ? e.videoUrl == null
@@ -3073,42 +3107,77 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   }
 
   /// سطر المعلومات تحت الاسم: عدد العناصر · حالة الحساب/المزامنة.
-  Widget _infoLine() {
-    final dim = Colors.white.withValues(alpha: 0.78);
-    final style = TextStyle(color: dim, fontSize: 11.5, height: 1.2);
-    final count = _items.isEmpty
-        ? tr('احفظ أي شيء بسرعة')
-        : '${_items.length} ${tx('عنصر محفوظ', 'items')}';
-    Widget? status;
-    if (SyncService.available) {
-      if (SyncService.signedIn) {
-        final mail = SyncService.email ?? '';
-        final who = mail.contains('@') ? mail.split('@').first : mail;
-        final t = _syncState.isNotEmpty ? tr(_syncState) : who;
-        if (t.isNotEmpty) {
-          status = Text(t,
-              maxLines: 1, overflow: TextOverflow.ellipsis, style: style);
-        }
-      } else {
-        status = GestureDetector(
-          onTap: () => _openAuth(welcome: true),
-          child: Text(tr('سجّل للمزامنة'),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: style.copyWith(
-                  color: Brand.amber, fontWeight: FontWeight.w600)),
-        );
+  /// شارة صغيرة بجانب الاسم: عدد العناصر + علامة المزامنة. لمسها يعرض التفاصيل.
+  Widget _countBadge() {
+    final n = (_wsFilter == null
+            ? _items
+            : _items.where((e) => e.ws == _wsFilter))
+        .where((e) => !Item.isAuthJunk(e.content))
+        .length;
+    IconData? icon;
+    Color iconColor = Colors.white;
+    final signed = SyncService.available && SyncService.signedIn;
+    if (signed) {
+      switch (_syncState) {
+        case 'جارٍ المزامنة…':
+          icon = Icons.sync_rounded;
+        case 'تعذّرت المزامنة':
+        case 'بلغت الحد المجاني':
+          icon = Icons.warning_amber_rounded;
+          iconColor = Brand.amber;
+        case 'متزامن ✓':
+          icon = Icons.check_rounded;
       }
     }
-    return Row(
-      children: [
-        Text(count, maxLines: 1, style: style),
-        if (status != null) ...[
-          Text('  ·  ', style: style),
-          Flexible(child: status),
-        ],
-      ],
+    return Semantics(
+      button: true,
+      label: '$n',
+      child: InkWell(
+        borderRadius: BorderRadius.circular(12),
+        onTap: () => _showSyncInfo(n),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+          decoration: BoxDecoration(
+            color: Colors.white.withValues(alpha: 0.16),
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child: Row(mainAxisSize: MainAxisSize.min, children: [
+            Text('$n',
+                style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 13,
+                    fontWeight: FontWeight.w700)),
+            if (icon != null) ...[
+              const SizedBox(width: 3),
+              Icon(icon, size: 15, color: iconColor),
+            ],
+          ]),
+        ),
+      ),
     );
+  }
+
+  void _showSyncInfo(int n) {
+    final count = '$n ${tx('عنصر محفوظ', 'items')}';
+    if (!SyncService.available) {
+      _toast(count);
+      return;
+    }
+    if (!SyncService.signedIn) {
+      _openAuth(welcome: true);
+      return;
+    }
+    String state = _syncState.isNotEmpty ? tr(_syncState) : '';
+    final t = _lastSyncAt;
+    if (t != null) {
+      final m = DateTime.now().difference(t).inMinutes;
+      final ago = m < 1
+          ? tx('الآن', 'just now')
+          : tx('قبل {n} دقيقة', '{n} min ago').replaceAll('{n}', '$m');
+      state = '$state · ${tx('آخر مزامنة', 'Last sync')} $ago';
+    }
+    _toast(state.isEmpty ? count : '$count · $state');
+    if (_syncState == 'تعذّرت المزامنة') _sync(manual: true);
   }
 
   Widget _header() {
@@ -3139,11 +3208,12 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                             fontWeight: FontWeight.bold,
                             height: 1.1)),
                   ),
+                  const SizedBox(width: 8),
+                  _countBadge(),
                 ])
               else
               Row(
-                crossAxisAlignment: CrossAxisAlignment.baseline,
-                textBaseline: TextBaseline.alphabetic,
+                crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   Text('Keepi',
                       textDirection: TextDirection.ltr,
@@ -3154,22 +3224,9 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                           fontWeight: FontWeight.bold,
                           height: 1.1)),
                   const SizedBox(width: 8),
-                  Flexible(
-                    child: Text('Save it. Keep it. Find it.',
-                        textDirection: TextDirection.ltr,
-                        maxLines: 1,
-                        overflow: TextOverflow.fade,
-                        softWrap: false,
-                        style: TextStyle(
-                            color: Brand.amber.withValues(alpha: 0.9),
-                            fontSize: 10.5,
-                            fontStyle: FontStyle.italic,
-                            fontWeight: FontWeight.w600)),
-                  ),
+                  _countBadge(),
                 ],
               ),
-              const SizedBox(height: 2),
-              _infoLine(),
             ],
           ),
         ),
@@ -3617,36 +3674,46 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                 ),
         );
       case ItemType.video:
-        final cap = it.caption;
+      case ItemType.link:
+        // تنسيق واحد للرابط والفيديو: العنوان (إن وُجد) عريضاً، ثم أيقونة + النطاق،
+        // وبلا عنوان يظهر الرابط الكامل تحت النطاق.
+        final isVid = kind == ItemType.video;
+        final url = isVid ? it.videoUrl! : it.content;
+        final lt = it.title;
         body = Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            if (cap.isNotEmpty)
-              Text(cap,
-                  maxLines: 4,
+            if (lt.isNotEmpty) ...[
+              Text(lt,
+                  maxLines: 3,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(fontSize: 15.5, height: 1.45)),
-            if (cap.isNotEmpty) const SizedBox(height: 6),
+                  style: const TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w800,
+                      height: 1.4)),
+              const SizedBox(height: 4),
+            ],
             Row(children: [
-              Icon(Icons.play_circle_fill_rounded, size: 18, color: accent),
+              Icon(isVid ? Icons.play_circle_fill_rounded : Icons.link_rounded,
+                  size: lt.isNotEmpty ? 17 : 19, color: cs.primary),
               const SizedBox(width: 6),
               Flexible(
                 child: Text(
-                  _host(it.videoUrl!),
+                  _host(url),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   textDirection: TextDirection.ltr,
                   style: TextStyle(
                       color: cs.primary,
                       fontWeight: FontWeight.bold,
-                      fontSize: 14),
+                      fontSize: lt.isNotEmpty ? 13.5 : 16),
                 ),
               ),
             ]),
-            if (cap.isEmpty) ...[
+            if (lt.isEmpty) ...[
               const SizedBox(height: 3),
               Text(
-                it.videoUrl!,
+                url,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
                 textDirection: TextDirection.ltr,
@@ -3656,32 +3723,6 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                     color: cs.onSurface.withValues(alpha: 0.6)),
               ),
             ],
-          ],
-        );
-      case ItemType.link:
-        body = Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              _host(it.content),
-              style: TextStyle(
-                color: cs.primary,
-                fontWeight: FontWeight.bold,
-                fontSize: 16,
-              ),
-            ),
-            const SizedBox(height: 3),
-            Text(
-              it.content,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              textDirection: TextDirection.ltr,
-              textAlign: TextAlign.start,
-              style: TextStyle(
-                fontSize: 12.5,
-                color: cs.onSurface.withValues(alpha: 0.6),
-              ),
-            ),
           ],
         );
       case ItemType.text:
@@ -3832,7 +3873,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                                   child: Icon(Icons.push_pin_rounded,
                                       size: 18, color: Brand.amber),
                                 ),
-                              if (it.type != ItemType.image && kind != ItemType.video)
+                              if (it.type != ItemType.image)
                                 Padding(
                                   padding:
                                       const EdgeInsetsDirectional.only(end: 6),
@@ -3859,8 +3900,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                           ),
                           const SizedBox(height: 10),
                           body,
-                          if (it.type != ItemType.video &&
-                              it.note.isNotEmpty) ...[
+                          if (_shownNote(it).isNotEmpty) ...[
                             const SizedBox(height: 8),
                             Container(
                               width: double.infinity,
@@ -3875,7 +3915,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                                   const Icon(Icons.edit_note_rounded, size: 18),
                                   const SizedBox(width: 6),
                                   Expanded(
-                                    child: Text(it.note,
+                                    child: Text(_shownNote(it),
                                         style: const TextStyle(fontSize: 13.5)),
                                   ),
                                 ],
@@ -3943,14 +3983,8 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                                 () => _togglePin(it),
                                 color: it.pinned ? Brand.amber : null,
                               ),
-                              action(
-                                  Icons.edit_note_rounded,
-                                  kind == ItemType.video
-                                      ? tr('تعديل الكابشن')
-                                      : tr('ملاحظة'),
-                                  () => kind == ItemType.video
-                                      ? _editCaption(it)
-                                      : _editNote(it)),
+                              action(Icons.edit_note_rounded, tr('ملاحظة'),
+                                  () => _editNote(it)),
                               if (it.type != ItemType.image)
                                 action(Icons.travel_explore_rounded,
                                     tr('بحث في الإنترنت'),

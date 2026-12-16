@@ -30,6 +30,8 @@ object QuickSave {
     }
 
     fun save(context: Context, text: String): Boolean {
+        // رابط عودة تسجيل الدخول ليس محتوى للحفظ.
+        if (text.trim().lowercase().startsWith("io.supabase.keepi://")) return false
         val prefs = context.getSharedPreferences("FlutterSharedPreferences", Context.MODE_PRIVATE)
         val raw = prefs.getString("flutter.items_v1", null)
         val old = if (raw.isNullOrEmpty()) JSONArray() else JSONArray(raw)

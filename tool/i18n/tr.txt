@@ -160,8 +160,11 @@ E-posta zaten kayıtlı, giriş yapın
 Şifre çok kısa (en az 6 karakter)
 Önce e-postanızı onaylayın
 Bağlantı başarısız, internetinizi kontrol edin
+Bağlantıyı düzenle
 Yinele
 Başlık (isteğe bağlı)
+Geçerli bir bağlantı girin
+Kartın açılması için geçerli bir bağlantı olarak kalmalı.
 Tek dokunuşla… sonra dönmek istediğiniz her şeyi saklayın!
 Metinler ve önemli bilgiler…
 Faydalı bağlantılar ve siteler…
@@ -251,6 +254,9 @@ Diğerleri
 Arama sonuçları: {n} (liste filtreli)
 Bitti
 öğe
+az önce
+{n} dk önce
+Son eşitleme
 Menü
 Bugün
 Dün
@@ -286,8 +292,9 @@ Sil: kartı çöp kutusuna taşır, birkaç saniye Geri al düğmesi görünür.
 Kartı sola ya da sağa kaydırmak da onu siler.
 Silinen öğeler 30 gün kalır: geri yükleyin, kalıcı olarak silin ya da Ayarlar'dan çöp kutusunu boşaltın.
 Öğelerinizi cihazlarınız ve web arasında eşitlemek için Google ya da e-postayla giriş yapın.
-Giriş yapmadıysanız üstteki “Eşitlemek için giriş yap”a ya da hatırlatma kartındaki “Giriş yap”a dokunun.
-Giriş yaptıktan sonra ekranın üstünde hesabınız ve eşitleme durumu görünür.
+Giriş yapmadıysan üstte “Keepi” yanındaki sayıya veya hatırlatma kartındaki “Giriş yap”a dokun.
+“Keepi” yanındaki sayı öğe sayındır (veya açık çalışma alanındaki), ardından eşitleme işareti gelir: ✓ eşitlendi, ⟳ eşitleniyor, ⚠ başarısız, giriş yapmadıysan işaret yok.
+Ayrıntıları ve son eşitleme zamanını görmek için sayıya dokun; hatadan sonra yeniden dener.
 Eşitleme şimdilik en fazla 500 öğeyi kapsar; görseller telefonda kalır.
 Hesap değiştirdiğinizde Keepi telefondaki öğelerin birleştirilmesini mi silinmesini mi istediğinizi sorar.
 Koyu, açık ya da otomatik mod ve uygulama dili.

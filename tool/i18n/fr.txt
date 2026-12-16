@@ -160,8 +160,11 @@ E-mail déjà enregistré, connectez-vous
 Mot de passe trop court (6 caractères min.)
 Confirmez d'abord votre e-mail
 Échec de connexion, vérifiez votre internet
+Modifier le lien
 Rétablir
 Titre (facultatif)
+Saisissez un lien valide
+Il doit rester un lien valide pour que la carte s’ouvre.
 D’une seule touche… gardez tout ce que vous voulez retrouver plus tard !
 Textes et informations importantes…
 Liens et sites utiles…
@@ -251,6 +254,9 @@ Autres
 Résultats : {n} (liste filtrée)
 Terminé
 éléments
+à l’instant
+il y a {n} min
+Dernière synchro
 Menu
 Aujourd'hui
 Hier
@@ -286,8 +292,9 @@ Supprimer : déplace la carte dans la corbeille, avec un bouton Annuler pendant 
 Balayer une carte vers la gauche ou la droite la supprime aussi.
 Les éléments supprimés restent 30 jours : restaurez-les, supprimez-les définitivement ou videz la corbeille depuis les Paramètres.
 Connectez-vous avec Google ou un e-mail pour synchroniser vos éléments entre vos appareils et le web.
-Si vous n'êtes pas connecté, touchez « Connectez-vous pour synchroniser » en haut, ou « Se connecter » sur la carte de rappel.
-Une fois connecté, le haut de l'écran affiche votre compte et l'état de la synchronisation.
+Si vous n’êtes pas connecté, touchez le nombre à côté de « Keepi » en haut, ou « Se connecter » sur la carte de rappel.
+Le nombre à côté de « Keepi » indique vos éléments (ou ceux de l’espace ouvert), suivi du signe de synchro : ✓ synchronisé, ⟳ en cours, ⚠ échec, aucun signe si vous n’êtes pas connecté.
+Touchez le nombre pour voir les détails et la dernière synchro ; après une erreur, il réessaie.
 La synchronisation couvre actuellement jusqu'à 500 éléments ; les images restent sur le téléphone.
 Quand vous changez de compte, Keepi vous demande s'il faut fusionner ou effacer les éléments du téléphone.
 Mode sombre, clair ou automatique, et la langue de l'appli.

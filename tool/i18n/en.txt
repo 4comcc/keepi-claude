@@ -160,8 +160,11 @@ Email already registered, sign in
 Password too short (6+ characters)
 Confirm your email first
 Connection failed, check your internet
+Edit link
 Redo
 Title (optional)
+Enter a valid link
+It must stay a valid link so the card opens.
 With one touch... keep everything you want to come back to later!
 Texts and important information...
 Useful links and websites...
@@ -251,6 +254,9 @@ Others
 Search results: {n} (list is filtered)
 Done
 items
+just now
+{n} min ago
+Last sync
 Menu
 Today
 Yesterday
@@ -286,8 +292,9 @@ Delete: moves the card to Trash, with an Undo button for a few seconds.
 Swiping a card left or right deletes it too.
 Deleted items stay for 30 days: restore them, delete forever, or empty the trash from Settings.
 Sign in with Google or email to sync your items across your devices and the web.
-If you are not signed in, tap “Sign in to sync” at the top, or “Sign in” on the reminder card.
-Once signed in, the top of the screen shows your account and sync status.
+If you are not signed in, tap the number next to “Keepi” at the top, or “Sign in” on the reminder card.
+The number next to “Keepi” is how many items you have (or in the open workspace), followed by the sync mark: ✓ synced, ⟳ syncing, ⚠ sync failed, no mark if not signed in.
+Tap the number to see details and the last sync time; after an error it retries.
 Sync currently covers up to 500 items; images stay on the phone.
 When you switch accounts, Keepi asks whether to merge or clear the items on the phone.
 Dark, light or automatic mode, and the app language.

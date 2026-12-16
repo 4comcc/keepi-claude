@@ -14,11 +14,15 @@ class EditTextPage extends StatefulWidget {
   final String initial;
   final String initialTitle;
   final bool showTitle;
+
+  /// وضع الرابط: خانة رابط بدل النص، ولا يُقبل الحفظ إلا إذا اجتاز هذا الفحص.
+  final bool Function(String url)? validUrl;
   const EditTextPage(
       {super.key,
       required this.initial,
       this.initialTitle = '',
-      this.showTitle = false});
+      this.showTitle = false,
+      this.validUrl});
 
   @override
   State<EditTextPage> createState() => _EditTextPageState();
@@ -39,7 +43,9 @@ class _EditTextPageState extends State<EditTextPage> {
   bool get _changed =>
       _c.text.trim() != widget.initial.trim() ||
       _t.text.trim() != widget.initialTitle.trim();
-  bool get _valid => _c.text.trim().isNotEmpty;
+  bool get _linkMode => widget.validUrl != null;
+  bool get _urlOk => !_linkMode || widget.validUrl!(_c.text.trim());
+  bool get _valid => _c.text.trim().isNotEmpty && _urlOk;
 
   @override
   void dispose() {
@@ -89,7 +95,7 @@ class _EditTextPageState extends State<EditTextPage> {
             icon: const Icon(Icons.close_rounded),
             onPressed: _close,
           ),
-          title: Text(tr('تعديل'),
+          title: Text(_linkMode ? tx('تعديل الرابط', 'Edit link') : tr('تعديل'),
               style: const TextStyle(fontWeight: FontWeight.w800)),
           actions: [
             ListenableBuilder(
@@ -166,6 +172,34 @@ class _EditTextPageState extends State<EditTextPage> {
                 ),
               ),
             ),
+          if (_linkMode)
+            TextField(
+              controller: _c,
+              undoController: _bodyUndo,
+              minLines: 1,
+              maxLines: 4,
+              keyboardType: TextInputType.url,
+              textDirection: TextDirection.ltr,
+              style: const TextStyle(fontSize: 15.5, height: 1.5),
+              onChanged: (_) => setState(() {}),
+              decoration: InputDecoration(
+                labelText: tx('الرابط', 'Link'),
+                hintText: 'https://',
+                errorText: _c.text.trim().isNotEmpty && !_urlOk
+                    ? tx('أدخل رابطاً صحيحاً', 'Enter a valid link')
+                    : null,
+                helperText: tx('يجب أن يبقى رابطاً صحيحاً لتُفتح البطاقة.',
+                    'It must stay a valid link so the card opens.'),
+                filled: true,
+                fillColor: cs.primary.withValues(alpha: 0.06),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(14),
+                  borderSide: BorderSide.none,
+                ),
+                contentPadding: const EdgeInsets.all(14),
+              ),
+            )
+          else
           Expanded(
           child: TextField(
             controller: _c,
