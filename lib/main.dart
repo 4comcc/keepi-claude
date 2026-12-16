@@ -315,6 +315,8 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
         _checkClipboard();
         _checkShot();
         _sync();
+        // ما حُفظ بالزر العائم أو المشاركة والتطبيق مغلق: نجلب عنوان الفيديو الآن.
+        _fillCaptions();
       });
     }
   }
