@@ -254,6 +254,9 @@ Lainnya
 Hasil pencarian: {n} (daftar difilter)
 Selesai
 item
+baru saja
+{n} menit lalu
+Sinkron terakhir
 Menu
 Hari ini
 Kemarin
@@ -289,8 +292,9 @@ Hapus: memindahkan kartu ke sampah, dengan tombol Urungkan selama beberapa detik
 Menggeser kartu ke kiri atau kanan juga menghapusnya.
 Item yang dihapus tetap ada 30 hari: pulihkan, hapus permanen, atau kosongkan sampah dari Setelan.
 Masuk dengan Google atau email untuk menyinkronkan item di perangkat Anda dan web.
-Jika belum masuk, ketuk “Masuk untuk sinkronisasi” di atas, atau “Masuk” pada kartu pengingat.
-Setelah masuk, bagian atas layar menampilkan akun dan status sinkronisasi Anda.
+Jika belum masuk, ketuk angka di samping “Keepi” di atas, atau “Masuk” pada kartu pengingat.
+Angka di samping “Keepi” adalah jumlah item Anda (atau di ruang yang dibuka), diikuti tanda sinkron: ✓ tersinkron, ⟳ sedang sinkron, ⚠ gagal, tanpa tanda jika belum masuk.
+Ketuk angka untuk melihat detail dan waktu sinkron terakhir; setelah galat, akan dicoba lagi.
 Sinkronisasi saat ini mencakup hingga 500 item; gambar tetap di ponsel.
 Saat berganti akun, Keepi menanyakan apakah item di ponsel digabung atau dihapus.
 Mode gelap, terang, atau otomatis, dan bahasa aplikasi.

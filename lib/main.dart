@@ -1712,6 +1712,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   /// مزامنة واحدة في كل مرة؛ ما يُطلب أثناءها يُعاد تشغيله بعدها مرة واحدة.
   late final SyncRunner _syncRunner = SyncRunner((m) => _syncOnce(manual: m));
   String _syncState = '';
+  DateTime? _lastSyncAt;
   String _syncErr = '';
 
   /// المحفوظات مرتبطة بحساب واحد على الجهاز: عند دخول حساب مختلف نمسح النسخة المحلية.
@@ -1946,6 +1947,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
           _wsKey, jsonEncode(_workspaces.map((e) => e.toJson()).toList()));
       _syncErr = '';
       if (mounted) {
+        _lastSyncAt = DateTime.now();
         setState(() => _syncState = limit ? 'بلغت الحد المجاني' : 'متزامن ✓');
       }
       if (limit) _limitDialog();
@@ -3105,42 +3107,77 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   }
 
   /// سطر المعلومات تحت الاسم: عدد العناصر · حالة الحساب/المزامنة.
-  Widget _infoLine() {
-    final dim = Colors.white.withValues(alpha: 0.78);
-    final style = TextStyle(color: dim, fontSize: 11.5, height: 1.2);
-    final count = _items.isEmpty
-        ? tr('احفظ أي شيء بسرعة')
-        : '${_items.length} ${tx('عنصر محفوظ', 'items')}';
-    Widget? status;
-    if (SyncService.available) {
-      if (SyncService.signedIn) {
-        final mail = SyncService.email ?? '';
-        final who = mail.contains('@') ? mail.split('@').first : mail;
-        final t = _syncState.isNotEmpty ? tr(_syncState) : who;
-        if (t.isNotEmpty) {
-          status = Text(t,
-              maxLines: 1, overflow: TextOverflow.ellipsis, style: style);
-        }
-      } else {
-        status = GestureDetector(
-          onTap: () => _openAuth(welcome: true),
-          child: Text(tr('سجّل للمزامنة'),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: style.copyWith(
-                  color: Brand.amber, fontWeight: FontWeight.w600)),
-        );
+  /// شارة صغيرة بجانب الاسم: عدد العناصر + علامة المزامنة. لمسها يعرض التفاصيل.
+  Widget _countBadge() {
+    final n = (_wsFilter == null
+            ? _items
+            : _items.where((e) => e.ws == _wsFilter))
+        .where((e) => !Item.isAuthJunk(e.content))
+        .length;
+    IconData? icon;
+    Color iconColor = Colors.white;
+    final signed = SyncService.available && SyncService.signedIn;
+    if (signed) {
+      switch (_syncState) {
+        case 'جارٍ المزامنة…':
+          icon = Icons.sync_rounded;
+        case 'تعذّرت المزامنة':
+        case 'بلغت الحد المجاني':
+          icon = Icons.warning_amber_rounded;
+          iconColor = Brand.amber;
+        case 'متزامن ✓':
+          icon = Icons.check_rounded;
       }
     }
-    return Row(
-      children: [
-        Text(count, maxLines: 1, style: style),
-        if (status != null) ...[
-          Text('  ·  ', style: style),
-          Flexible(child: status),
-        ],
-      ],
+    return Semantics(
+      button: true,
+      label: '$n',
+      child: InkWell(
+        borderRadius: BorderRadius.circular(12),
+        onTap: () => _showSyncInfo(n),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+          decoration: BoxDecoration(
+            color: Colors.white.withValues(alpha: 0.16),
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child: Row(mainAxisSize: MainAxisSize.min, children: [
+            Text('$n',
+                style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 13,
+                    fontWeight: FontWeight.w700)),
+            if (icon != null) ...[
+              const SizedBox(width: 3),
+              Icon(icon, size: 15, color: iconColor),
+            ],
+          ]),
+        ),
+      ),
     );
+  }
+
+  void _showSyncInfo(int n) {
+    final count = '$n ${tx('عنصر محفوظ', 'items')}';
+    if (!SyncService.available) {
+      _toast(count);
+      return;
+    }
+    if (!SyncService.signedIn) {
+      _openAuth(welcome: true);
+      return;
+    }
+    String state = _syncState.isNotEmpty ? tr(_syncState) : '';
+    final t = _lastSyncAt;
+    if (t != null) {
+      final m = DateTime.now().difference(t).inMinutes;
+      final ago = m < 1
+          ? tx('الآن', 'just now')
+          : tx('قبل {n} دقيقة', '{n} min ago').replaceAll('{n}', '$m');
+      state = '$state · ${tx('آخر مزامنة', 'Last sync')} $ago';
+    }
+    _toast(state.isEmpty ? count : '$count · $state');
+    if (_syncState == 'تعذّرت المزامنة') _sync(manual: true);
   }
 
   Widget _header() {
@@ -3171,11 +3208,12 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                             fontWeight: FontWeight.bold,
                             height: 1.1)),
                   ),
+                  const SizedBox(width: 8),
+                  _countBadge(),
                 ])
               else
               Row(
-                crossAxisAlignment: CrossAxisAlignment.baseline,
-                textBaseline: TextBaseline.alphabetic,
+                crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   Text('Keepi',
                       textDirection: TextDirection.ltr,
@@ -3186,22 +3224,9 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                           fontWeight: FontWeight.bold,
                           height: 1.1)),
                   const SizedBox(width: 8),
-                  Flexible(
-                    child: Text('Save it. Keep it. Find it.',
-                        textDirection: TextDirection.ltr,
-                        maxLines: 1,
-                        overflow: TextOverflow.fade,
-                        softWrap: false,
-                        style: TextStyle(
-                            color: Brand.amber.withValues(alpha: 0.9),
-                            fontSize: 10.5,
-                            fontStyle: FontStyle.italic,
-                            fontWeight: FontWeight.w600)),
-                  ),
+                  _countBadge(),
                 ],
               ),
-              const SizedBox(height: 2),
-              _infoLine(),
             ],
           ),
         ),

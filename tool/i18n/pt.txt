@@ -254,6 +254,9 @@ Outros
 Resultados: {n} (lista filtrada)
 Concluído
 itens
+agora mesmo
+há {n} min
+Última sincronização
 Menu
 Hoje
 Ontem
@@ -289,8 +292,9 @@ Excluir: move o cartão para a lixeira, com um botão Desfazer por alguns segund
 Deslizar um cartão para a esquerda ou para a direita também o exclui.
 Os itens excluídos ficam 30 dias: restaure-os, exclua para sempre ou esvazie a lixeira nas Configurações.
 Entre com o Google ou com e-mail para sincronizar seus itens entre seus dispositivos e a web.
-Se você não entrou, toque em “Entre para sincronizar” no topo, ou em “Entrar” no cartão de lembrete.
-Depois de entrar, o topo da tela mostra sua conta e o status da sincronização.
+Se você não estiver conectado, toque no número ao lado de “Keepi” no topo, ou em “Entrar” no cartão de lembrete.
+O número ao lado de “Keepi” é quantos itens você tem (ou no espaço aberto), seguido da marca de sincronização: ✓ sincronizado, ⟳ sincronizando, ⚠ falhou, sem marca se não estiver conectado.
+Toque no número para ver detalhes e a última sincronização; após um erro, tenta de novo.
 A sincronização cobre por enquanto até 500 itens; as imagens ficam no celular.
 Ao trocar de conta, o Keepi pergunta se deve juntar ou apagar os itens do celular.
 Modo escuro, claro ou automático, e o idioma do app.

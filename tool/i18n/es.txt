@@ -254,6 +254,9 @@ Otros
 Resultados: {n} (lista filtrada)
 Listo
 elementos
+ahora mismo
+hace {n} min
+Última sincronización
 Menú
 Hoy
 Ayer
@@ -289,8 +292,9 @@ Eliminar: mueve la tarjeta a la papelera, con un botón Deshacer durante unos se
 Deslizar una tarjeta a la izquierda o a la derecha también la elimina.
 Los elementos eliminados se guardan 30 días: restáuralos, elimínalos definitivamente o vacía la papelera desde Ajustes.
 Inicia sesión con Google o con tu correo para sincronizar tus elementos entre tus dispositivos y la web.
-Si no has iniciado sesión, toca «Inicia sesión para sincronizar» arriba, o «Iniciar sesión» en la tarjeta de recordatorio.
-Con la sesión iniciada, la parte superior muestra tu cuenta y el estado de la sincronización.
+Si no has iniciado sesión, toca el número junto a «Keepi» arriba, o «Iniciar sesión» en la tarjeta de recordatorio.
+El número junto a «Keepi» es cuántos elementos tienes (o en el espacio abierto), seguido de la marca de sincronización: ✓ sincronizado, ⟳ sincronizando, ⚠ error, sin marca si no has iniciado sesión.
+Toca el número para ver detalles y la última sincronización; tras un error, reintenta.
 La sincronización cubre por ahora hasta 500 elementos; las imágenes se quedan en el teléfono.
 Al cambiar de cuenta, Keepi te pregunta si combinar o borrar los elementos del teléfono.
 Modo oscuro, claro o automático, y el idioma de la app.
