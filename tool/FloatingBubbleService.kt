@@ -339,6 +339,8 @@ class FloatingBubbleService : Service() {
 
     override fun onDestroy() {
         if (instance === this) instance = null
+        // إطفاء الزر العائم ينهي جلسة التقاط الشاشة أيضاً.
+        try { ScreenCaptureService.instance?.stopSelf() } catch (_: Exception) {}
         observer?.let { contentResolver.unregisterContentObserver(it) }
         observer = null
         main.removeCallbacks(alertOff)
