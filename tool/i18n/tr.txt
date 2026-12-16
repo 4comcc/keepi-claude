@@ -246,6 +246,11 @@ Görsel çoğaltıldı
 Görsel çoğaltılamadı
 {n} öğe geri yüklendi
 {n} / 500 öğe · görseller bu telefonda kalır
+Yeni bir Keepi güncellemesi var
+Güncelle
+Güncelleme indiriliyor…
+Güncelleme indirildi
+Yeniden başlat
 Eşitle
 Bir metin veya bağlantı kaydet…
 Fotoğraf ekle

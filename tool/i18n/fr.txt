@@ -246,6 +246,11 @@ Image dupliquée
 Impossible de dupliquer l'image
 {n} éléments restaurés
 {n} / 500 éléments · les images restent sur ce téléphone
+Une nouvelle mise à jour de Keepi est disponible
+Mettre à jour
+Téléchargement de la mise à jour…
+Mise à jour téléchargée
+Redémarrer
 Synchroniser
 Enregistrer un texte ou un lien…
 Ajouter une photo

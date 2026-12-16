@@ -246,6 +246,11 @@ Imagem duplicada
 Não foi possível duplicar a imagem
 {n} itens restaurados
 {n} / 500 itens · as imagens ficam neste celular
+Há uma nova atualização do Keepi
+Atualizar
+Baixando a atualização…
+Atualização baixada
+Reiniciar
 Sincronizar
 Salve um texto ou link…
 Adicionar foto

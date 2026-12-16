@@ -246,6 +246,11 @@ Gambar diduplikasi
 Tidak dapat menduplikasi gambar
 {n} item dipulihkan
 {n} / 500 item · gambar tetap di ponsel ini
+Pembaruan Keepi baru tersedia
+Perbarui
+Mengunduh pembaruan…
+Pembaruan terunduh
+Mulai ulang
 Sinkronkan
 Simpan teks atau tautan…
 Tambah foto

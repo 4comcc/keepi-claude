@@ -246,6 +246,11 @@ Image duplicated
 Could not duplicate the image
 Restored {n} items
 {n} / 500 items · images stay on this phone
+A new Keepi update is available
+Update
+Downloading the update…
+Update downloaded
+Restart
 Sync
 Save a text or link…
 Add photo

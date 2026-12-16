@@ -246,6 +246,11 @@ Imagen duplicada
 No se pudo duplicar la imagen
 {n} elementos restaurados
 {n} / 500 elementos · las imágenes se quedan en este teléfono
+Hay una nueva actualización de Keepi
+Actualizar
+Descargando la actualización…
+Actualización descargada
+Reiniciar
 Sincronizar
 Guarda un texto o un enlace…
 Añadir foto
