@@ -1290,7 +1290,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
       final video = kind == ItemType.video;
       final url = video ? it.videoUrl! : it.content.trim();
       final cap = video ? it.caption : '';
-      final shownTitle = it.title.isNotEmpty ? it.title : cap;
+      final shownTitle = it.title;
       final r = await _openPage<EditResult>(
           EditTextPage(
               initial: url,
@@ -1304,8 +1304,8 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
       final nu = r.text.trim();
       if (nu == url && r.title == shownTitle) return;
       // عنوان الفيديو الذي جُلب تلقائياً يبقى في المحتوى؛ العنوان المكتوب يُحفظ منفصلاً.
-      it.title = (video && r.title == cap) ? '' : r.title;
-      it.content = video && cap.isNotEmpty && nu == url ? '$cap $nu' : nu;
+      it.title = r.title;
+      it.content = video && cap.isNotEmpty ? '$cap $nu' : nu;
       it.updatedAt = DateTime.now().toUtc();
       await _save();
       if (mounted) setState(() {});
@@ -1482,21 +1482,22 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     }
   }
 
-  Future<void> _editNote(Item it) async {
-    final n = await _askName(tr('ملاحظة'), it.note, true);
-    if (n == null) return;
-    it.note = n;
-    it.updatedAt = DateTime.now().toUtc();
-    await _save();
-    if (mounted) setState(() {});
+  /// الملاحظة المعروضة: ملاحظة البطاقة، أو (لبطاقات الفيديو القديمة) النص
+  /// المكتوب بجانب الرابط، وكان يُعامل كملاحظة.
+  String _shownNote(Item it) {
+    if (it.note.isNotEmpty) return it.note;
+    return it.kind == ItemType.video ? it.caption : '';
   }
 
-  Future<void> _editCaption(Item it) async {
-    final url = it.videoUrl;
-    if (url == null) return;
-    final n = await _askName(tr('تعديل الكابشن'), it.caption, true);
+  Future<void> _editNote(Item it) async {
+    final legacy = it.note.isEmpty && it.kind == ItemType.video
+        ? it.caption
+        : '';
+    final n = await _askName(tr('ملاحظة'), _shownNote(it), true);
     if (n == null) return;
-    it.content = n.isEmpty ? url : '$n $url';
+    // ننقل نص الفيديو القديم إلى الملاحظة، فيبقى المحتوى رابطاً فقط.
+    if (legacy.isNotEmpty) it.content = it.videoUrl!;
+    it.note = n;
     it.updatedAt = DateTime.now().toUtc();
     await _save();
     if (mounted) setState(() {});
@@ -1538,10 +1539,11 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
       var changed = false;
       for (final it in List.of(_items).take(40)) {
         final u = it.videoUrl;
-        if (u == null || it.caption.isNotEmpty || it.title.isNotEmpty) continue;
+        if (u == null || it.title.isNotEmpty || it.caption.isNotEmpty) continue;
         final t = await _fetchTitle(u);
         if (t == null) continue;
-        it.content = '$t $u';
+        // العنوان المجلوب يصبح عنوان البطاقة (قابل للتعديل)، لا جزءاً من المحتوى.
+        it.title = t;
         it.updatedAt = DateTime.now().toUtc();
         changed = true;
       }
@@ -3649,9 +3651,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
         // وبلا عنوان يظهر الرابط الكامل تحت النطاق.
         final isVid = kind == ItemType.video;
         final url = isVid ? it.videoUrl! : it.content;
-        final lt = it.title.isNotEmpty
-            ? it.title
-            : (isVid ? it.caption : '');
+        final lt = it.title;
         body = Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -3872,8 +3872,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                           ),
                           const SizedBox(height: 10),
                           body,
-                          if (it.type != ItemType.video &&
-                              it.note.isNotEmpty) ...[
+                          if (_shownNote(it).isNotEmpty) ...[
                             const SizedBox(height: 8),
                             Container(
                               width: double.infinity,
@@ -3888,7 +3887,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                                   const Icon(Icons.edit_note_rounded, size: 18),
                                   const SizedBox(width: 6),
                                   Expanded(
-                                    child: Text(it.note,
+                                    child: Text(_shownNote(it),
                                         style: const TextStyle(fontSize: 13.5)),
                                   ),
                                 ],
@@ -3956,14 +3955,8 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                                 () => _togglePin(it),
                                 color: it.pinned ? Brand.amber : null,
                               ),
-                              action(
-                                  Icons.edit_note_rounded,
-                                  kind == ItemType.video
-                                      ? tr('تعديل الكابشن')
-                                      : tr('ملاحظة'),
-                                  () => kind == ItemType.video
-                                      ? _editCaption(it)
-                                      : _editNote(it)),
+                              action(Icons.edit_note_rounded, tr('ملاحظة'),
+                                  () => _editNote(it)),
                               if (it.type != ItemType.image)
                                 action(Icons.travel_explore_rounded,
                                     tr('بحث في الإنترنت'),
