@@ -163,6 +163,7 @@ Falha na conexão, verifique sua internet
 Editar link
 Refazer
 Título (opcional)
+Anexar imagem
 Insira um link válido
 Precisa continuar um link válido para o cartão abrir.
 Com um só toque… guarde tudo o que quiser rever mais tarde!
@@ -246,6 +247,7 @@ Imagem duplicada
 Não foi possível duplicar a imagem
 {n} itens restaurados
 {n} / 500 itens · as imagens ficam neste celular
+{n} imagens no celular
 Sincronizar
 Salve um texto ou link…
 Adicionar foto

@@ -163,6 +163,7 @@ Bağlantı başarısız, internetinizi kontrol edin
 Bağlantıyı düzenle
 Yinele
 Başlık (isteğe bağlı)
+Görsel ekle
 Geçerli bir bağlantı girin
 Kartın açılması için geçerli bir bağlantı olarak kalmalı.
 Tek dokunuşla… sonra dönmek istediğiniz her şeyi saklayın!
@@ -246,6 +247,7 @@ Görsel çoğaltıldı
 Görsel çoğaltılamadı
 {n} öğe geri yüklendi
 {n} / 500 öğe · görseller bu telefonda kalır
+Telefonda {n} görsel
 Eşitle
 Bir metin veya bağlantı kaydet…
 Fotoğraf ekle

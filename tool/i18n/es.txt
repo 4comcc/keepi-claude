@@ -163,6 +163,7 @@ Error de conexión, revisa tu internet
 Editar enlace
 Rehacer
 Título (opcional)
+Adjuntar imagen
 Introduce un enlace válido
 Debe seguir siendo un enlace válido para que la tarjeta se abra.
 Con un solo toque… ¡guarda todo lo que quieras recuperar más tarde!
@@ -246,6 +247,7 @@ Imagen duplicada
 No se pudo duplicar la imagen
 {n} elementos restaurados
 {n} / 500 elementos · las imágenes se quedan en este teléfono
+{n} imágenes en el teléfono
 Sincronizar
 Guarda un texto o un enlace…
 Añadir foto

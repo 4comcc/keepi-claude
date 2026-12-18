@@ -48,6 +48,25 @@ class Item {
     if (v != null && v >= 0 && v < kCardColorCount) tags.add('$_cp$v');
   }
 
+  /// صور مُرفقة ببطاقة النص (أسماء ملفات في مجلد صور Keepi)، كوسم خفي يُزامَن.
+  static const _ap = '\u200bimgs:';
+  static List<String> attachmentsOf(Iterable tags) {
+    for (final t in tags) {
+      final s = '$t';
+      if (s.startsWith(_ap)) {
+        return s.substring(_ap.length).split('|').where((e) => e.isNotEmpty).toList();
+      }
+    }
+    return const [];
+  }
+
+  List<String> get attachments => attachmentsOf(tags);
+
+  set attachments(List<String> v) {
+    tags.removeWhere((t) => t.startsWith(_ap));
+    if (v.isNotEmpty) tags.add('$_ap${v.join('|')}');
+  }
+
   /// عنوان اختياري لبطاقة النص (وسم خفي مثل الملاحظة، فيُزامَن دون تغيير قاعدة البيانات).
   static const _tp = '\u200btitle:';
   String get title {
@@ -83,7 +102,10 @@ class Item {
   List<String> get shownTags =>
       tags
           .where((t) =>
-              !t.startsWith(_np) && !t.startsWith(_cp) && !t.startsWith(_tp))
+              !t.startsWith(_np) &&
+              !t.startsWith(_cp) &&
+              !t.startsWith(_tp) &&
+              !t.startsWith(_ap))
           .toList();
 
   Item({

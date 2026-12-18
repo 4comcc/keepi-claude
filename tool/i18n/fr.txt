@@ -163,6 +163,7 @@ Confirmez d'abord votre e-mail
 Modifier le lien
 Rétablir
 Titre (facultatif)
+Joindre une image
 Saisissez un lien valide
 Il doit rester un lien valide pour que la carte s’ouvre.
 D’une seule touche… gardez tout ce que vous voulez retrouver plus tard !
@@ -246,6 +247,7 @@ Image dupliquée
 Impossible de dupliquer l'image
 {n} éléments restaurés
 {n} / 500 éléments · les images restent sur ce téléphone
+{n} images sur le téléphone
 Synchroniser
 Enregistrer un texte ou un lien…
 Ajouter une photo

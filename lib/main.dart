@@ -24,6 +24,7 @@ import 'edit_page.dart';
 import 'help.dart';
 import 'image_view.dart';
 import 'link_text.dart';
+import 'attach_view.dart';
 import 'intro_view.dart';
 import 'l10n.dart';
 import 'models.dart';
@@ -585,6 +586,20 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
 
   /// ينسخ الصورة إلى مجلد التطبيق ويضيفها. يرجع false عند أي فشل (ملف مفقود/فارغ/تعذّر النسخ)
   /// دون ترك ملف ناقص.
+  /// يختار صوراً من المعرض (بلا إذن) وينسخها إلى مجلد Keepi؛ يعيد أسماءها.
+  Future<List<String>> _pickAttachments() async {
+    final out = <String>[];
+    try {
+      final xs = await ImagePicker().pickMultiImage(imageQuality: 85);
+      for (final x in xs) {
+        final name = '${_newId()}${p.extension(x.path)}';
+        await File(x.path).copy(p.join(_imgDir.path, name));
+        out.add(name);
+      }
+    } catch (_) {}
+    return out;
+  }
+
   Future<bool> _addImageFile(String path) async {
     File? dest;
     try {
@@ -831,9 +846,15 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   }
 
   Future<void> _trashFile(Map<String, dynamic> m) async {
-    if (kIsWeb || m['type'] != 'image') return;
-    final f = File(p.join(_imgDir.path, m['content'] as String));
-    if (await f.exists()) await f.delete();
+    if (kIsWeb) return;
+    final names = <String>[
+      if (m['type'] == 'image') m['content'] as String,
+      ...Item.attachmentsOf((m['tags'] as List?) ?? const []),
+    ];
+    for (final n in names) {
+      final f = File(p.join(_imgDir.path, n));
+      if (await f.exists()) await f.delete();
+    }
   }
 
   /// يحذف نهائياً ما مضى عليه أكثر من 30 يوماً.
@@ -1315,14 +1336,51 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
       _fillCaptions();
       return;
     }
+    final old = it.attachments;
+    final added = <String>[];
     final r = await _openPage<EditResult>(
         EditTextPage(
-            initial: it.content, initialTitle: it.title, showTitle: true),
+          initial: it.content,
+          initialTitle: it.title,
+          showTitle: true,
+          attachments: old,
+          imageDir: kIsWeb ? null : _imgDir.path,
+          onAddImages: kIsWeb
+              ? null
+              : () async {
+                  final n = await _pickAttachments();
+                  added.addAll(n);
+                  return n;
+                },
+        ),
         fullscreenDialog: true);
-    if (r == null) return;
+    // ملفات أُضيفت ثم أُلغيت أو أُزيلت، وملفات قديمة أُزيلت: تُحذف من التخزين.
+    Future<void> drop(Iterable<String> names) async {
+      for (final n in names) {
+        try {
+          await File(p.join(_imgDir.path, n)).delete();
+        } catch (_) {}
+      }
+    }
+
+    if (r == null) {
+      if (!kIsWeb) await drop(added);
+      return;
+    }
     final t = r.text.trim();
-    if (t.isEmpty || (t == it.content && r.title == it.title)) return;
+    final sameAtt = r.attachments.join('|') == old.join('|');
+    if (t.isEmpty || (t == it.content && r.title == it.title && sameAtt)) {
+      if (!kIsWeb) await drop(added.where((a) => !r.attachments.contains(a)));
+      return;
+    }
+    if (!kIsWeb) {
+      await drop([
+        ...old.where((a) => !r.attachments.contains(a)),
+        ...added.where((a) => !r.attachments.contains(a)),
+      ]);
+    }
     it.title = r.title;
+    it.attachments = r.attachments;
     it.content = t;
     it.updatedAt = DateTime.now().toUtc();
     await _save();
@@ -2290,6 +2348,76 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     it.updatedAt = DateTime.now().toUtc();
     await _save();
     setState(() {});
+  }
+
+  /// صور بطاقة النص المُرفقة: صورة كبيرة واحدة، أو صف حتى 3 مع «+n».
+  /// على الويب أو جهاز آخر (الصور لا تُزامَن بعد) تظهر شارة 📎 بالعدد.
+  Widget _attachStrip(List<String> att) {
+    final cs = Theme.of(context).colorScheme;
+    final files = kIsWeb
+        ? <File>[]
+        : att.map((a) => File(p.join(_imgDir.path, a))).where((f) => f.existsSync()).toList();
+    if (files.isEmpty) {
+      return Padding(
+        padding: const EdgeInsets.only(bottom: 8),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+          decoration: BoxDecoration(
+            color: cs.primary.withValues(alpha: 0.08),
+            borderRadius: BorderRadius.circular(10),
+          ),
+          child: Row(mainAxisSize: MainAxisSize.min, children: [
+            Icon(Icons.attach_file_rounded, size: 15, color: cs.primary),
+            const SizedBox(width: 4),
+            Text(tx('{n} صور على الهاتف', '{n} images on the phone')
+                    .replaceAll('{n}', '${att.length}'),
+                style: TextStyle(fontSize: 12, color: cs.primary)),
+          ]),
+        ),
+      );
+    }
+    void open(int i) => _openPage<void>(AttachViewPage(files: files, initial: i));
+    Widget tile(int i, {double? h, String? more}) => GestureDetector(
+          onTap: () => open(i),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(12),
+            child: Stack(fit: StackFit.passthrough, children: [
+              Image.file(files[i],
+                  height: h ?? 92,
+                  width: double.infinity,
+                  cacheWidth: 600,
+                  fit: BoxFit.cover),
+              if (more != null)
+                Positioned.fill(
+                  child: Container(
+                    color: Colors.black45,
+                    alignment: Alignment.center,
+                    child: Text(more,
+                        style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 18,
+                            fontWeight: FontWeight.bold)),
+                  ),
+                ),
+            ]),
+          ),
+        );
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 10),
+      child: files.length == 1
+          ? tile(0, h: 170)
+          : Row(children: [
+              for (var i = 0; i < math.min(3, files.length); i++) ...[
+                if (i > 0) const SizedBox(width: 6),
+                Expanded(
+                  child: tile(i,
+                      more: i == 2 && files.length > 3
+                          ? '+${files.length - 3}'
+                          : null),
+                ),
+              ],
+            ]),
+    );
   }
 
   void _toast(String m) {
@@ -3728,9 +3856,11 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
       case ItemType.text:
         // الروابط داخل النص فعّالة: لمسها يفتحها، ولمس باقي البطاقة يعرض النص.
         final (ttl, rest) = it.titleAndBody;
+        final att = it.attachments;
         body = Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            if (att.isNotEmpty) _attachStrip(att),
             if (ttl.isNotEmpty)
               Padding(
                 padding: const EdgeInsets.only(bottom: 4),

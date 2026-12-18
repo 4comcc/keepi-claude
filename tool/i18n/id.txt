@@ -163,6 +163,7 @@ Koneksi gagal, periksa internet Anda
 Edit tautan
 Ulangi
 Judul (opsional)
+Lampirkan gambar
 Masukkan tautan yang valid
 Harus tetap tautan yang valid agar kartu bisa dibuka.
 Dengan satu sentuhan… simpan semua yang ingin Anda buka lagi nanti!
@@ -246,6 +247,7 @@ Gambar diduplikasi
 Tidak dapat menduplikasi gambar
 {n} item dipulihkan
 {n} / 500 item · gambar tetap di ponsel ini
+{n} gambar di ponsel
 Sinkronkan
 Simpan teks atau tautan…
 Tambah foto
