@@ -24,6 +24,7 @@ import 'edit_page.dart';
 import 'help.dart';
 import 'image_view.dart';
 import 'link_text.dart';
+import 'updater.dart';
 import 'intro_view.dart';
 import 'l10n.dart';
 import 'models.dart';
@@ -421,6 +422,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     _sync();
     _fillCaptions();
     _checkClipboard();
+    Future.delayed(const Duration(seconds: 4), _checkUpdate);
 
     // استقبال المشاركة من التطبيقات الأخرى (أندرويد فقط)
     if (kIsWeb) return;
@@ -2290,6 +2292,59 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     it.updatedAt = DateTime.now().toUtc();
     await _save();
     setState(() {});
+  }
+
+  /// يعرض «يتوفر تحديث» مرة عند الفتح، بلا إزعاج (التأجيل يومان).
+  Future<void> _checkUpdate() async {
+    final o = await Updater.check(kBuildLabel);
+    if (o == null || !mounted) return;
+    final messenger = ScaffoldMessenger.of(context);
+    messenger
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(
+        duration: const Duration(seconds: 15),
+        content: Row(children: [
+          const Icon(Icons.system_update_rounded, color: Brand.amber),
+          const SizedBox(width: 10),
+          Expanded(
+              child: Text(tx('يتوفر تحديث جديد لـ Keepi',
+                  'A new Keepi update is available'))),
+        ]),
+        action: SnackBarAction(
+          label: tx('تحديث', 'Update'),
+          textColor: Brand.amber,
+          onPressed: () => _runUpdate(o),
+        ),
+        onVisible: () {},
+      )).closed.then((r) {
+        if (r != SnackBarClosedReason.action) Updater.snooze(o.number);
+      });
+  }
+
+  Future<void> _runUpdate(UpdateOffer o) async {
+    switch (o.kind) {
+      case UpdateKind.web:
+        await launchUrl(Uri.base.replace(queryParameters: {'v': '${o.number}'}),
+            webOnlyWindowName: '_self');
+      case UpdateKind.apk:
+        await launchUrl(Uri.parse(Updater.apkUrl),
+            mode: LaunchMode.externalApplication);
+      case UpdateKind.play:
+        _toast(tx('جارٍ تنزيل التحديث…', 'Downloading the update…'));
+        final ok = await Updater.startPlay();
+        if (!ok || !mounted) return;
+        ScaffoldMessenger.of(context)
+          ..hideCurrentSnackBar()
+          ..showSnackBar(SnackBar(
+            duration: const Duration(days: 1),
+            content: Text(tx('اكتمل تنزيل التحديث', 'Update downloaded')),
+            action: SnackBarAction(
+              label: tx('أعد التشغيل', 'Restart'),
+              textColor: Brand.amber,
+              onPressed: Updater.completePlay,
+            ),
+          ));
+    }
   }
 
   void _toast(String m) {
