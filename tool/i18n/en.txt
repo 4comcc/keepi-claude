@@ -163,6 +163,7 @@ Connection failed, check your internet
 Edit link
 Redo
 Title (optional)
+Attach image
 Enter a valid link
 It must stay a valid link so the card opens.
 With one touch... keep everything you want to come back to later!
@@ -251,6 +252,7 @@ Update
 Downloading the update…
 Update downloaded
 Restart
+{n} images on the phone
 Sync
 Save a text or link…
 Add photo

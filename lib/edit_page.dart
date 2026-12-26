@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 
 import 'l10n.dart';
@@ -6,7 +8,8 @@ import 'l10n.dart';
 class EditResult {
   final String title;
   final String text;
-  const EditResult(this.title, this.text);
+  final List<String> attachments;
+  const EditResult(this.title, this.text, [this.attachments = const []]);
 }
 
 /// شاشة تحرير موسّعة للنص أو الرابط. تعيد [EditResult] عند الحفظ.
@@ -17,12 +20,20 @@ class EditTextPage extends StatefulWidget {
 
   /// وضع الرابط: خانة رابط بدل النص، ولا يُقبل الحفظ إلا إذا اجتاز هذا الفحص.
   final bool Function(String url)? validUrl;
+
+  /// صور مُرفقة (لبطاقات النص): أسماء الملفات، ومجلدها، ودالة لاختيار صور جديدة.
+  final List<String> attachments;
+  final String? imageDir;
+  final Future<List<String>> Function()? onAddImages;
   const EditTextPage(
       {super.key,
       required this.initial,
       this.initialTitle = '',
       this.showTitle = false,
-      this.validUrl});
+      this.validUrl,
+      this.attachments = const [],
+      this.imageDir,
+      this.onAddImages});
 
   @override
   State<EditTextPage> createState() => _EditTextPageState();
@@ -40,9 +51,12 @@ class _EditTextPageState extends State<EditTextPage> {
   UndoHistoryController get _undo =>
       _titleFocus.hasFocus ? _titleUndo : _bodyUndo;
 
+  late final List<String> _att = [...widget.attachments];
+
   bool get _changed =>
       _c.text.trim() != widget.initial.trim() ||
-      _t.text.trim() != widget.initialTitle.trim();
+      _t.text.trim() != widget.initialTitle.trim() ||
+      _att.join('|') != widget.attachments.join('|');
   bool get _linkMode => widget.validUrl != null;
   bool get _urlOk => !_linkMode || widget.validUrl!(_c.text.trim());
   bool get _valid => _c.text.trim().isNotEmpty && _urlOk;
@@ -136,7 +150,8 @@ class _EditTextPageState extends State<EditTextPage> {
                 ),
                 onPressed: _valid
                     ? () => Navigator.pop(
-                        context, EditResult(_t.text.trim(), _c.text.trim()))
+                        context,
+                        EditResult(_t.text.trim(), _c.text.trim(), _att))
                     : null,
                 icon: const Icon(Icons.check_rounded, size: 20),
                 label: Text(tr('حفظ'),
@@ -169,6 +184,84 @@ class _EditTextPageState extends State<EditTextPage> {
                   ),
                   contentPadding: const EdgeInsets.symmetric(
                       horizontal: 16, vertical: 12),
+                ),
+              ),
+            ),
+          if (!_linkMode && widget.onAddImages != null)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: SizedBox(
+                height: 78,
+                child: ListView(
+                  scrollDirection: Axis.horizontal,
+                  children: [
+                    for (final a in _att)
+                      Padding(
+                        padding: const EdgeInsetsDirectional.only(end: 8),
+                        child: Stack(children: [
+                          ClipRRect(
+                            borderRadius: BorderRadius.circular(12),
+                            child: Image.file(
+                              File('${widget.imageDir}/$a'),
+                              width: 78,
+                              height: 78,
+                              cacheWidth: 200,
+                              fit: BoxFit.cover,
+                              errorBuilder: (_, __, ___) => Container(
+                                width: 78,
+                                height: 78,
+                                color: cs.primary.withValues(alpha: 0.1),
+                                child: const Icon(Icons.broken_image_outlined),
+                              ),
+                            ),
+                          ),
+                          PositionedDirectional(
+                            top: 2,
+                            end: 2,
+                            child: InkWell(
+                              onTap: () => setState(() => _att.remove(a)),
+                              child: Container(
+                                padding: const EdgeInsets.all(3),
+                                decoration: const BoxDecoration(
+                                    color: Colors.black54,
+                                    shape: BoxShape.circle),
+                                child: const Icon(Icons.close_rounded,
+                                    size: 15, color: Colors.white),
+                              ),
+                            ),
+                          ),
+                        ]),
+                      ),
+                    InkWell(
+                      borderRadius: BorderRadius.circular(12),
+                      onTap: () async {
+                        final added = await widget.onAddImages!();
+                        if (added.isNotEmpty) setState(() => _att.addAll(added));
+                      },
+                      child: Container(
+                        width: 78,
+                        height: 78,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(12),
+                          border: Border.all(
+                              color: cs.primary.withValues(alpha: 0.35)),
+                          color: cs.primary.withValues(alpha: 0.05),
+                        ),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Icon(Icons.add_photo_alternate_outlined,
+                                color: cs.primary),
+                            const SizedBox(height: 2),
+                            Text(tx('إرفاق صورة', 'Attach image'),
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                    fontSize: 11, color: cs.primary)),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ),
